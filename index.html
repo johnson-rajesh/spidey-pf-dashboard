@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,8 +7,8 @@
 <style>
   :root{
     --bg:#0f172a;
-    --surface:rgba(15,23,42,0.62);
-    --surface-2:rgba(30,41,59,0.52);
+    --surface:rgba(15,23,42,0.72);
+    --surface-2:rgba(30,41,59,0.62);
     --ink:#f8fafc;
     --muted:#94a3b8;
     --line:#334155;
@@ -16,39 +16,52 @@
     --accent-2:#f97316;
     --accent-3:#fbbf24;
     --accent-4:#22d3ee;
+    --your:#ef4444;
+    --your-rgb:239,68,68;
     --employer:#3b82f6;
+    --employer-rgb:59,130,246;
     --pension:#a855f7;
+    --pension-rgb:168,85,247;
     --interest:#10b981;
+    --interest-rgb:16,185,129;
     --danger:#ef4444;
     --success:#10b981;
     --radius:26px;
-    --shadow:0 25px 60px -15px rgba(0,0,0,0.5);
-    --shadow-2:0 8px 24px -4px rgba(0,0,0,0.4);
+    --shadow:0 24px 56px -16px rgba(0,0,0,0.48);
+    --shadow-2:0 8px 24px -4px rgba(0,0,0,0.38);
     --glass-border:1px solid rgba(255,255,255,0.08);
-    --glass-hover:1px solid rgba(239,68,68,0.45);
+    --glass-hover:rgba(239,68,68,0.45);
+    --slice-stroke:#162033;
     --font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   }
   [data-theme="light"]{
-    --bg:#fbfdff;
-    --surface:rgba(255,255,255,0.78);
-    --surface-2:rgba(241,245,249,0.62);
+    --bg:#f8fafc;
+    --surface:rgba(255,255,255,0.88);
+    --surface-2:rgba(241,245,249,0.82);
     --ink:#0f172a;
     --muted:#64748b;
     --line:#e2e8f0;
     --accent:#ef4444;
-    --accent-2:#fb7185;
-    --accent-3:#f472b6;
+    --accent-2:#f97316;
+    --accent-3:#f59e0b;
     --accent-4:#0891b2;
+    --your:#dc2626;
+    --your-rgb:220,38,38;
     --employer:#2563eb;
+    --employer-rgb:37,99,235;
     --pension:#7c3aed;
+    --pension-rgb:124,58,237;
     --interest:#059669;
-    --glass-border:1px solid rgba(0,0,0,0.08);
-    --glass-hover:1px solid rgba(239,68,68,0.25);
-    --shadow:0 25px 60px -15px rgba(0,0,0,0.07);
-    --shadow-2:0 8px 24px -4px rgba(0,0,0,0.06);
+    --interest-rgb:5,150,105;
+    --glass-border:1px solid rgba(15,23,42,0.08);
+    --glass-hover:rgba(220,38,38,0.3);
+    --slice-stroke:#f1f5f9;
+    --shadow:0 20px 48px -16px rgba(15,23,42,0.08);
+    --shadow-2:0 8px 20px -4px rgba(15,23,42,0.07);
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  html.theme-transitioning *{transition:none !important;}
   body{
     margin:0;
     background:var(--bg);
@@ -57,9 +70,8 @@
     line-height:1.5;
     min-height:100vh;
     overflow-x:hidden;
-    transition:background 0.7s cubic-bezier(0.23,1,0.32,1), color 0.5s ease;
+    transition:background-color 0.4s ease, color 0.3s ease;
   }
-  body.theme-transitioning *{transition:none !important;}
 
   .wrap{max-width:1000px;margin:0 auto;padding:0 16px 100px;}
 
@@ -76,30 +88,34 @@
     width:36px;height:36px;border-radius:12px;
     background:linear-gradient(135deg,var(--accent),var(--accent-3));
     display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;
-    box-shadow:0 8px 20px -6px var(--accent);
-    transform:rotate(-4deg);transition:transform 0.4s,box-shadow 0.4s;
+    box-shadow:0 8px 20px -6px rgba(var(--your-rgb),0.55);
+    transform:rotate(-4deg);
+    transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
   }
+  .brand:hover .mark{transform:rotate(0deg) scale(1.06);}
   .brand div{display:flex;flex-direction:column;}
   .brand .name{font-size:17px;font-weight:900;letter-spacing:-0.01em;}
   .brand .sub{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-top:1px;}
-  .theme-toggle circle{display:none;}
+
   .controls{display:flex;gap:10px;align-items:center;}
   .theme-toggle{
+    position:relative;
     width:44px;height:44px;border-radius:14px;border:var(--glass-border);
     background:var(--surface);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:18px;
-    transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    color:var(--ink);cursor:pointer;display:grid;place-items:center;
+    transition:transform 0.25s cubic-bezier(0.34,1.56,0.64,1), border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
     box-shadow:var(--shadow-2);
     -webkit-tap-highlight-color:transparent;
   }
-  .theme-toggle:active{transform:scale(0.9);}
-  .theme-toggle.sunny{color:#f59e0b;box-shadow:0 0 24px rgba(245,158,11,0.4);border-color:rgba(245,158,11,0.4);}
-  .theme-toggle svg{transition:transform 0.4s ease, opacity 0.3s ease;}
-  .theme-toggle.sunny svg{transform:rotate(90deg); opacity:0;}
-  .theme-toggle.sunny::after{
-    content:"\2600";font-size:18px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-    opacity:0.95;
+  .theme-toggle:hover{transform:translateY(-1px);}
+  .theme-toggle:active{transform:scale(0.92);}
+  .theme-toggle.sunny{
+    color:#f59e0b;
+    box-shadow:0 0 22px rgba(245,158,11,0.32);
+    border-color:rgba(245,158,11,0.45);
   }
+  .theme-toggle svg{width:20px;height:20px;transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);}
+  .theme-toggle.sunny svg{transform:rotate(90deg);}
 
   /* Hero */
   .hero{margin:22px 0 4px;}
@@ -121,22 +137,23 @@
   .kpi{
     position:relative;background:var(--surface);
     border:var(--glass-border);border-radius:var(--radius);
-    padding:22px 18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-    box-shadow:var(--shadow);overflow:hidden;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    padding:22px 18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:var(--shadow);overflow:hidden;
+    transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1), border-color 0.25s ease, box-shadow 0.3s ease;
+    will-change:transform;
   }
-  .kpi:hover{border-color:var(--glass-hover);transform:translateY(-4px);box-shadow:0 30px 70px -15px rgba(0,0,0,0.45);}
+  .kpi:hover{border-color:var(--glass-hover);transform:translateY(-4px);}
   .kpi::before{
     content:"";position:absolute;top:0;left:0;right:0;height:5px;
-    background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
-    opacity:0.9;
+    background:linear-gradient(90deg,var(--your),var(--accent-2),var(--accent-3));
+    opacity:0.95;
   }
   .kpi.employer::before{background:linear-gradient(90deg,var(--employer),var(--accent-4));}
   .kpi.pension::before{background:linear-gradient(90deg,var(--pension),var(--accent-3));}
   .kpi.interest::before{background:linear-gradient(90deg,var(--interest),var(--accent-4));}
-  .kpi.total::before{background:linear-gradient(90deg,var(--accent-3),var(--accent-2),var(--accent));}
   .kpi .label{
     font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.16em;
-    color:var(--muted);margin-bottom:8px;display:block;opacity:0.9;
+    color:var(--muted);margin-bottom:8px;display:block;
   }
   .kpi .value{
     font-size:28px;font-weight:900;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;
@@ -147,15 +164,17 @@
   /* Big total */
   .total-card{
     background:var(--surface);border:var(--glass-border);border-radius:var(--radius);
-    padding:28px 24px;margin:26px 0;backdrop-filter:blur(18px);box-shadow:var(--shadow);
-    position:relative;overflow:hidden;transition:all 0.5s ease;
+    padding:28px 24px;margin:26px 0;backdrop-filter:blur(14px);box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
   }
   .total-card::before{
     content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;
-    background:radial-gradient(circle at 30% 30%, rgba(239,68,68,0.12), transparent 50%);
-    pointer-events:none;transition:opacity 0.5s ease;
+    background:radial-gradient(circle at 30% 30%, rgba(var(--your-rgb),0.12), transparent 50%);
+    pointer-events:none;
   }
-  [data-theme="light"] .total-card::before{background:radial-gradient(circle at 30% 30%, rgba(239,68,68,0.06), transparent 50%);}
+  [data-theme="light"] .total-card::before{
+    background:radial-gradient(circle at 30% 30%, rgba(var(--your-rgb),0.06), transparent 50%);
+  }
   .total-card .inner{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;}
   .total-card .big{
     font-size:52px;font-weight:900;letter-spacing:-0.04em;color:var(--ink);font-variant-numeric:tabular-nums;
@@ -164,15 +183,14 @@
   .total-card .tag{font-size:13px;font-weight:800;color:var(--muted);margin-top:4px;display:block;}
   .total-card .badge{
     font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.18em;
-    padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-3));
-    color:#fff;box-shadow:0 12px 28px -10px var(--accent);border:1px solid rgba(255,255,255,0.2);
+    padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;box-shadow:0 12px 28px -10px rgba(var(--your-rgb),0.6);border:1px solid rgba(255,255,255,0.2);
   }
 
   /* Company selector */
   .companies{
     background:var(--surface);border:var(--glass-border);border-radius:var(--radius);
-    padding:22px;margin:26px 0;backdrop-filter:blur(18px);box-shadow:var(--shadow);
-    position:relative;overflow:hidden;
+    padding:22px;margin:26px 0;backdrop-filter:blur(14px);box-shadow:var(--shadow);
   }
   .companies h3{
     font-size:17px;font-weight:900;color:var(--ink);margin-bottom:16px;letter-spacing:-0.01em;
@@ -183,116 +201,174 @@
   .company-item{
     display:flex;align-items:center;gap:14px;flex:1;
     padding:18px 20px;border:var(--glass-border);border-radius:20px;
-    background:var(--surface-2);cursor:pointer;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    background:var(--surface-2);cursor:pointer;
+    transition:transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease, border-color 0.25s ease;
     font-size:15px;position:relative;overflow:hidden;min-height:64px;
     -webkit-tap-highlight-color:transparent;
+    user-select:none;
   }
   .company-item::after{
     content:"";position:absolute;inset:0;border-radius:20px;
-    background:linear-gradient(135deg,var(--accent),var(--accent-3));
-    opacity:0;transition:opacity 0.35s;z-index:0;
+    background:linear-gradient(135deg,#dc2626,#ea580c);
+    opacity:0;transition:opacity 0.28s ease;z-index:0;
   }
   .company-item.selected::after{opacity:1;}
   .company-item.selected{
-    border-color:transparent;transform:translateY(-2px) scale(1.01);
-    box-shadow:0 18px 40px -12px rgba(239,68,68,0.4);
+    border-color:transparent;transform:translateY(-2px);
+    box-shadow:0 16px 36px -12px rgba(239,68,68,0.45);
   }
-  .company-item:active{transform:scale(0.97);}
-  .company-item input{accent-color:var(--accent);width:24px;height:24px;cursor:pointer;position:relative;z-index:2;flex:none;}
-  .company-item .name{font-weight:800;position:relative;z-index:2;letter-spacing:-0.01em;}
-  .company-item .tag{font-size:11px;font-weight:900;padding:5px 12px;border-radius:999px;
-    background:var(--surface);color:var(--muted);border:1px solid var(--line);position:relative;z-index:2;flex:none;}
-  .company-item.selected .tag{background:rgba(255,255,255,0.92);color:var(--accent);border-color:var(--accent);}
-  .company-item .amount{position:relative;z-index:2;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);margin-left:auto;min-width:80px;text-align:right;flex:none;}
+  .company-item:active{transform:scale(0.98);}
+  .company-item input{accent-color:#fff;width:22px;height:22px;cursor:pointer;position:relative;z-index:2;flex:none;}
+  .company-item .name{font-weight:800;position:relative;z-index:2;letter-spacing:-0.01em;transition:color 0.2s ease;}
+  .company-item .tag{
+    font-size:11px;font-weight:900;padding:5px 12px;border-radius:999px;
+    background:var(--surface);color:var(--muted);border:1px solid var(--line);
+    position:relative;z-index:2;flex:none;transition:background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .company-item.selected .name,
+  .company-item.selected .amount{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.18);}
+  .company-item.selected .tag{background:rgba(255,255,255,0.94);color:#dc2626;border-color:transparent;}
+  .company-item .amount{
+    position:relative;z-index:2;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;
+    color:var(--ink);margin-left:auto;min-width:80px;text-align:right;flex:none;transition:color 0.2s ease;
+  }
+
+  /* Series color scopes */
+  [data-series="your"]{--s-color:var(--your);--s-rgb:var(--your-rgb);}
+  [data-series="employer"]{--s-color:var(--employer);--s-rgb:var(--employer-rgb);}
+  [data-series="pension"]{--s-color:var(--pension);--s-rgb:var(--pension-rgb);}
+  [data-series="interest"]{--s-color:var(--interest);--s-rgb:var(--interest-rgb);}
 
   /* Pie Chart Card */
   .chart-card{
     background:var(--surface);border:var(--glass-border);border-radius:var(--radius);
-    padding:26px;margin:26px 0;backdrop-filter:blur(18px);box-shadow:var(--shadow);
+    padding:26px;margin:26px 0;backdrop-filter:blur(14px);box-shadow:var(--shadow);
     position:relative;overflow:hidden;
   }
   .chart-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
   .chart-card h3{font-size:17px;font-weight:900;color:var(--ink);margin-bottom:4px;letter-spacing:-0.01em;}
   .chart-card .cap{font-size:13px;color:var(--muted);}
+
   .legend{
     display:flex;gap:8px;font-size:12px;flex-wrap:wrap;align-items:center;
     margin-bottom:18px;
   }
   .legend .item{
-    --series-color:var(--accent);
     appearance:none;-webkit-appearance:none;font-family:inherit;line-height:1;
     display:inline-flex;align-items:center;gap:8px;cursor:pointer;
     height:36px;padding:0 14px;border-radius:999px;
-    background:var(--surface-2);border:1px solid var(--line);
-    transition:all 0.2s ease;user-select:none;
+    background:var(--surface-2);border:1.5px solid var(--line);
+    color:var(--ink);
+    transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+    user-select:none;
   }
-  .legend .item[data-series="your"]{--series-color:var(--accent);}
-  .legend .item[data-series="employer"]{--series-color:var(--employer);}
-  .legend .item[data-series="pension"]{--series-color:var(--pension);}
-  .legend .item[data-series="interest"]{--series-color:var(--interest);}
-  .legend .item:hover{border-color:var(--series-color);}
+  .legend .item:hover{
+    border-color:rgba(var(--s-rgb),0.6);
+    background:rgba(var(--s-rgb),0.1);
+    transform:translateY(-1px);
+  }
   .legend .item.active{
-    background:color-mix(in srgb, var(--series-color) 20%, var(--surface));
-    border-color:var(--series-color);
-    box-shadow:0 0 0 1px var(--series-color), 0 8px 20px -8px var(--series-color);
+    background:rgba(var(--s-rgb),0.18);
+    border-color:var(--s-color);
+    box-shadow:0 0 0 3px rgba(var(--s-rgb),0.18), 0 6px 16px -6px rgba(var(--s-rgb),0.5);
   }
+  .legend .item.active .label{color:var(--s-color);}
   .legend .item.dimmed{opacity:0.42;}
-  .legend .dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--series-color);box-shadow:0 0 10px var(--series-color);}
-  .legend .label{color:var(--ink);font-weight:800;font-size:12px;}
+  .legend .dot{
+    width:9px;height:9px;border-radius:50%;flex:none;
+    background:var(--s-color);box-shadow:0 0 10px rgba(var(--s-rgb),0.75);
+  }
+  .legend .label{color:var(--ink);font-weight:800;font-size:12px;transition:color 0.2s ease;}
 
   .pie-stage{
-    display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:24px;align-items:center;
+    display:grid;grid-template-columns:minmax(240px,350px) 1fr;gap:24px;align-items:center;
     padding:20px;border-radius:20px;background:var(--surface-2);border:var(--glass-border);
   }
-  .pie-svg-wrap{position:relative;width:100%;max-width:340px;margin:0 auto;}
+  .pie-svg-wrap{position:relative;width:100%;max-width:330px;margin:0 auto;}
   .pie-svg-wrap svg{width:100%;height:auto;display:block;overflow:visible;}
   .pie-slice{
-    cursor:pointer;transition:transform 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
-    transform-box:fill-box;transform-origin:center;
+    cursor:pointer;
+    transition:transform 0.28s cubic-bezier(0.34,1.56,0.64,1), opacity 0.22s ease, filter 0.22s ease;
+    will-change:transform, opacity;
   }
-  .pie-slice:hover, .pie-slice.selected{
-    opacity:1;
-    filter:drop-shadow(0 10px 20px rgba(0,0,0,0.38)) brightness(1.06);
-  }
+  .pie-slice.dimmed{opacity:0.35;}
+  .pie-slice.selected{opacity:1;}
+
   .pie-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
   .pie-stat{
-    --series-color:var(--accent);
-    padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);
-    cursor:pointer;transition:all 0.2s ease;
+    appearance:none;-webkit-appearance:none;font-family:inherit;text-align:left;width:100%;
+    padding:14px 16px;border-radius:16px;background:var(--surface);
+    border:1.5px solid transparent;box-shadow:inset 0 0 0 1px rgba(148,163,184,0.14);
+    cursor:pointer;position:relative;overflow:hidden;
+    transition:transform 0.22s cubic-bezier(0.34,1.56,0.64,1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
   }
-  .pie-stat[data-series="your"]{--series-color:var(--accent);}
-  .pie-stat[data-series="employer"]{--series-color:var(--employer);}
-  .pie-stat[data-series="pension"]{--series-color:var(--pension);}
-  .pie-stat[data-series="interest"]{--series-color:var(--interest);}
-  .pie-stat:hover{border-color:var(--series-color);}
-  .pie-stat.active{
-    border-color:var(--series-color);
-    background:color-mix(in srgb, var(--series-color) 13%, var(--surface));
-    box-shadow:0 0 0 1px var(--series-color);
+  .pie-stat::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:var(--s-color);opacity:0.5;transition:opacity 0.22s ease, width 0.22s ease;
+  }
+  .pie-stat:hover{
+    border-color:rgba(var(--s-rgb),0.55);
+    background:rgba(var(--s-rgb),0.08);
     transform:translateY(-2px);
   }
-  .pie-stat .ps-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);}
-  .pie-stat .ps-val{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:6px;color:var(--ink);}
+  .pie-stat:hover::before{opacity:1;}
+  .pie-stat.active{
+    background:rgba(var(--s-rgb),0.15);
+    border-color:var(--s-color);
+    box-shadow:0 10px 26px -10px rgba(var(--s-rgb),0.55), 0 0 0 2px rgba(var(--s-rgb),0.18);
+    transform:translateY(-2px);
+  }
+  .pie-stat.active::before{opacity:1;width:5px;}
+  .pie-stat.active .ps-top{color:var(--s-color);}
+  .pie-stat.active .ps-val{color:var(--s-color);}
+  .pie-stat.dimmed{opacity:0.42;}
+  .pie-stat .ps-top{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.12em;
+    color:var(--muted);transition:color 0.2s ease;
+  }
+  .pie-stat .ps-dot{
+    width:9px;height:9px;border-radius:50%;background:var(--s-color);
+    box-shadow:0 0 8px rgba(var(--s-rgb),0.6);
+  }
+  .pie-stat .ps-val{
+    font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;
+    margin-top:6px;color:var(--ink);transition:color 0.2s ease;
+  }
   .pie-stat .ps-pct{font-size:12px;font-weight:700;color:var(--muted);margin-top:2px;}
 
   .pie-callout{
-    margin-top:16px;padding:14px 18px;border-radius:16px;background:var(--surface-2);
-    border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;
+    margin-top:16px;padding:14px 18px;border-radius:16px;
+    background:var(--surface-2);border:1.5px solid var(--line);
+    border-left:5px solid var(--accent);
+    color:var(--ink);display:flex;align-items:center;
     justify-content:space-between;gap:12px;flex-wrap:wrap;
-    transition:border-color 0.2s ease, background 0.2s ease;
-    animation:popIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    transition:background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   }
-  .pie-callout .amt{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;}
-  @keyframes popIn{0%{transform:scale(0.95);opacity:0;}100%{transform:scale(1);opacity:1;}}
+  .pie-callout.colored{
+    background:rgba(var(--s-rgb),0.12);
+    border-color:rgba(var(--s-rgb),0.45);
+    border-left-color:var(--s-color);
+    box-shadow:0 10px 26px -14px rgba(var(--s-rgb),0.55);
+  }
+  .pie-callout .callout-kicker{
+    font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.14em;
+    color:var(--muted);transition:color 0.2s ease;
+  }
+  .pie-callout.colored .callout-kicker,
+  .pie-callout.colored .amt{color:var(--s-color);}
+  .pie-callout .amt{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;transition:color 0.2s ease;}
+  .pie-callout .pct{font-size:12px;color:var(--muted);font-weight:700;}
 
   /* Table */
   .table-card{
     background:var(--surface);border:var(--glass-border);border-radius:var(--radius);
     margin:26px 0;overflow:hidden;
-    backdrop-filter:blur(18px);box-shadow:var(--shadow);position:relative;
+    backdrop-filter:blur(14px);box-shadow:var(--shadow);position:relative;
   }
   .table-card::before{
-    content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    content:"";position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
   }
   .table-header{
     display:flex;justify-content:space-between;align-items:center;
@@ -308,26 +384,25 @@
     border-bottom:1px solid var(--line);
   }
   td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:middle;}
-  tr{transition:all 0.25s ease;animation:slideRow 0.55s cubic-bezier(0.34,1.56,0.64,1) both;}
-  tr:nth-child(2n){background:rgba(255,255,255,0.03);}
-  [data-theme="light"] tr:nth-child(2n){background:rgba(0,0,0,0.02);}
+  tbody tr{animation:slideRow 0.35s cubic-bezier(0.22,1,0.36,1) both;}
+  tbody tr:nth-child(2n){background:rgba(255,255,255,0.025);}
+  [data-theme="light"] tbody tr:nth-child(2n){background:rgba(0,0,0,0.02);}
 
   tr.interest-row td{
-    background:rgba(16,185,129,0.24) !important;
+    background:rgba(16,185,129,0.2) !important;
     border-top:2px solid #34d399;
     border-bottom:2px solid #34d399;
   }
   tr.interest-row td:first-child{border-left:4px solid #10b981;}
   tr.interest-row td:last-child{border-right:4px solid #10b981;}
-  [data-theme="light"] tr.interest-row td{background:rgba(16,185,129,0.18) !important;}
+  [data-theme="light"] tr.interest-row td{background:rgba(16,185,129,0.14) !important;}
   .interest-pill{
     display:inline-block;white-space:nowrap;background:#10b981;color:#052e16;
     font-size:9px;font-weight:900;padding:3px 8px;border-radius:999px;
     letter-spacing:0.06em;text-transform:uppercase;
   }
 
-  tr:hover td{background:rgba(239,68,68,0.08);}
-  [data-theme="light"] tr:hover td{background:rgba(220,38,38,0.06);}
+  tbody tr:hover td{background:rgba(var(--your-rgb),0.08);}
   .mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;}
   .pos{color:var(--success);}
   .zero{color:var(--muted);}
@@ -336,8 +411,8 @@
     display:inline-block;white-space:nowrap;font-size:10px;font-weight:900;
     padding:4px 10px;border-radius:999px;letter-spacing:0.08em;text-transform:uppercase;
   }
-  .chip-current{background:rgba(239,68,68,0.14);color:var(--accent);border:1px solid rgba(239,68,68,0.4);}
-  .chip-prev{background:rgba(168,85,247,0.14);color:var(--pension);border:1px solid rgba(168,85,247,0.4);}
+  .chip-current{background:rgba(var(--your-rgb),0.14);color:var(--your);border:1px solid rgba(var(--your-rgb),0.4);}
+  .chip-prev{background:rgba(var(--pension-rgb),0.14);color:var(--pension);border:1px solid rgba(var(--pension-rgb),0.4);}
   .date-col{font-weight:800;color:var(--ink);font-size:12px;white-space:nowrap;}
 
   .footnote{
@@ -373,15 +448,22 @@
     .wrap{padding-bottom: calc(100px + env(safe-area-inset-bottom));}
     header.top{padding-top: calc(26px + env(safe-area-inset-top));}
   }
-  .btn,button,a{touch-action: manipulation;-webkit-tap-highlight-color:transparent;}
+  button,a,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
 
   @keyframes slideRow{
-    0%{opacity:0;transform:translateY(14px);}
-    100%{opacity:1;transform:translateY(0);}
+    from{opacity:0;transform:translateY(10px);}
+    to{opacity:1;transform:translateY(0);}
   }
-  @keyframes countUp{from{opacity:0.6;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
-  .fade-in{animation:countUp 0.6s cubic-bezier(0.34,1.56,0.64,1) both;}
+  @keyframes countUp{
+    from{opacity:0.6;transform:translateY(8px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .fade-in{animation:countUp 0.5s cubic-bezier(0.22,1,0.36,1) both;}
   #confetti{position:fixed;inset:0;z-index:60;pointer-events:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}
+  }
 </style>
 </head>
 <body>
@@ -398,10 +480,8 @@
       </div>
     </div>
     <div class="controls">
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Switch theme">
-        <svg id="themeIcon" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Switch theme">
+        <svg id="themeIcon" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"></svg>
       </button>
     </div>
   </header>
@@ -419,22 +499,22 @@
   <div class="kpi-wrap">
     <div class="kpi your fade-in">
       <span class="label">Your contribution</span>
-      <span class="value countup mono" id="valYour" data-target="0">0</span>
+      <span class="value mono" id="valYour">₹0</span>
       <span class="sub" id="subYour">0% of total</span>
     </div>
     <div class="kpi employer fade-in">
       <span class="label">Employer share</span>
-      <span class="value countup mono" id="valEmployer" data-target="0">0</span>
+      <span class="value mono" id="valEmployer">₹0</span>
       <span class="sub" id="subEmployer">0% of total</span>
     </div>
     <div class="kpi pension fade-in">
       <span class="label">Pension (EPS)</span>
-      <span class="value countup mono" id="valPension" data-target="0">0</span>
+      <span class="value mono" id="valPension">₹0</span>
       <span class="sub" id="subPension">0% of total</span>
     </div>
     <div class="kpi interest fade-in">
       <span class="label">Interest gained</span>
-      <span class="value countup mono" id="valInterest" data-target="0">0</span>
+      <span class="value mono" id="valInterest">₹0</span>
       <span class="sub" id="subInterest">0% of total</span>
     </div>
   </div>
@@ -445,7 +525,7 @@
         <div class="big mono" id="valTotal">₹0</div>
         <div class="tag">Total EPF + EPS balance</div>
       </div>
-      <div class="badge" id="statusBadge">Both companies</div>
+      <div class="badge" id="statusBadge">ACXHANGE INDIA only</div>
     </div>
   </section>
 
@@ -471,7 +551,7 @@
     <div class="chart-head">
       <div>
         <h3>Contribution breakdown pie chart</h3>
-        <div class="cap">Click a tab to isolate · Click again to show all · Hover or tap a slice</div>
+        <div class="cap">Click a tab to isolate · Click a card or slice to highlight · Click again to reset</div>
       </div>
     </div>
     <div class="legend" id="pieLegend">
@@ -486,10 +566,10 @@
     </div>
     <div class="pie-callout" id="pieCallout">
       <div>
-        <div style="font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);" id="calloutLabel">Selected slice</div>
+        <div class="callout-kicker" id="calloutLabel">Active total</div>
         <div class="amt mono" id="calloutAmt">₹0</div>
       </div>
-      <div style="font-size:12px;color:var(--muted);font-weight:700;" id="calloutPct">0% of total</div>
+      <div class="pct" id="calloutPct">0% of total</div>
     </div>
   </section>
 
@@ -522,7 +602,7 @@
   </section>
 
   <p class="footnote">
-    <b>App:</b> Avengers PF Dashboard &mdash; built from your six EPF passbook PDFs (FY 2022&ndash;23 &rarr; FY 2026&ndash;27).<br>
+    <b>App:</b> Spidey PF Dashboard &mdash; built from your six EPF passbook PDFs (FY 2022&ndash;23 &rarr; FY 2026&ndash;27).<br>
     <b>ACXHANGE INDIA</b> (current, ledger code <b>ACX</b>); <b>DH HEALTHCARE</b> (previous, ledger code <b>DH</b>).<br>
     <b>Employer share</b> is the EPF portion only. <b>Pension (EPS)</b> is the employer's 8.33% pension contribution &mdash; not withdrawable as EPF.<br>
     <b>Interest</b> is credited once a year by EPFO (March 31). This page runs entirely in your browser &mdash; nothing leaves your device.
@@ -594,148 +674,237 @@
     {date:'2026-04-01',co:'previous',your:2221,employer:971,pension:1250,interest:0},
     {date:'2026-05-01',co:'previous',your:2221,employer:971,pension:1250,interest:0},
     {date:'2026-06-01',co:'previous',your:2221,employer:971,pension:1250,interest:0},
-    {date:'2026-07-01',co:'previous',your:888,employer:271,pension:617,interest:0},
+    {date:'2026-07-01',co:'previous',your:888,employer:271,pension:617,interest:0}
   ];
+
+  // Pre-sort descending once
+  ALL_TXNS.sort(function(a,b){ return b.date.localeCompare(a.date); });
+
   var COMPANY_NAMES = {current:'ACXHANGE INDIA', previous:'DH HEALTHCARE'};
   var LEDGER_CODES = {current:'ACX', previous:'DH'};
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var SERIES_META = [
+    {key:'your', label:'Your contribution', short:'Your', cssVar:'var(--your)'},
+    {key:'employer', label:'Employer share', short:'Employer', cssVar:'var(--employer)'},
+    {key:'pension', label:'Pension (EPS)', short:'Pension', cssVar:'var(--pension)'},
+    {key:'interest', label:'Interest gained', short:'Interest', cssVar:'var(--interest)'}
+  ];
+  var SERIES_BY_KEY = {};
+  SERIES_META.forEach(function(m){ SERIES_BY_KEY[m.key] = m; });
 
-  // Theme
+  // Cached DOM references
+  var root = document.documentElement;
   var themeToggle = document.getElementById('themeToggle');
   var themeIcon = document.getElementById('themeIcon');
-  var brandMark = document.getElementById('brandMark');
-  var root = document.documentElement;
+  var statusBadge = document.getElementById('statusBadge');
+  var pieWrap = document.getElementById('pieWrap');
+  var pieBreakdown = document.getElementById('pieBreakdown');
+  var pieCallout = document.getElementById('pieCallout');
+  var calloutLabel = document.getElementById('calloutLabel');
+  var calloutAmt = document.getElementById('calloutAmt');
+  var calloutPct = document.getElementById('calloutPct');
+  var txnBody = document.getElementById('txnBody');
+  var txnCount = document.getElementById('txnCount');
 
+  var kpiEls = {
+    your: {val:document.getElementById('valYour'), sub:document.getElementById('subYour')},
+    employer: {val:document.getElementById('valEmployer'), sub:document.getElementById('subEmployer')},
+    pension: {val:document.getElementById('valPension'), sub:document.getElementById('subPension')},
+    interest: {val:document.getElementById('valInterest'), sub:document.getElementById('subInterest')},
+    total: {val:document.getElementById('valTotal')}
+  };
+
+  // State
+  var selected = {current:true, previous:false};
+  var isolatedSeries = null; // null = show all slices; key = isolate 1 slice
+  var selectedSlice = null;  // highlighted slice/card
+  var hoveredSlice = null;   // temporary hover preview
+  var currentTotals = {your:0, employer:0, pension:0, interest:0};
+
+  // Helpers
+  function fmtMoney(n){ return '\u20B9' + Math.round(n || 0).toLocaleString('en-IN'); }
+  function fmtDate(iso){
+    var p = iso.split('-');
+    return MONTHS[parseInt(p[1], 10) - 1] + ' \u2022 ' + p[0];
+  }
+  function calcTotals(txns){
+    var y=0,e=0,p=0,i=0;
+    for (var idx=0; idx<txns.length; idx++){
+      var t = txns[idx];
+      y += t.your; e += t.employer; p += t.pension; i += t.interest;
+    }
+    return {your:y, employer:e, pension:p, interest:i};
+  }
+  function sumTotals(t){ return t.your + t.employer + t.pension + t.interest; }
+
+  // Precompute constant company totals once
+  var curT = calcTotals(ALL_TXNS.filter(function(t){ return t.co === 'current'; }));
+  var prevT = calcTotals(ALL_TXNS.filter(function(t){ return t.co === 'previous'; }));
+  document.getElementById('coAmtCurrent').textContent = fmtMoney(sumTotals(curT));
+  document.getElementById('coAmtPrevious').textContent = fmtMoney(sumTotals(prevT));
+  document.getElementById('heroCo').textContent = 'Current: ' + COMPANY_NAMES.current;
+
+  // Theme management
+  function updateThemeUI(t){
+    var isDark = t === 'dark';
+    themeIcon.innerHTML = isDark
+      ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+      : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>';
+    themeToggle.classList.toggle('sunny', !isDark);
+  }
   function setTheme(t){
     root.classList.add('theme-transitioning');
     root.setAttribute('data-theme', t);
-    localStorage.setItem('avengers-theme', t);
+    try { localStorage.setItem('spidey-pf-theme', t); } catch(e){}
     updateThemeUI(t);
     requestAnimationFrame(function(){
       requestAnimationFrame(function(){ root.classList.remove('theme-transitioning'); });
     });
-    render();
   }
-  function updateThemeUI(t){
-    var isDark = t === 'dark';
-    themeIcon.innerHTML = isDark
-      ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><circle cx="12" cy="12" r="3"/>'
-      : '<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>';
-    themeToggle.className = 'theme-toggle' + (isDark ? '' : ' sunny');
-    brandMark.style.boxShadow = isDark
-      ? '0 10px 30px -8px rgba(239,68,68,0.5)'
-      : '0 10px 26px -8px var(--accent)';
-  }
-  var saved = localStorage.getItem('avengers-theme');
-  if (saved) setTheme(saved);
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem('spidey-pf-theme'); } catch(e){}
+  setTheme(savedTheme === 'light' ? 'light' : 'dark');
+
   themeToggle.addEventListener('click', function(){
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     setTheme(next);
-    fireConfetti(35);
+    fireConfetti(32);
   });
 
-  // Company filter (both can be unchecked -> zero)
-  var selected = {current:true, previous:false};
-  function updateCompanyUI(){
-    document.querySelectorAll('.company-item').forEach(function(label){
-      var cb = label.querySelector('input');
-      label.classList.toggle('selected', cb.checked);
-    });
-    var b = document.getElementById('statusBadge');
-    if (selected.current && selected.previous) b.textContent = 'Both companies';
-    else if (selected.current) b.textContent = COMPANY_NAMES.current + ' only';
-    else if (selected.previous) b.textContent = COMPANY_NAMES.previous + ' only';
-    else b.textContent = 'None selected';
-  }
-  document.querySelectorAll('.company-item').forEach(function(label){
-    var cb = label.querySelector('input');
-    cb.addEventListener('change', function(){
-      selected[label.getAttribute('data-co')] = this.checked;
-      updateCompanyUI();
-      render();
-    });
-  });
-  document.getElementById('heroCo').textContent = 'Current: ' + COMPANY_NAMES.current;
-
-  // Pie legend state
-  var activeSeries = {your:true, employer:true, pension:true, interest:true};
-  var isolatedSeries = null;
-  var selectedSlice = null;
-
-  var SERIES_META = [
-    {key:'your', label:'Your contribution', short:'Your', cssVar:'--accent', fallback:'#ef4444'},
-    {key:'employer', label:'Employer share', short:'Employer', cssVar:'--employer', fallback:'#3b82f6'},
-    {key:'pension', label:'Pension (EPS)', short:'Pension', cssVar:'--pension', fallback:'#a855f7'},
-    {key:'interest', label:'Interest gained', short:'Interest', cssVar:'--interest', fallback:'#10b981'}
-  ];
-
-  function getSeriesColor(meta){
-    var v = getComputedStyle(root).getPropertyValue(meta.cssVar).trim();
-    return v || meta.fallback;
-  }
-
-  function syncLegendUI(){
-    document.querySelectorAll('#pieLegend .item').forEach(function(el){
-      var k = el.getAttribute('data-series');
-      var isIsolated = isolatedSeries === k;
-      el.classList.toggle('active', isIsolated);
-      el.classList.toggle('dimmed', isolatedSeries !== null && !isIsolated);
-    });
-  }
-
-  document.querySelectorAll('#pieLegend .item').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var key = btn.getAttribute('data-series');
-      if (isolatedSeries === key){
-        isolatedSeries = null;
-        activeSeries = {your:true, employer:true, pension:true, interest:true};
-        selectedSlice = null;
-      } else {
-        isolatedSeries = key;
-        activeSeries = {your:false, employer:false, pension:false, interest:false};
-        activeSeries[key] = true;
-        selectedSlice = key;
-      }
-      syncLegendUI();
-      render();
-    });
-  });
-
-  function fmtMoney(n){ return '\u20B9' + Math.round(n || 0).toLocaleString('en-IN'); }
-  function fmtDate(iso){
-    var d = new Date(iso + 'T00:00:00');
-    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    return months[d.getMonth()] + ' \u2022 ' + d.getFullYear();
-  }
-  function filterTxns(){ return ALL_TXNS.filter(function(t){ return selected[t.co]; }); }
-  function totals(txns){
-    var y=0,e=0,p=0,i=0;
-    txns.forEach(function(t){ y+=t.your; e+=t.employer; p+=t.pension; i+=t.interest; });
-    return {your:y, employer:e, pension:p, interest:i};
-  }
-  function companyTotals(co){ return totals(ALL_TXNS.filter(function(t){ return t.co === co; })); }
-
+  // Smooth number tweening (from current displayed value, RAF-safe)
+  var counterState = new WeakMap();
   function animateCounter(el, target){
-    var start = Number(el.dataset.val || 0);
-    el.dataset.val = String(target);
-    if (start === target){ el.textContent = fmtMoney(target); return; }
-    var duration = 420, startTime = null;
+    var state = counterState.get(el) || {val:0, raf:0};
+    if (state.raf) cancelAnimationFrame(state.raf);
+    var startVal = state.val;
+    if (startVal === target){
+      el.textContent = fmtMoney(target);
+      return;
+    }
+    var duration = 420;
+    var startTime = null;
     function step(ts){
       if (!startTime) startTime = ts;
       var p = Math.min((ts - startTime) / duration, 1);
-      var e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmtMoney(Math.round(start + (target - start) * e));
-      if (p < 1) requestAnimationFrame(step);
-      else el.textContent = fmtMoney(target);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var current = Math.round(startVal + (target - startVal) * eased);
+      state.val = current;
+      el.textContent = fmtMoney(current);
+      if (p < 1){
+        state.raf = requestAnimationFrame(step);
+      } else {
+        state.val = target;
+        state.raf = 0;
+        el.textContent = fmtMoney(target);
+      }
     }
-    requestAnimationFrame(step);
+    state.raf = requestAnimationFrame(step);
+    counterState.set(el, state);
   }
+
+  // Build persistent SVG & breakdown cards once for buttery-smooth updates
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var CX = 160, CY = 160, R_OUTER = 134, R_INNER = 78;
+  var pieSvg = document.createElementNS(SVG_NS, 'svg');
+  pieSvg.setAttribute('viewBox', '0 0 320 320');
+
+  var emptyRing = document.createElementNS(SVG_NS, 'circle');
+  emptyRing.setAttribute('cx', CX);
+  emptyRing.setAttribute('cy', CY);
+  emptyRing.setAttribute('r', (R_OUTER + R_INNER) / 2);
+  emptyRing.setAttribute('fill', 'none');
+  emptyRing.setAttribute('stroke', 'rgba(148,163,184,0.22)');
+  emptyRing.setAttribute('stroke-width', R_OUTER - R_INNER);
+  pieSvg.appendChild(emptyRing);
+
+  var slicePaths = {};
+  var statCards = {};
+
+  SERIES_META.forEach(function(m){
+    var path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('fill', m.cssVar);
+    path.setAttribute('stroke', 'var(--slice-stroke)');
+    path.setAttribute('stroke-width', '2.5');
+    path.classList.add('pie-slice');
+    path.dataset.series = m.key;
+
+    path.addEventListener('pointerenter', function(){
+      hoveredSlice = m.key;
+      syncPieUI();
+    });
+    path.addEventListener('pointerleave', function(){
+      if (hoveredSlice === m.key){
+        hoveredSlice = null;
+        syncPieUI();
+      }
+    });
+    path.addEventListener('click', function(){
+      handleSliceOrCardClick(m.key);
+    });
+
+    pieSvg.appendChild(path);
+    slicePaths[m.key] = path;
+
+    // Breakdown stat button
+    var card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'pie-stat';
+    card.dataset.series = m.key;
+    card.innerHTML =
+      '<div class="ps-top"><span>' + m.short + '</span><span class="ps-dot"></span></div>' +
+      '<div class="ps-val mono">₹0</div>' +
+      '<div class="ps-pct">0% of total</div>';
+    card.addEventListener('pointerenter', function(){
+      hoveredSlice = m.key;
+      syncPieUI();
+    });
+    card.addEventListener('pointerleave', function(){
+      if (hoveredSlice === m.key){
+        hoveredSlice = null;
+        syncPieUI();
+      }
+    });
+    card.addEventListener('click', function(){
+      handleSliceOrCardClick(m.key);
+    });
+    pieBreakdown.appendChild(card);
+    statCards[m.key] = {
+      el: card,
+      val: card.querySelector('.ps-val'),
+      pct: card.querySelector('.ps-pct')
+    };
+  });
+
+  var centerLabel = document.createElementNS(SVG_NS, 'text');
+  centerLabel.setAttribute('x', CX);
+  centerLabel.setAttribute('y', CY - 10);
+  centerLabel.setAttribute('text-anchor', 'middle');
+  centerLabel.setAttribute('fill', 'var(--muted)');
+  centerLabel.setAttribute('font-size', '12');
+  centerLabel.setAttribute('font-weight', '800');
+  centerLabel.setAttribute('letter-spacing', '0.08em');
+  pieSvg.appendChild(centerLabel);
+
+  var centerVal = document.createElementNS(SVG_NS, 'text');
+  centerVal.setAttribute('x', CX);
+  centerVal.setAttribute('y', CY + 16);
+  centerVal.setAttribute('text-anchor', 'middle');
+  centerVal.setAttribute('fill', 'var(--ink)');
+  centerVal.setAttribute('font-size', '21');
+  centerVal.setAttribute('font-weight', '900');
+  pieSvg.appendChild(centerVal);
+
+  pieWrap.appendChild(pieSvg);
 
   function polarToCartesian(cx, cy, r, angleDeg){
     var rad = (angleDeg - 90) * Math.PI / 180;
-    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    return {x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad)};
   }
 
   function describeSlice(cx, cy, rOuter, rInner, startDeg, endDeg){
+    var span = endDeg - startDeg;
+    if (span <= 0.05) return '';
+    if (span >= 359.95) endDeg = startDeg + 359.95;
     var p1 = polarToCartesian(cx, cy, rOuter, startDeg);
     var p2 = polarToCartesian(cx, cy, rOuter, endDeg);
     var p3 = polarToCartesian(cx, cy, rInner, endDeg);
@@ -750,243 +919,335 @@
     ].join(' ');
   }
 
-  function drawPie(t){
-    var pieWrap = document.getElementById('pieWrap');
-    var breakdown = document.getElementById('pieBreakdown');
-    pieWrap.innerHTML = '';
-    breakdown.innerHTML = '';
+  // Smooth pie angle morphing
+  var displayedPieVals = {your:0, employer:0, pension:0, interest:0};
+  var sliceMidAngles = {your:0, employer:0, pension:0, interest:0};
+  var pieRaf = 0;
 
-    var activeItems = SERIES_META.filter(function(m){ return activeSeries[m.key] && t[m.key] > 0; });
-    var activeTotal = activeItems.reduce(function(sum, m){ return sum + t[m.key]; }, 0);
-    var allTotal = t.your + t.employer + t.pension + t.interest;
+  function getTargetPieVals(){
+    return {
+      your: (!isolatedSeries || isolatedSeries === 'your') ? currentTotals.your : 0,
+      employer: (!isolatedSeries || isolatedSeries === 'employer') ? currentTotals.employer : 0,
+      pension: (!isolatedSeries || isolatedSeries === 'pension') ? currentTotals.pension : 0,
+      interest: (!isolatedSeries || isolatedSeries === 'interest') ? currentTotals.interest : 0
+    };
+  }
 
-    var ns = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 320 320');
-
-    var cx = 160, cy = 160, rOuter = 136, rInner = 78;
-    var ringMid = (rOuter + rInner) / 2;
-    var ringWidth = rOuter - rInner;
-
-    if (!activeItems.length || activeTotal <= 0){
-      var emptyRing = document.createElementNS(ns, 'circle');
-      emptyRing.setAttribute('cx', cx);
-      emptyRing.setAttribute('cy', cy);
-      emptyRing.setAttribute('r', ringMid);
-      emptyRing.setAttribute('fill', 'none');
-      emptyRing.setAttribute('stroke', 'rgba(148,163,184,0.22)');
-      emptyRing.setAttribute('stroke-width', ringWidth);
-      svg.appendChild(emptyRing);
-    } else if (activeItems.length === 1){
-      var onlyMeta = activeItems[0];
-      var onlyColor = getSeriesColor(onlyMeta);
-      var fullRing = document.createElementNS(ns, 'circle');
-      fullRing.setAttribute('cx', cx);
-      fullRing.setAttribute('cy', cy);
-      fullRing.setAttribute('r', ringMid);
-      fullRing.setAttribute('fill', 'none');
-      fullRing.setAttribute('stroke', onlyColor);
-      fullRing.setAttribute('stroke-width', ringWidth);
-      fullRing.classList.add('pie-slice', 'selected');
-      fullRing.addEventListener('pointerenter', function(){ updateCallout(onlyMeta, t[onlyMeta.key], activeTotal); });
-      fullRing.addEventListener('click', function(){
-        selectedSlice = selectedSlice === onlyMeta.key ? null : onlyMeta.key;
-        drawPie(t);
-      });
-      svg.appendChild(fullRing);
-    } else {
-      var angle = 0;
-      activeItems.forEach(function(m){
-        var val = t[m.key];
-        var sweep = (val / activeTotal) * 360;
-        var color = getSeriesColor(m);
-        var path = document.createElementNS(ns, 'path');
-        path.setAttribute('d', describeSlice(cx, cy, rOuter, rInner, angle, angle + sweep));
-        path.setAttribute('fill', color);
-        path.setAttribute('stroke', 'rgba(15,23,42,0.45)');
-        path.setAttribute('stroke-width', '2');
-        path.classList.add('pie-slice');
-        if (selectedSlice === m.key) path.classList.add('selected');
-
-        path.addEventListener('pointerenter', function(){ updateCallout(m, val, activeTotal); });
-        path.addEventListener('click', function(){
-          selectedSlice = selectedSlice === m.key ? null : m.key;
-          drawPie(t);
-        });
-        svg.appendChild(path);
+  function paintPieGeometry(vals){
+    var total = vals.your + vals.employer + vals.pension + vals.interest;
+    emptyRing.style.opacity = total > 0.5 ? '0' : '1';
+    var angle = 0;
+    SERIES_META.forEach(function(m){
+      var v = vals[m.key];
+      var path = slicePaths[m.key];
+      if (total <= 0.5 || v <= 0.5){
+        path.setAttribute('d', '');
+        sliceMidAngles[m.key] = angle;
+      } else {
+        var sweep = (v / total) * 360;
+        path.setAttribute('d', describeSlice(CX, CY, R_OUTER, R_INNER, angle, angle + sweep));
+        sliceMidAngles[m.key] = angle + sweep / 2;
         angle += sweep;
+      }
+    });
+    updateSliceTransforms();
+  }
+
+  function animatePieToTarget(){
+    if (pieRaf) cancelAnimationFrame(pieRaf);
+    var start = {
+      your: displayedPieVals.your,
+      employer: displayedPieVals.employer,
+      pension: displayedPieVals.pension,
+      interest: displayedPieVals.interest
+    };
+    var target = getTargetPieVals();
+    var duration = 360;
+    var startTime = null;
+
+    function tick(ts){
+      if (!startTime) startTime = ts;
+      var p = Math.min((ts - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      SERIES_META.forEach(function(m){
+        displayedPieVals[m.key] = start[m.key] + (target[m.key] - start[m.key]) * eased;
       });
+      paintPieGeometry(displayedPieVals);
+      if (p < 1){
+        pieRaf = requestAnimationFrame(tick);
+      } else {
+        displayedPieVals = target;
+        paintPieGeometry(displayedPieVals);
+        pieRaf = 0;
+      }
     }
+    pieRaf = requestAnimationFrame(tick);
+  }
 
-    var focusKey = selectedSlice || (activeItems.length === 1 ? activeItems[0].key : null);
-    var focusMeta = SERIES_META.find(function(m){ return m.key === focusKey && activeSeries[m.key]; });
-    var centerAmt = focusMeta ? t[focusMeta.key] : activeTotal;
-    var centerLabel = focusMeta ? focusMeta.short : 'Total';
-
-    var tLabel = document.createElementNS(ns, 'text');
-    tLabel.setAttribute('x', cx);
-    tLabel.setAttribute('y', cy - 10);
-    tLabel.setAttribute('text-anchor', 'middle');
-    tLabel.setAttribute('fill', 'var(--muted)');
-    tLabel.setAttribute('font-size', '12');
-    tLabel.setAttribute('font-weight', '800');
-    tLabel.textContent = centerLabel.toUpperCase();
-    svg.appendChild(tLabel);
-
-    var tVal = document.createElementNS(ns, 'text');
-    tVal.setAttribute('x', cx);
-    tVal.setAttribute('y', cy + 16);
-    tVal.setAttribute('text-anchor', 'middle');
-    tVal.setAttribute('fill', focusMeta ? getSeriesColor(focusMeta) : 'var(--ink)');
-    tVal.setAttribute('font-size', '20');
-    tVal.setAttribute('font-weight', '900');
-    tVal.textContent = fmtMoney(centerAmt);
-    svg.appendChild(tVal);
-
-    pieWrap.appendChild(svg);
+  function updateSliceTransforms(){
+    var activeFocus = hoveredSlice || selectedSlice || isolatedSeries;
+    var targetVals = getTargetPieVals();
+    var visibleCount = SERIES_META.filter(function(m){ return targetVals[m.key] > 0; }).length;
 
     SERIES_META.forEach(function(m){
-      var val = t[m.key];
-      var pct = allTotal > 0 ? Math.round((val / allTotal) * 100) : 0;
-      var color = getSeriesColor(m);
-      var isSelected = selectedSlice === m.key || isolatedSeries === m.key;
-      var card = document.createElement('div');
-      card.className = 'pie-stat' + (isSelected ? ' active' : '');
-      card.setAttribute('data-series', m.key);
-      card.style.opacity = activeSeries[m.key] ? '1' : '0.45';
-      card.innerHTML =
-        '<div class="ps-top"><span>' + m.short + '</span><span style="width:8px;height:8px;border-radius:50%;background:' + color + ';box-shadow:0 0 8px ' + color + ';"></span></div>' +
-        '<div class="ps-val mono">' + fmtMoney(val) + '</div>' +
-        '<div class="ps-pct">' + pct + '% of total</div>';
-      card.addEventListener('click', function(){
-        selectedSlice = selectedSlice === m.key ? null : m.key;
-        drawPie(t);
-      });
-      breakdown.appendChild(card);
+      var path = slicePaths[m.key];
+      var isFocused = activeFocus === m.key;
+      var isDimmed = Boolean(activeFocus && !isFocused);
+
+      path.classList.toggle('selected', isFocused);
+      path.classList.toggle('dimmed', isDimmed);
+
+      if (isFocused && visibleCount > 1 && targetVals[m.key] > 0){
+        var rad = (sliceMidAngles[m.key] - 90) * Math.PI / 180;
+        var dx = Math.cos(rad) * 8;
+        var dy = Math.sin(rad) * 8;
+        path.style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px)';
+        path.style.filter = 'drop-shadow(0 8px 16px rgba(0,0,0,0.32))';
+      } else {
+        path.style.transform = 'translate(0px,0px)';
+        path.style.filter = isFocused ? 'drop-shadow(0 6px 14px rgba(0,0,0,0.28))' : 'none';
+      }
+    });
+  }
+
+  function syncPieUI(){
+    var allTotal = sumTotals(currentTotals);
+    var activeFocus = hoveredSlice || selectedSlice || isolatedSeries;
+    var focusMeta = activeFocus ? SERIES_BY_KEY[activeFocus] : null;
+
+    // 1. Legend buttons
+    document.querySelectorAll('#pieLegend .item').forEach(function(btn){
+      var k = btn.dataset.series;
+      var isIsolated = isolatedSeries === k;
+      var isSelected = !isolatedSeries && selectedSlice === k;
+      btn.classList.toggle('active', isIsolated || isSelected);
+      btn.classList.toggle('dimmed', Boolean(isolatedSeries && !isIsolated));
     });
 
-    var callout = document.getElementById('pieCallout');
+    // 2. Stat cards
+    SERIES_META.forEach(function(m){
+      var val = currentTotals[m.key];
+      var pct = allTotal > 0 ? Math.round((val / allTotal) * 100) : 0;
+      var card = statCards[m.key];
+      card.val.textContent = fmtMoney(val);
+      card.pct.textContent = pct + '% of total';
+
+      var isActive = (selectedSlice === m.key) || (isolatedSeries === m.key);
+      var isDimmed = Boolean((isolatedSeries && isolatedSeries !== m.key) || (!isolatedSeries && selectedSlice && selectedSlice !== m.key));
+      card.el.classList.toggle('active', isActive);
+      card.el.classList.toggle('dimmed', isDimmed);
+    });
+
+    // 3. Center donut text
     if (focusMeta){
-      updateCallout(focusMeta, t[focusMeta.key], activeTotal);
+      centerLabel.textContent = focusMeta.short.toUpperCase();
+      centerLabel.setAttribute('fill', focusMeta.cssVar);
+      centerVal.textContent = fmtMoney(currentTotals[focusMeta.key]);
+      centerVal.setAttribute('fill', focusMeta.cssVar);
     } else {
-      callout.style.borderColor = 'var(--line)';
-      callout.style.background = 'var(--surface-2)';
+      centerLabel.textContent = 'TOTAL';
+      centerLabel.setAttribute('fill', 'var(--muted)');
+      centerVal.textContent = fmtMoney(allTotal);
+      centerVal.setAttribute('fill', 'var(--ink)');
+    }
+
+    // 4. Callout bar
+    if (focusMeta){
+      var fVal = currentTotals[focusMeta.key];
+      var fPct = allTotal > 0 ? ((fVal / allTotal) * 100).toFixed(1) : '0.0';
+      pieCallout.dataset.series = focusMeta.key;
+      pieCallout.classList.add('colored');
+      calloutLabel.textContent = focusMeta.label + (isolatedSeries === focusMeta.key ? ' · Isolated' : '');
+      calloutAmt.textContent = fmtMoney(fVal);
+      calloutPct.textContent = fPct + '% of combined balance';
+    } else {
+      delete pieCallout.dataset.series;
+      pieCallout.classList.remove('colored');
       var coLabel = (selected.current && selected.previous)
         ? COMPANY_NAMES.current + ' + ' + COMPANY_NAMES.previous
         : selected.current ? COMPANY_NAMES.current
         : selected.previous ? COMPANY_NAMES.previous : 'None selected';
-      document.getElementById('calloutLabel').textContent = activeItems.length ? 'Active total' : 'No data selected';
-      document.getElementById('calloutAmt').textContent = fmtMoney(activeTotal);
-      document.getElementById('calloutPct').textContent = coLabel + ' · ' + (allTotal > 0 ? Math.round((activeTotal / allTotal) * 100) + '% of combined balance' : '0% of total');
+      calloutLabel.textContent = allTotal > 0 ? 'Active total' : 'No data selected';
+      calloutAmt.textContent = fmtMoney(allTotal);
+      calloutPct.textContent = coLabel + ' · ' + (allTotal > 0 ? '100% of selected balance' : '0% of total');
     }
+
+    // 5. Slice highlights
+    updateSliceTransforms();
   }
 
-  function updateCallout(meta, val, activeTotal){
-    var color = getSeriesColor(meta);
-    var callout = document.getElementById('pieCallout');
-    callout.style.borderColor = color;
-    callout.style.background = 'color-mix(in srgb, ' + color + ' 12%, var(--surface-2))';
-    var pct = activeTotal > 0 ? ((val / activeTotal) * 100).toFixed(1) : '0.0';
-    document.getElementById('calloutLabel').textContent = meta.label;
-    document.getElementById('calloutAmt').textContent = fmtMoney(val);
-    document.getElementById('calloutPct').textContent = pct + '% of active pie';
+  function handleLegendClick(key){
+    if (isolatedSeries === key){
+      isolatedSeries = null;
+      selectedSlice = null;
+    } else {
+      isolatedSeries = key;
+      selectedSlice = key;
+    }
+    hoveredSlice = null;
+    animatePieToTarget();
+    syncPieUI();
   }
 
+  function handleSliceOrCardClick(key){
+    if (isolatedSeries && isolatedSeries !== key){
+      isolatedSeries = null;
+      selectedSlice = key;
+      animatePieToTarget();
+    } else if (isolatedSeries === key){
+      isolatedSeries = null;
+      selectedSlice = null;
+      animatePieToTarget();
+    } else {
+      selectedSlice = (selectedSlice === key) ? null : key;
+    }
+    hoveredSlice = null;
+    syncPieUI();
+  }
+
+  document.querySelectorAll('#pieLegend .item').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      handleLegendClick(btn.dataset.series);
+    });
+  });
+
+  // Company filter
+  function updateCompanyUI(){
+    document.querySelectorAll('.company-item').forEach(function(label){
+      var cb = label.querySelector('input');
+      label.classList.toggle('selected', cb.checked);
+    });
+    if (selected.current && selected.previous) statusBadge.textContent = 'Both companies';
+    else if (selected.current) statusBadge.textContent = COMPANY_NAMES.current + ' only';
+    else if (selected.previous) statusBadge.textContent = COMPANY_NAMES.previous + ' only';
+    else statusBadge.textContent = 'None selected';
+  }
+
+  document.querySelectorAll('.company-item').forEach(function(label){
+    var cb = label.querySelector('input');
+    cb.addEventListener('change', function(){
+      selected[label.dataset.co] = this.checked;
+      updateCompanyUI();
+      renderAll();
+    });
+  });
+
+  // Table rendering (batched via DocumentFragment)
   function renderTable(txns){
-    var body = document.getElementById('txnBody');
-    body.innerHTML = '';
-    var sorted = txns.slice().sort(function(a,b){ return b.date.localeCompare(a.date); });
-    document.getElementById('txnCount').textContent = sorted.length + ' transactions';
-    if (!sorted.length){
-      body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:40px;">No companies selected — all balances are ₹0.</td></tr>';
+    txnCount.textContent = txns.length + ' transactions';
+    if (!txns.length){
+      txnBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:40px;">No companies selected — all balances are ₹0.</td></tr>';
       return;
     }
-    sorted.forEach(function(t, idx){
+    var frag = document.createDocumentFragment();
+    for (var idx=0; idx<txns.length; idx++){
+      var t = txns[idx];
       var tr = document.createElement('tr');
-      tr.className = 'fade-in';
       if (t.interest > 0) tr.classList.add('interest-row');
-      tr.style.animationDelay = Math.min(0.4, idx * 0.015) + 's';
+      tr.style.animationDelay = Math.min(0.28, idx * 0.012) + 's';
       var chipClass = t.co === 'current' ? 'chip-current' : 'chip-prev';
       var dateLabel = t.interest > 0
-        ? '<span class="interest-pill mono">ANNUAL-INTREST</span>'
+        ? '<span class="interest-pill mono">ANNUAL INTEREST</span>'
         : '<span class="date-col mono">' + fmtDate(t.date) + '</span>';
-      var yourHTML = t.your ? '<span class="pos mono">' + fmtMoney(t.your) + '</span>' : '<span class="zero mono">—</span>';
-      var erHTML = t.employer ? '<span class="pos mono">' + fmtMoney(t.employer) + '</span>' : '<span class="zero mono">—</span>';
-      var peHTML = t.pension ? '<span class="pos mono">' + fmtMoney(t.pension) + '</span>' : '<span class="zero mono">—</span>';
-      var intHTML = t.interest ? '<span class="pos mono">' + fmtMoney(t.interest) + '</span>' : '<span class="zero mono">—</span>';
       tr.innerHTML =
         '<td>' + dateLabel + '</td>' +
         '<td style="text-align:center;"><span class="company-chip ' + chipClass + '">' + LEDGER_CODES[t.co] + '</span></td>' +
-        '<td style="text-align:right;">' + yourHTML + '</td>' +
-        '<td style="text-align:right;">' + erHTML + '</td>' +
-        '<td style="text-align:right;">' + peHTML + '</td>' +
-        '<td style="text-align:right;">' + intHTML + '</td>';
-      body.appendChild(tr);
+        '<td style="text-align:right;">' + (t.your ? '<span class="pos mono">' + fmtMoney(t.your) + '</span>' : '<span class="zero mono">—</span>') + '</td>' +
+        '<td style="text-align:right;">' + (t.employer ? '<span class="pos mono">' + fmtMoney(t.employer) + '</span>' : '<span class="zero mono">—</span>') + '</td>' +
+        '<td style="text-align:right;">' + (t.pension ? '<span class="pos mono">' + fmtMoney(t.pension) + '</span>' : '<span class="zero mono">—</span>') + '</td>' +
+        '<td style="text-align:right;">' + (t.interest ? '<span class="pos mono">' + fmtMoney(t.interest) + '</span>' : '<span class="zero mono">—</span>') + '</td>';
+      frag.appendChild(tr);
+    }
+    txnBody.innerHTML = '';
+    txnBody.appendChild(frag);
+  }
+
+  function renderKPIs(t){
+    var grand = sumTotals(t);
+    animateCounter(kpiEls.your.val, t.your);
+    animateCounter(kpiEls.employer.val, t.employer);
+    animateCounter(kpiEls.pension.val, t.pension);
+    animateCounter(kpiEls.interest.val, t.interest);
+    animateCounter(kpiEls.total.val, grand);
+
+    SERIES_META.forEach(function(m){
+      kpiEls[m.key].sub.textContent = grand > 0 ? Math.round((t[m.key] / grand) * 100) + '% of total' : '0% of total';
     });
   }
 
-  function render(){
-    var txns = filterTxns();
-    var t = totals(txns);
-    var grand = t.your + t.employer + t.pension + t.interest;
-
-    animateCounter(document.getElementById('valYour'), t.your);
-    animateCounter(document.getElementById('valEmployer'), t.employer);
-    animateCounter(document.getElementById('valPension'), t.pension);
-    animateCounter(document.getElementById('valInterest'), t.interest);
-    animateCounter(document.getElementById('valTotal'), grand);
-
-    var subs = [document.getElementById('subYour'),document.getElementById('subEmployer'),document.getElementById('subPension'),document.getElementById('subInterest')];
-    var vals = [t.your,t.employer,t.pension,t.interest];
-    vals.forEach(function(v,k){ subs[k].textContent = grand > 0 ? Math.round(v/grand*100) + '% of total' : '0% of total'; });
-
-    var curT = companyTotals('current');
-    var prevT = companyTotals('previous');
-    document.getElementById('coAmtCurrent').textContent = fmtMoney(curT.your+curT.employer+curT.pension+curT.interest);
-    document.getElementById('coAmtPrevious').textContent = fmtMoney(prevT.your+prevT.employer+prevT.pension+prevT.interest);
-
-    syncLegendUI();
-    drawPie(t);
+  function renderAll(){
+    var txns = ALL_TXNS.filter(function(t){ return selected[t.co]; });
+    currentTotals = calcTotals(txns);
+    renderKPIs(currentTotals);
+    animatePieToTarget();
+    syncPieUI();
     renderTable(txns);
     updateCompanyUI();
   }
 
+  // DPR-scaled, single-loop confetti
+  var confettiCanvas = document.getElementById('confetti');
+  var confettiCtx = confettiCanvas.getContext('2d');
+  var confettiParts = [];
+  var confettiRaf = 0;
+
   function fireConfetti(count){
-    var canvas = document.getElementById('confetti');
-    var ctx = canvas.getContext('2d');
-    var W = canvas.width = window.innerWidth, H = canvas.height = window.innerHeight;
-    var parts = [];
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = window.innerWidth, H = window.innerHeight;
+    confettiCanvas.width = W * dpr;
+    confettiCanvas.height = H * dpr;
+    confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
     var colors = ['#ef4444','#f97316','#fbbf24','#22d3ee','#10b981','#a855f7','#f472b6'];
-    for (var i=0;i<count;i++){
-      parts.push({
-        x:W/2, y:H/2,
-        vx:(Math.random()-0.5)*18, vy:(Math.random()-0.5)*18 - 6,
-        color:colors[Math.floor(Math.random()*colors.length)],
-        size:Math.random()*8+4, rot:Math.random()*360, rotSp:(Math.random()-0.5)*12,
-        life:90+Math.random()*50
+    for (var i=0; i<count; i++){
+      confettiParts.push({
+        x: W / 2, y: H / 2,
+        vx: (Math.random() - 0.5) * 16,
+        vy: (Math.random() - 0.5) * 16 - 5,
+        color: colors[i % colors.length],
+        size: Math.random() * 7 + 4,
+        rot: Math.random() * 360,
+        rotSp: (Math.random() - 0.5) * 11,
+        life: 80 + Math.random() * 45
       });
     }
-    var frame = 0;
-    function tick(){
-      ctx.clearRect(0,0,W,H);
-      var alive = false;
-      parts.forEach(function(p){
-        if (p.life<=0) return;
-        alive = true;
-        p.x+=p.vx; p.y+=p.vy; p.vy+=0.45; p.rot+=p.rotSp; p.life--;
-        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
-        ctx.fillStyle=p.color; ctx.globalAlpha=p.life/140;
-        ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size); ctx.restore();
-      });
-      frame++;
-      if (alive && frame<220) requestAnimationFrame(tick);
-      else ctx.clearRect(0,0,W,H);
+    if (!confettiRaf){
+      confettiRaf = requestAnimationFrame(tickConfetti);
     }
-    requestAnimationFrame(tick);
   }
 
-  setTimeout(function(){ fireConfetti(40); }, 200);
-  render();
+  function tickConfetti(){
+    var W = window.innerWidth, H = window.innerHeight;
+    confettiCtx.clearRect(0, 0, W, H);
+    for (var i = confettiParts.length - 1; i >= 0; i--){
+      var p = confettiParts[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.42;
+      p.rot += p.rotSp;
+      p.life--;
+      if (p.life <= 0){
+        confettiParts.splice(i, 1);
+        continue;
+      }
+      confettiCtx.save();
+      confettiCtx.translate(p.x, p.y);
+      confettiCtx.rotate(p.rot * Math.PI / 180);
+      confettiCtx.fillStyle = p.color;
+      confettiCtx.globalAlpha = Math.min(1, p.life / 60);
+      confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      confettiCtx.restore();
+    }
+    if (confettiParts.length > 0){
+      confettiRaf = requestAnimationFrame(tickConfetti);
+    } else {
+      confettiCtx.clearRect(0, 0, W, H);
+      confettiRaf = 0;
+    }
+  }
+
+  setTimeout(function(){ fireConfetti(36); }, 180);
+  renderAll();
 })();
 </script>
 
