@@ -259,10 +259,10 @@
   .pie-callout .amt{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:4px;}
   @keyframes popIn{0%{transform:scale(0.85);opacity:0;}100%{transform:scale(1);opacity:1;}}
 
-  /* Table */
+  /* Table - compact, no horizontal scroll */
   .table-card{
     background:var(--surface);border:var(--glass-border);border-radius:var(--radius);
-    margin:26px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    margin:26px 0;overflow:hidden;
     backdrop-filter:blur(18px);box-shadow:var(--shadow);position:relative;
   }
   .table-card::before{
@@ -270,18 +270,18 @@
   }
   .table-header{
     display:flex;justify-content:space-between;align-items:center;
-    padding:18px 24px;border-bottom:var(--glass-border);background:rgba(0,0,0,0.12);
+    padding:16px 20px;border-bottom:var(--glass-border);background:rgba(0,0,0,0.12);
   }
   [data-theme="light"] .table-header{background:rgba(0,0,0,0.03);}
   .table-header h3{font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-0.01em;}
   .table-header .count{font-size:12px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums;}
-  table{width:100%;border-collapse:collapse;border-spacing:0;font-size:13px;}
+  table{width:100%;table-layout:fixed;border-collapse:collapse;border-spacing:0;font-size:12.5px;}
   th{
-    text-align:left;padding:15px 18px;font-size:10px;font-weight:900;
-    text-transform:uppercase;letter-spacing:0.16em;color:var(--muted);
-    border-bottom:1px solid var(--line);white-space:nowrap;
+    text-align:left;padding:12px 10px;font-size:9.5px;font-weight:900;
+    text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);
+    border-bottom:1px solid var(--line);overflow:hidden;text-overflow:ellipsis;
   }
-  td{padding:14px 18px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:middle;}
+  td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:middle;}
   tr{transition:all 0.25s ease;animation:slideRow 0.55s cubic-bezier(0.34,1.56,0.64,1) both;}
   tr:nth-child(2n){background:rgba(255,255,255,0.03);}
   [data-theme="light"] tr:nth-child(2n){background:rgba(0,0,0,0.02);}
@@ -293,22 +293,25 @@
     border-bottom:2px solid #34d399;
   }
   tr.interest-row td:first-child{
-    border-left:5px solid #10b981;
-    border-top-left-radius:10px;
-    border-bottom-left-radius:10px;
+    border-left:4px solid #10b981;
   }
   tr.interest-row td:last-child{
-    border-right:5px solid #10b981;
-    border-top-right-radius:10px;
-    border-bottom-right-radius:10px;
+    border-right:4px solid #10b981;
   }
   [data-theme="light"] tr.interest-row td{
     background:rgba(16,185,129,0.18) !important;
   }
-  .interest-tag{
-    display:inline-block;margin-left:6px;font-size:9px;font-weight:900;
-    background:#10b981;color:#052e16;padding:2px 6px;border-radius:6px;
-    letter-spacing:0.08em;text-transform:uppercase;vertical-align:middle;
+  .interest-pill{
+    display:inline-block;
+    white-space:nowrap;
+    background:#10b981;
+    color:#052e16;
+    font-size:9px;
+    font-weight:900;
+    padding:3px 7px;
+    border-radius:999px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
   }
 
   tr:hover td{background:rgba(239,68,68,0.08);}
@@ -321,16 +324,16 @@
   .company-chip{
     display:inline-block;
     white-space:nowrap;
-    font-size:10px;
+    font-size:9.5px;
     font-weight:900;
-    padding:5px 10px;
+    padding:4px 8px;
     border-radius:999px;
-    letter-spacing:0.08em;
+    letter-spacing:0.05em;
     text-transform:uppercase;
   }
   .chip-current{background:rgba(239,68,68,0.14);color:var(--accent);border:1px solid rgba(239,68,68,0.4);}
   .chip-prev{background:rgba(168,85,247,0.14);color:var(--pension);border:1px solid rgba(168,85,247,0.4);}
-  .date-col{font-weight:800;color:var(--ink);font-size:13px;white-space:nowrap;}
+  .date-col{font-weight:800;color:var(--ink);font-size:12px;white-space:nowrap;}
   .empty-state{
     text-align:center;padding:60px 24px;color:var(--muted);
   }
@@ -343,7 +346,7 @@
   .footnote b{color:var(--ink);}
 
   @media (max-width:760px){
-    .wrap{padding:0 14px 110px;}
+    .wrap{padding:0 10px 110px;}
     header.top{padding:22px 0 8px;}
     .brand{font-size:18px;gap:8px;}
     .mark{width:32px;height:32px;font-size:14px;}
@@ -384,12 +387,14 @@
     .pie-callout .amt{font-size:18px;}
 
     .table-card{margin:20px 0;border-radius:18px;}
-    .table-header{padding:16px 18px;}
+    .table-header{padding:14px 14px;}
     .table-header h3{font-size:14px;}
-    table{font-size:12px;}
-    th,td{padding:11px 10px;}
-    .company-chip{font-size:9px;padding:4px 8px;letter-spacing:0.05em;}
-    .date-col{font-size:11.5px;}
+    table{font-size:10.5px;}
+    th{padding:9px 3px;font-size:7.5px;letter-spacing:0.02em;}
+    td{padding:8px 3px;}
+    .company-chip{font-size:7.5px;padding:3px 5px;letter-spacing:0.01em;}
+    .date-col{font-size:9.5px;}
+    .interest-pill{font-size:7.5px;padding:2px 5px;letter-spacing:0.02em;}
 
     .footnote{font-size:11px;margin-top:26px;padding-top:14px;}
   }
@@ -530,14 +535,22 @@
       <span class="count mono" id="txnCount">0</span>
     </div>
     <table>
+      <colgroup>
+        <col style="width:20%;">
+        <col style="width:24%;">
+        <col style="width:14%;">
+        <col style="width:14%;">
+        <col style="width:14%;">
+        <col style="width:14%;">
+      </colgroup>
       <thead>
         <tr>
           <th>Date</th>
           <th>Company</th>
-          <th style="text-align:right;">Your share</th>
-          <th style="text-align:right;">Employer</th>
-          <th style="text-align:right;">Pension</th>
-          <th style="text-align:right;">Interest</th>
+          <th style="text-align:right;">You</th>
+          <th style="text-align:right;">Emp</th>
+          <th style="text-align:right;">EPS</th>
+          <th style="text-align:right;">Int</th>
         </tr>
       </thead>
       <tbody id="txnBody"></tbody>
@@ -930,14 +943,14 @@
       var chipClass=t.co==='current'?'chip-current':'chip-prev';
       var isInterest = t.interest > 0;
       var dateLabel = isInterest
-        ? 'ANNUAL-INTREST<span class="interest-tag">INT</span>'
-        : fmtDate(t.date);
+        ? '<span class="interest-pill mono">ANNUAL-INTREST</span>'
+        : '<span class="date-col mono">'+fmtDate(t.date)+'</span>';
       var yourHTML=t.your?'<span class="pos mono">'+fmtMoney(t.your)+'</span>':'<span class="zero mono">\u2014</span>';
       var erHTML=t.employer?'<span class="pos mono">'+fmtMoney(t.employer)+'</span>':'<span class="zero mono">\u2014</span>';
       var peHTML=t.pension?'<span class="pos mono">'+fmtMoney(t.pension)+'</span>':'<span class="zero mono">\u2014</span>';
       var intHTML=t.interest?'<span class="pos mono">'+fmtMoney(t.interest)+'</span>':'<span class="zero mono">\u2014</span>';
       tr.innerHTML=
-        '<td data-label="Date"><span class="date-col mono">'+dateLabel+'</span></td>'+
+        '<td data-label="Date">'+dateLabel+'</td>'+
         '<td data-label="Company"><span class="company-chip '+chipClass+'">'+COMPANY_NAMES[t.co]+'</span></td>'+
         '<td data-label="Your share" style="text-align:right;">'+yourHTML+'</td>'+
         '<td data-label="Employer" style="text-align:right;">'+erHTML+'</td>'+
