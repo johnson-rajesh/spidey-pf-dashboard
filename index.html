@@ -1,5 +1,14 @@
+Added a **palette switcher button with a glass dropdown** right next to the dark/light mode toggle. It works independently with both **Dark** and **Light** modes, saves your choice to `localStorage`, and updates the entire page's surfaces, gradients, KPI bars, selected company card, pie chart, callout bar, badges, and confetti colors.
+
+### 4 Included Color Combos
+- **Spidey Crimson:** Red, Orange & Amber on Midnight Slate
+- **Cyber Neon:** Electric Cyan, Indigo & Pink on Deep Space Navy
+- **Emerald Vault:** Mint Emerald, Teal & Gold on Deep Forest Slate
+- **Royal Amethyst:** Violet, Fuchsia & Rose on Obsidian Plum
+
+```html
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-palette="spidey">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,6 +22,7 @@
     --muted:#94a3b8;
     --line:#334155;
     --accent:#ef4444;
+    --accent-rgb:239,68,68;
     --accent-2:#f97316;
     --accent-3:#fbbf24;
     --accent-4:#22d3ee;
@@ -30,21 +40,19 @@
     --shadow:0 24px 56px -16px rgba(0,0,0,0.48);
     --shadow-2:0 8px 24px -4px rgba(0,0,0,0.38);
     --glass-border:1px solid rgba(255,255,255,0.08);
-    --glass-hover:rgba(239,68,68,0.45);
+    --glass-hover:rgba(var(--accent-rgb),0.45);
     --slice-stroke:#162033;
     --font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   }
+
+  /* Light Mode Base */
   [data-theme="light"]{
     --bg:#f8fafc;
     --surface:rgba(255,255,255,0.88);
-    --surface-2:rgba(241,245,249,0.82);
+    --surface-2:rgba(241,245,249,0.84);
     --ink:#0f172a;
     --muted:#64748b;
     --line:#e2e8f0;
-    --accent:#ef4444;
-    --accent-2:#f97316;
-    --accent-3:#f59e0b;
-    --accent-4:#0891b2;
     --your:#dc2626;
     --your-rgb:220,38,38;
     --employer:#2563eb;
@@ -54,11 +62,141 @@
     --interest:#059669;
     --interest-rgb:5,150,105;
     --glass-border:1px solid rgba(15,23,42,0.08);
-    --glass-hover:rgba(220,38,38,0.3);
+    --glass-hover:rgba(var(--accent-rgb),0.32);
     --slice-stroke:#f1f5f9;
     --shadow:0 20px 48px -16px rgba(15,23,42,0.08);
     --shadow-2:0 8px 20px -4px rgba(15,23,42,0.07);
   }
+
+  /* Palette 2: Cyber Neon */
+  [data-palette="cyber"]{
+    --bg:#070b1a;
+    --surface:rgba(13,20,42,0.78);
+    --surface-2:rgba(22,33,66,0.66);
+    --line:#243563;
+    --slice-stroke:#101936;
+    --accent:#06b6d4;
+    --accent-rgb:6,182,212;
+    --accent-2:#3b82f6;
+    --accent-3:#ec4899;
+    --accent-4:#38bdf8;
+    --your:#06b6d4;
+    --your-rgb:6,182,212;
+    --employer:#6366f1;
+    --employer-rgb:99,102,241;
+    --pension:#ec4899;
+    --pension-rgb:236,72,153;
+    --interest:#22c55e;
+    --interest-rgb:34,197,94;
+    --success:#22c55e;
+  }
+  [data-theme="light"][data-palette="cyber"]{
+    --bg:#f2f7ff;
+    --surface:rgba(255,255,255,0.9);
+    --surface-2:rgba(232,241,255,0.85);
+    --line:#d4e2fa;
+    --slice-stroke:#eef4ff;
+    --accent:#0891b2;
+    --accent-rgb:8,145,178;
+    --accent-2:#2563eb;
+    --accent-3:#db2777;
+    --your:#0891b2;
+    --your-rgb:8,145,178;
+    --employer:#4f46e5;
+    --employer-rgb:79,70,229;
+    --pension:#db2777;
+    --pension-rgb:219,39,119;
+    --interest:#16a34a;
+    --interest-rgb:22,163,74;
+    --success:#16a34a;
+  }
+
+  /* Palette 3: Emerald Vault */
+  [data-palette="emerald"]{
+    --bg:#061411;
+    --surface:rgba(11,29,25,0.78);
+    --surface-2:rgba(18,44,38,0.66);
+    --line:#204c42;
+    --slice-stroke:#0e241f;
+    --accent:#10b981;
+    --accent-rgb:16,185,129;
+    --accent-2:#14b8a6;
+    --accent-3:#f59e0b;
+    --accent-4:#38bdf8;
+    --your:#10b981;
+    --your-rgb:16,185,129;
+    --employer:#0ea5e9;
+    --employer-rgb:14,165,233;
+    --pension:#f59e0b;
+    --pension-rgb:245,158,11;
+    --interest:#84cc16;
+    --interest-rgb:132,204,22;
+    --success:#10b981;
+  }
+  [data-theme="light"][data-palette="emerald"]{
+    --bg:#f2faf6;
+    --surface:rgba(255,255,255,0.9);
+    --surface-2:rgba(229,246,238,0.85);
+    --line:#cce8da;
+    --slice-stroke:#ecf8f2;
+    --accent:#059669;
+    --accent-rgb:5,150,105;
+    --accent-2:#0d9488;
+    --accent-3:#d97706;
+    --your:#059669;
+    --your-rgb:5,150,105;
+    --employer:#0284c7;
+    --employer-rgb:2,132,199;
+    --pension:#d97706;
+    --pension-rgb:217,119,6;
+    --interest:#65a30d;
+    --interest-rgb:101,163,13;
+    --success:#059669;
+  }
+
+  /* Palette 4: Royal Amethyst */
+  [data-palette="royal"]{
+    --bg:#120b1f;
+    --surface:rgba(26,17,44,0.78);
+    --surface-2:rgba(40,26,68,0.66);
+    --line:#442c6e;
+    --slice-stroke:#1e1333;
+    --accent:#8b5cf6;
+    --accent-rgb:139,92,246;
+    --accent-2:#d946ef;
+    --accent-3:#fb7185;
+    --accent-4:#38bdf8;
+    --your:#8b5cf6;
+    --your-rgb:139,92,246;
+    --employer:#38bdf8;
+    --employer-rgb:56,189,248;
+    --pension:#ec4899;
+    --pension-rgb:236,72,153;
+    --interest:#34d399;
+    --interest-rgb:52,211,153;
+    --success:#34d399;
+  }
+  [data-theme="light"][data-palette="royal"]{
+    --bg:#faf5ff;
+    --surface:rgba(255,255,255,0.9);
+    --surface-2:rgba(243,234,255,0.85);
+    --line:#e3d2fa;
+    --slice-stroke:#f5edff;
+    --accent:#7c3aed;
+    --accent-rgb:124,58,237;
+    --accent-2:#c026d3;
+    --accent-3:#e11d48;
+    --your:#7c3aed;
+    --your-rgb:124,58,237;
+    --employer:#0284c7;
+    --employer-rgb:2,132,199;
+    --pension:#db2777;
+    --pension-rgb:219,39,119;
+    --interest:#059669;
+    --interest-rgb:5,150,105;
+    --success:#059669;
+  }
+
   *{box-sizing:border-box;margin:0;padding:0;}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
   html.theme-transitioning *{transition:none !important;}
@@ -70,13 +208,14 @@
     line-height:1.5;
     min-height:100vh;
     overflow-x:hidden;
-    transition:background-color 0.4s ease, color 0.3s ease;
+    transition:background-color 0.35s ease, color 0.3s ease;
   }
 
   .wrap{max-width:1000px;margin:0 auto;padding:0 16px 100px;}
 
   /* Header */
   header.top{
+    position:relative;z-index:40;
     display:flex;align-items:center;justify-content:space-between;
     padding:26px 0 10px;
   }
@@ -88,7 +227,7 @@
     width:36px;height:36px;border-radius:12px;
     background:linear-gradient(135deg,var(--accent),var(--accent-3));
     display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;
-    box-shadow:0 8px 20px -6px rgba(var(--your-rgb),0.55);
+    box-shadow:0 8px 20px -6px rgba(var(--accent-rgb),0.55);
     transform:rotate(-4deg);
     transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
   }
@@ -98,7 +237,7 @@
   .brand .sub{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-top:1px;}
 
   .controls{display:flex;gap:10px;align-items:center;}
-  .theme-toggle{
+  .icon-btn{
     position:relative;
     width:44px;height:44px;border-radius:14px;border:var(--glass-border);
     background:var(--surface);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
@@ -107,15 +246,80 @@
     box-shadow:var(--shadow-2);
     -webkit-tap-highlight-color:transparent;
   }
-  .theme-toggle:hover{transform:translateY(-1px);}
-  .theme-toggle:active{transform:scale(0.92);}
+  .icon-btn:hover{transform:translateY(-1px);border-color:rgba(var(--accent-rgb),0.45);}
+  .icon-btn:active{transform:scale(0.92);}
+  .icon-btn svg{width:20px;height:20px;transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);}
+
   .theme-toggle.sunny{
     color:#f59e0b;
     box-shadow:0 0 22px rgba(245,158,11,0.32);
     border-color:rgba(245,158,11,0.45);
   }
-  .theme-toggle svg{width:20px;height:20px;transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);}
   .theme-toggle.sunny svg{transform:rotate(90deg);}
+
+  /* Palette Dropdown */
+  .palette-wrap{position:relative;}
+  .palette-btn.open{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(var(--accent-rgb),0.22), var(--shadow-2);
+    color:var(--accent);
+  }
+  .palette-btn .active-dot{
+    position:absolute;right:7px;bottom:7px;width:8px;height:8px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent-3));
+    box-shadow:0 0 0 2px var(--bg);
+  }
+  .palette-menu{
+    position:absolute;top:calc(100% + 10px);right:0;min-width:236px;
+    padding:8px;border-radius:18px;
+    background:var(--surface);border:var(--glass-border);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    box-shadow:0 24px 50px -12px rgba(0,0,0,0.45);
+    opacity:0;visibility:hidden;transform:translateY(-8px) scale(0.96);
+    transform-origin:top right;
+    transition:opacity 0.2s ease, transform 0.22s cubic-bezier(0.22,1,0.36,1), visibility 0.2s ease;
+    z-index:50;
+  }
+  [data-theme="light"] .palette-menu{
+    box-shadow:0 20px 44px -12px rgba(15,23,42,0.16);
+  }
+  .palette-menu.open{
+    opacity:1;visibility:visible;transform:translateY(0) scale(1);
+  }
+  .palette-menu-title{
+    font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.14em;
+    color:var(--muted);padding:6px 10px 8px;
+  }
+  .palette-option{
+    appearance:none;-webkit-appearance:none;font-family:inherit;
+    width:100%;display:flex;align-items:center;gap:11px;
+    padding:10px 10px;border-radius:12px;border:1px solid transparent;
+    background:transparent;color:var(--ink);cursor:pointer;text-align:left;
+    transition:background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+  }
+  .palette-option:hover{
+    background:var(--surface-2);
+  }
+  .palette-option.active{
+    background:rgba(var(--accent-rgb),0.14);
+    border-color:rgba(var(--accent-rgb),0.4);
+  }
+  .palette-swatches{
+    display:flex;align-items:center;flex:none;
+  }
+  .palette-swatches span{
+    width:13px;height:13px;border-radius:50%;
+    border:1.5px solid var(--bg);margin-left:-4px;
+  }
+  .palette-swatches span:first-child{margin-left:0;}
+  .palette-meta{display:flex;flex-direction:column;min-width:0;flex:1;}
+  .palette-name{font-size:13px;font-weight:800;line-height:1.2;color:var(--ink);}
+  .palette-desc{font-size:11px;font-weight:600;color:var(--muted);margin-top:2px;}
+  .palette-check{
+    width:16px;height:16px;color:var(--accent);opacity:0;transform:scale(0.6);
+    transition:opacity 0.18s ease, transform 0.2s cubic-bezier(0.34,1.56,0.64,1);flex:none;
+  }
+  .palette-option.active .palette-check{opacity:1;transform:scale(1);}
 
   /* Hero */
   .hero{margin:22px 0 4px;}
@@ -169,11 +373,11 @@
   }
   .total-card::before{
     content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;
-    background:radial-gradient(circle at 30% 30%, rgba(var(--your-rgb),0.12), transparent 50%);
+    background:radial-gradient(circle at 30% 30%, rgba(var(--accent-rgb),0.14), transparent 50%);
     pointer-events:none;
   }
   [data-theme="light"] .total-card::before{
-    background:radial-gradient(circle at 30% 30%, rgba(var(--your-rgb),0.06), transparent 50%);
+    background:radial-gradient(circle at 30% 30%, rgba(var(--accent-rgb),0.08), transparent 50%);
   }
   .total-card .inner{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;}
   .total-card .big{
@@ -184,7 +388,7 @@
   .total-card .badge{
     font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.18em;
     padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    color:#fff;box-shadow:0 12px 28px -10px rgba(var(--your-rgb),0.6);border:1px solid rgba(255,255,255,0.2);
+    color:#fff;box-shadow:0 12px 28px -10px rgba(var(--accent-rgb),0.6);border:1px solid rgba(255,255,255,0.2);
   }
 
   /* Company selector */
@@ -209,13 +413,13 @@
   }
   .company-item::after{
     content:"";position:absolute;inset:0;border-radius:20px;
-    background:linear-gradient(135deg,#dc2626,#ea580c);
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
     opacity:0;transition:opacity 0.28s ease;z-index:0;
   }
   .company-item.selected::after{opacity:1;}
   .company-item.selected{
     border-color:transparent;transform:translateY(-2px);
-    box-shadow:0 16px 36px -12px rgba(239,68,68,0.45);
+    box-shadow:0 16px 36px -12px rgba(var(--accent-rgb),0.48);
   }
   .company-item:active{transform:scale(0.98);}
   .company-item input{accent-color:#fff;width:22px;height:22px;cursor:pointer;position:relative;z-index:2;flex:none;}
@@ -227,7 +431,7 @@
   }
   .company-item.selected .name,
   .company-item.selected .amount{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.18);}
-  .company-item.selected .tag{background:rgba(255,255,255,0.94);color:#dc2626;border-color:transparent;}
+  .company-item.selected .tag{background:rgba(255,255,255,0.94);color:var(--accent);border-color:transparent;}
   .company-item .amount{
     position:relative;z-index:2;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;
     color:var(--ink);margin-left:auto;min-width:80px;text-align:right;flex:none;transition:color 0.2s ease;
@@ -389,20 +593,20 @@
   [data-theme="light"] tbody tr:nth-child(2n){background:rgba(0,0,0,0.02);}
 
   tr.interest-row td{
-    background:rgba(16,185,129,0.2) !important;
-    border-top:2px solid #34d399;
-    border-bottom:2px solid #34d399;
+    background:rgba(var(--interest-rgb),0.18) !important;
+    border-top:2px solid var(--interest);
+    border-bottom:2px solid var(--interest);
   }
-  tr.interest-row td:first-child{border-left:4px solid #10b981;}
-  tr.interest-row td:last-child{border-right:4px solid #10b981;}
-  [data-theme="light"] tr.interest-row td{background:rgba(16,185,129,0.14) !important;}
+  tr.interest-row td:first-child{border-left:4px solid var(--interest);}
+  tr.interest-row td:last-child{border-right:4px solid var(--interest);}
+  [data-theme="light"] tr.interest-row td{background:rgba(var(--interest-rgb),0.14) !important;}
   .interest-pill{
-    display:inline-block;white-space:nowrap;background:#10b981;color:#052e16;
+    display:inline-block;white-space:nowrap;background:var(--interest);color:#052e16;
     font-size:9px;font-weight:900;padding:3px 8px;border-radius:999px;
     letter-spacing:0.06em;text-transform:uppercase;
   }
 
-  tbody tr:hover td{background:rgba(var(--your-rgb),0.08);}
+  tbody tr:hover td{background:rgba(var(--accent-rgb),0.08);}
   .mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;}
   .pos{color:var(--success);}
   .zero{color:var(--muted);}
@@ -411,7 +615,7 @@
     display:inline-block;white-space:nowrap;font-size:10px;font-weight:900;
     padding:4px 10px;border-radius:999px;letter-spacing:0.08em;text-transform:uppercase;
   }
-  .chip-current{background:rgba(var(--your-rgb),0.14);color:var(--your);border:1px solid rgba(var(--your-rgb),0.4);}
+  .chip-current{background:rgba(var(--accent-rgb),0.14);color:var(--accent);border:1px solid rgba(var(--accent-rgb),0.4);}
   .chip-prev{background:rgba(var(--pension-rgb),0.14);color:var(--pension);border:1px solid rgba(var(--pension-rgb),0.4);}
   .date-col{font-weight:800;color:var(--ink);font-size:12px;white-space:nowrap;}
 
@@ -480,7 +684,55 @@
       </div>
     </div>
     <div class="controls">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Switch theme">
+      <div class="palette-wrap" id="paletteWrap">
+        <button type="button" class="icon-btn palette-btn" id="paletteToggle" aria-label="Choose color theme" aria-haspopup="menu" aria-expanded="false" title="Color theme">
+          <svg fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/>
+            <circle cx="13.5" cy="6.5" r=".7" fill="currentColor"/>
+            <circle cx="17.5" cy="10.5" r=".7" fill="currentColor"/>
+            <circle cx="6.5" cy="12.5" r=".7" fill="currentColor"/>
+            <circle cx="8.5" cy="7.5" r=".7" fill="currentColor"/>
+          </svg>
+          <span class="active-dot" aria-hidden="true"></span>
+        </button>
+        <div class="palette-menu" id="paletteMenu" role="menu" aria-label="Color combo themes">
+          <div class="palette-menu-title">Color Theme</div>
+          <button type="button" class="palette-option active" role="menuitemradio" aria-checked="true" data-palette-opt="spidey">
+            <span class="palette-swatches"><span style="background:#ef4444"></span><span style="background:#f97316"></span><span style="background:#fbbf24"></span></span>
+            <span class="palette-meta">
+              <span class="palette-name">Spidey Crimson</span>
+              <span class="palette-desc">Red · Orange · Amber</span>
+            </span>
+            <svg class="palette-check" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+          <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-opt="cyber">
+            <span class="palette-swatches"><span style="background:#06b6d4"></span><span style="background:#6366f1"></span><span style="background:#ec4899"></span></span>
+            <span class="palette-meta">
+              <span class="palette-name">Cyber Neon</span>
+              <span class="palette-desc">Cyan · Indigo · Pink</span>
+            </span>
+            <svg class="palette-check" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+          <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-opt="emerald">
+            <span class="palette-swatches"><span style="background:#10b981"></span><span style="background:#0ea5e9"></span><span style="background:#f59e0b"></span></span>
+            <span class="palette-meta">
+              <span class="palette-name">Emerald Vault</span>
+              <span class="palette-desc">Mint · Sky · Gold</span>
+            </span>
+            <svg class="palette-check" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+          <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-opt="royal">
+            <span class="palette-swatches"><span style="background:#8b5cf6"></span><span style="background:#d946ef"></span><span style="background:#fb7185"></span></span>
+            <span class="palette-meta">
+              <span class="palette-name">Royal Amethyst</span>
+              <span class="palette-desc">Violet · Fuchsia · Rose</span>
+            </span>
+            <svg class="palette-check" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode" title="Switch dark/light mode">
         <svg id="themeIcon" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"></svg>
       </button>
     </div>
@@ -525,7 +777,7 @@
         <div class="big mono" id="valTotal">₹0</div>
         <div class="tag">Total EPF + EPS balance</div>
       </div>
-      <div class="badge" id="statusBadge">ACXHANGE INDIA only</div>
+      <div class="badge" id="statusBadge">ACXHANGE INDIA</div>
     </div>
   </section>
 
@@ -677,12 +929,17 @@
     {date:'2026-07-01',co:'previous',your:888,employer:271,pension:617,interest:0}
   ];
 
-  // Pre-sort descending once
   ALL_TXNS.sort(function(a,b){ return b.date.localeCompare(a.date); });
 
   var COMPANY_NAMES = {current:'ACXHANGE INDIA', previous:'DH HEALTHCARE'};
   var LEDGER_CODES = {current:'ACX', previous:'DH'};
   var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var PALETTE_CONFETTI = {
+    spidey: ['#ef4444','#f97316','#fbbf24','#3b82f6','#a855f7','#10b981'],
+    cyber: ['#06b6d4','#3b82f6','#6366f1','#ec4899','#22c55e','#38bdf8'],
+    emerald: ['#10b981','#14b8a6','#0ea5e9','#f59e0b','#84cc16','#34d399'],
+    royal: ['#8b5cf6','#d946ef','#ec4899','#fb7185','#38bdf8','#34d399']
+  };
   var SERIES_META = [
     {key:'your', label:'Your contribution', short:'Your', cssVar:'var(--your)'},
     {key:'employer', label:'Employer share', short:'Employer', cssVar:'var(--employer)'},
@@ -696,6 +953,10 @@
   var root = document.documentElement;
   var themeToggle = document.getElementById('themeToggle');
   var themeIcon = document.getElementById('themeIcon');
+  var paletteWrap = document.getElementById('paletteWrap');
+  var paletteToggle = document.getElementById('paletteToggle');
+  var paletteMenu = document.getElementById('paletteMenu');
+  var paletteOptions = document.querySelectorAll('.palette-option');
   var statusBadge = document.getElementById('statusBadge');
   var pieWrap = document.getElementById('pieWrap');
   var pieBreakdown = document.getElementById('pieBreakdown');
@@ -716,10 +977,11 @@
 
   // State
   var selected = {current:true, previous:false};
-  var isolatedSeries = null; // null = show all slices; key = isolate 1 slice
-  var selectedSlice = null;  // highlighted slice/card
-  var hoveredSlice = null;   // temporary hover preview
+  var isolatedSeries = null;
+  var selectedSlice = null;
+  var hoveredSlice = null;
   var currentTotals = {your:0, employer:0, pension:0, interest:0};
+  var currentPalette = 'spidey';
 
   // Helpers
   function fmtMoney(n){ return '\u20B9' + Math.round(n || 0).toLocaleString('en-IN'); }
@@ -744,7 +1006,7 @@
   document.getElementById('coAmtPrevious').textContent = fmtMoney(sumTotals(prevT));
   document.getElementById('heroCo').textContent = 'Current: ' + COMPANY_NAMES.current;
 
-  // Theme management
+  // Theme (Dark/Light)
   function updateThemeUI(t){
     var isDark = t === 'dark';
     themeIcon.innerHTML = isDark
@@ -768,10 +1030,56 @@
   themeToggle.addEventListener('click', function(){
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     setTheme(next);
-    fireConfetti(32);
+    fireConfetti(30);
   });
 
-  // Smooth number tweening (from current displayed value, RAF-safe)
+  // Color Palette Dropdown
+  function setPalette(p, burst){
+    if (!PALETTE_CONFETTI[p]) p = 'spidey';
+    currentPalette = p;
+    root.setAttribute('data-palette', p);
+    try { localStorage.setItem('spidey-pf-palette', p); } catch(e){}
+    paletteOptions.forEach(function(opt){
+      var isMatch = opt.dataset.paletteOpt === p;
+      opt.classList.toggle('active', isMatch);
+      opt.setAttribute('aria-checked', isMatch ? 'true' : 'false');
+    });
+    if (burst) fireConfetti(32);
+  }
+  function togglePaletteMenu(forceState){
+    var shouldOpen = typeof forceState === 'boolean' ? forceState : !paletteMenu.classList.contains('open');
+    paletteMenu.classList.toggle('open', shouldOpen);
+    paletteToggle.classList.toggle('open', shouldOpen);
+    paletteToggle.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+  }
+
+  var savedPalette = null;
+  try { savedPalette = localStorage.getItem('spidey-pf-palette'); } catch(e){}
+  setPalette(savedPalette || 'spidey', false);
+
+  paletteToggle.addEventListener('click', function(e){
+    e.stopPropagation();
+    togglePaletteMenu();
+  });
+  paletteOptions.forEach(function(opt){
+    opt.addEventListener('click', function(){
+      setPalette(opt.dataset.paletteOpt, true);
+      togglePaletteMenu(false);
+    });
+  });
+  document.addEventListener('click', function(e){
+    if (paletteMenu.classList.contains('open') && !paletteWrap.contains(e.target)){
+      togglePaletteMenu(false);
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && paletteMenu.classList.contains('open')){
+      togglePaletteMenu(false);
+      paletteToggle.focus();
+    }
+  });
+
+  // Smooth number tweening
   var counterState = new WeakMap();
   function animateCounter(el, target){
     var state = counterState.get(el) || {val:0, raf:0};
@@ -802,7 +1110,7 @@
     counterState.set(el, state);
   }
 
-  // Build persistent SVG & breakdown cards once for buttery-smooth updates
+  // Persistent SVG & breakdown cards
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var CX = 160, CY = 160, R_OUTER = 134, R_INNER = 78;
   var pieSvg = document.createElementNS(SVG_NS, 'svg');
@@ -845,7 +1153,6 @@
     pieSvg.appendChild(path);
     slicePaths[m.key] = path;
 
-    // Breakdown stat button
     var card = document.createElement('button');
     card.type = 'button';
     card.className = 'pie-stat';
@@ -919,7 +1226,6 @@
     ].join(' ');
   }
 
-  // Smooth pie angle morphing
   var displayedPieVals = {your:0, employer:0, pension:0, interest:0};
   var sliceMidAngles = {your:0, employer:0, pension:0, interest:0};
   var pieRaf = 0;
@@ -1015,7 +1321,6 @@
     var activeFocus = hoveredSlice || selectedSlice || isolatedSeries;
     var focusMeta = activeFocus ? SERIES_BY_KEY[activeFocus] : null;
 
-    // 1. Legend buttons
     document.querySelectorAll('#pieLegend .item').forEach(function(btn){
       var k = btn.dataset.series;
       var isIsolated = isolatedSeries === k;
@@ -1024,7 +1329,6 @@
       btn.classList.toggle('dimmed', Boolean(isolatedSeries && !isIsolated));
     });
 
-    // 2. Stat cards
     SERIES_META.forEach(function(m){
       var val = currentTotals[m.key];
       var pct = allTotal > 0 ? Math.round((val / allTotal) * 100) : 0;
@@ -1038,7 +1342,6 @@
       card.el.classList.toggle('dimmed', isDimmed);
     });
 
-    // 3. Center donut text
     if (focusMeta){
       centerLabel.textContent = focusMeta.short.toUpperCase();
       centerLabel.setAttribute('fill', focusMeta.cssVar);
@@ -1051,7 +1354,6 @@
       centerVal.setAttribute('fill', 'var(--ink)');
     }
 
-    // 4. Callout bar
     if (focusMeta){
       var fVal = currentTotals[focusMeta.key];
       var fPct = allTotal > 0 ? ((fVal / allTotal) * 100).toFixed(1) : '0.0';
@@ -1072,7 +1374,6 @@
       calloutPct.textContent = coLabel + ' · ' + (allTotal > 0 ? '100% of selected balance' : '0% of total');
     }
 
-    // 5. Slice highlights
     updateSliceTransforms();
   }
 
@@ -1118,8 +1419,8 @@
       label.classList.toggle('selected', cb.checked);
     });
     if (selected.current && selected.previous) statusBadge.textContent = 'Both companies';
-    else if (selected.current) statusBadge.textContent = COMPANY_NAMES.current + ' only';
-    else if (selected.previous) statusBadge.textContent = COMPANY_NAMES.previous + ' only';
+    else if (selected.current) statusBadge.textContent = COMPANY_NAMES.current;
+    else if (selected.previous) statusBadge.textContent = COMPANY_NAMES.previous;
     else statusBadge.textContent = 'None selected';
   }
 
@@ -1132,7 +1433,7 @@
     });
   });
 
-  // Table rendering (batched via DocumentFragment)
+  // Table rendering
   function renderTable(txns){
     txnCount.textContent = txns.length + ' transactions';
     if (!txns.length){
@@ -1185,7 +1486,7 @@
     updateCompanyUI();
   }
 
-  // DPR-scaled, single-loop confetti
+  // Palette-aware confetti
   var confettiCanvas = document.getElementById('confetti');
   var confettiCtx = confettiCanvas.getContext('2d');
   var confettiParts = [];
@@ -1198,7 +1499,7 @@
     confettiCanvas.height = H * dpr;
     confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    var colors = ['#ef4444','#f97316','#fbbf24','#22d3ee','#10b981','#a855f7','#f472b6'];
+    var colors = PALETTE_CONFETTI[currentPalette] || PALETTE_CONFETTI.spidey;
     for (var i=0; i<count; i++){
       confettiParts.push({
         x: W / 2, y: H / 2,
@@ -1253,3 +1554,4 @@
 
 </body>
 </html>
+```
