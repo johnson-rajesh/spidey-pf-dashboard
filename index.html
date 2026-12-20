@@ -7,8 +7,8 @@
 <style>
   :root{
     --bg:#0f172a;
-    --surface:rgba(15,23,42,0.6);
-    --surface-2:rgba(30,41,59,0.5);
+    --surface:rgba(15,23,42,0.62);
+    --surface-2:rgba(30,41,59,0.52);
     --ink:#f8fafc;
     --muted:#94a3b8;
     --line:#334155;
@@ -30,8 +30,8 @@
   }
   [data-theme="light"]{
     --bg:#fbfdff;
-    --surface:rgba(255,255,255,0.75);
-    --surface-2:rgba(241,245,249,0.5);
+    --surface:rgba(255,255,255,0.78);
+    --surface-2:rgba(241,245,249,0.62);
     --ink:#0f172a;
     --muted:#64748b;
     --line:#e2e8f0;
@@ -61,25 +61,6 @@
   }
   body.theme-transitioning *{transition:none !important;}
 
-  /* Mesh blobs - react to theme */
-  .blob{
-    position:fixed;border-radius:50%;filter:blur(72px);z-index:-2;opacity:0.5;
-    animation:blobMove 12s ease-in-out infinite alternate;pointer-events:none;
-  }
-  [data-theme="dark"] .blob1{background:#b91c1c;top:-140px;left:-140px;}
-  [data-theme="dark"] .blob2{background:#7c3aed;bottom:-160px;right:-160px;}
-  [data-theme="dark"] .blob3{background:#0ea5e9;top:35%;left:60%;}
-  [data-theme="light"] .blob1{background:#fecaca;top:-120px;left:-120px;opacity:0.4;}
-  [data-theme="light"] .blob2{background:#c4b5fd;bottom:-140px;right:-140px;opacity:0.35;}
-  [data-theme="light"] .blob3{background:#bae6fd;top:40%;left:55%;opacity:0.3;}
-  .blob1{width:520px;height:520px;animation-delay:0s;}
-  .blob2{width:600px;height:600px;animation-delay:3s;}
-  .blob3{width:420px;height:420px;animation-delay:6s;}
-  @keyframes blobMove{
-    0%{transform:translate(0,0) scale(1);}
-    100%{transform:translate(50px,80px) scale(1.1);}
-  }
-
   .wrap{max-width:1000px;margin:0 auto;padding:0 16px 100px;}
 
   /* Header */
@@ -98,11 +79,9 @@
     box-shadow:0 8px 20px -6px var(--accent);
     transform:rotate(-4deg);transition:transform 0.4s,box-shadow 0.4s;
   }
-  .brand .mark{transform:rotate(-4deg);}
   .brand div{display:flex;flex-direction:column;}
   .brand .name{font-size:17px;font-weight:900;letter-spacing:-0.01em;}
   .brand .sub{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-top:1px;}
-  /* Moon icon: crescent only, hide inner circle ball */
   .theme-toggle circle{display:none;}
   .controls{display:flex;gap:10px;align-items:center;}
   .theme-toggle{
@@ -124,7 +103,7 @@
 
   /* Hero */
   .hero{margin:22px 0 4px;}
-  .hero .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;}
+  .hero .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap;}
   .hero h1{
     font-size:32px;font-weight:900;letter-spacing:-0.03em;line-height:1.1;
     background:linear-gradient(135deg,var(--ink),var(--accent),var(--accent-3));
@@ -207,7 +186,7 @@
   .companies h3::before{content:"\2694";font-size:18px;}
   .company-list{display:flex;gap:14px;}
   .company-item{
-    display:flex;align-items:center;gap:14px;
+    display:flex;align-items:center;gap:14px;flex:1;
     padding:18px 20px;border:var(--glass-border);border-radius:20px;
     background:var(--surface-2);cursor:pointer;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);
     font-size:15px;position:relative;overflow:hidden;min-height:64px;
@@ -228,38 +207,77 @@
   .company-item .name{font-weight:800;position:relative;z-index:2;letter-spacing:-0.01em;}
   .company-item .tag{font-size:11px;font-weight:900;padding:5px 12px;border-radius:999px;
     background:var(--surface);color:var(--muted);border:1px solid var(--line);position:relative;z-index:2;flex:none;}
-  .company-item.selected .tag{background:rgba(255,255,255,0.9);color:var(--accent);border-color:var(--accent);}
+  .company-item.selected .tag{background:rgba(255,255,255,0.92);color:var(--accent);border-color:var(--accent);}
   .company-item .amount{position:relative;z-index:2;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);margin-left:auto;min-width:80px;text-align:right;flex:none;}
 
-  /* Chart card */
+  /* Interactive Graph Card */
   .chart-card{
     background:var(--surface);border:var(--glass-border);border-radius:var(--radius);
     padding:26px;margin:26px 0;backdrop-filter:blur(18px);box-shadow:var(--shadow);
     position:relative;overflow:hidden;
   }
-  .chart-card h3{font-size:17px;font-weight:900;color:var(--ink);margin-bottom:6px;letter-spacing:-0.01em;}
-  .chart-card .cap{font-size:13px;color:var(--muted);margin-bottom:22px;}
-  .chart-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;}
-  .legend{display:flex;gap:20px;font-size:12.5px;flex-wrap:wrap;}
-  .legend .item{display:flex;align-items:center;gap:10px;cursor:pointer;transition:opacity 0.2s;}
-  .legend .item.dimmed{opacity:0.35;}
-  .legend .dot{width:12px;height:12px;border-radius:50%;box-shadow:0 0 16px currentColor;}
-  .legend .dot.your{background:var(--accent);box-shadow:0 0 20px var(--accent);}
-  .legend .dot.employer{background:var(--employer);box-shadow:0 0 20px var(--employer);}
-  .legend .dot.pension{background:var(--pension);box-shadow:0 0 20px var(--pension);}
-  .legend .dot.interest{background:var(--interest);box-shadow:0 0 20px var(--interest);}
-  .legend .label{color:var(--muted);font-weight:700;}
-  .chart-wrap{position:relative;width:100%;max-width:340px;margin:22px auto 0;min-height:340px;}
-  .pie-callout{
-    margin-top:18px;padding:16px;border-radius:16px;background:var(--surface-2);
-    border:var(--glass-border);color:var(--ink);text-align:center;display:none;
-    animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  .chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px;}
+  .chart-card h3{font-size:17px;font-weight:900;color:var(--ink);margin-bottom:4px;letter-spacing:-0.01em;}
+  .chart-card .cap{font-size:13px;color:var(--muted);}
+  .chart-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .mode-switch{
+    display:inline-flex;padding:4px;border-radius:14px;background:var(--surface-2);
+    border:var(--glass-border);gap:4px;
   }
-  .pie-callout.show{display:block;}
-  .pie-callout .amt{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:4px;}
-  @keyframes popIn{0%{transform:scale(0.85);opacity:0;}100%{transform:scale(1);opacity:1;}}
+  .mode-btn{
+    border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:800;
+    padding:7px 12px;border-radius:10px;cursor:pointer;transition:all 0.25s ease;
+    white-space:nowrap;
+  }
+  .mode-btn.active{
+    background:linear-gradient(135deg,var(--accent),var(--accent-3));
+    color:#fff;box-shadow:0 6px 18px -6px var(--accent);
+  }
+  .legend{display:flex;gap:14px;font-size:12px;flex-wrap:wrap;align-items:center;}
+  .legend .item{
+    display:flex;align-items:center;gap:8px;cursor:pointer;
+    padding:5px 10px;border-radius:999px;background:var(--surface-2);
+    border:1px solid transparent;transition:all 0.2s ease;user-select:none;
+  }
+  .legend .item.active{border-color:rgba(255,255,255,0.28);transform:translateY(-1px);}
+  .legend .item.dimmed{opacity:0.35;}
+  .legend .dot{width:10px;height:10px;border-radius:50%;}
+  .legend .dot.your{background:var(--accent);box-shadow:0 0 12px var(--accent);}
+  .legend .dot.employer{background:var(--employer);box-shadow:0 0 12px var(--employer);}
+  .legend .dot.pension{background:var(--pension);box-shadow:0 0 12px var(--pension);}
+  .legend .dot.interest{background:var(--interest);box-shadow:0 0 12px var(--interest);}
+  .legend .label{color:var(--ink);font-weight:700;}
 
-  /* Table - compact, no horizontal scroll */
+  .graph-stage{
+    position:relative;width:100%;min-height:310px;border-radius:20px;
+    background:var(--surface-2);border:var(--glass-border);padding:16px 14px 10px;
+  }
+  .graph-stage svg{width:100%;height:auto;display:block;overflow:visible;}
+  .graph-tooltip{
+    position:absolute;top:14px;right:14px;min-width:210px;max-width:260px;
+    padding:12px 14px;border-radius:14px;background:rgba(15,23,42,0.92);
+    border:1px solid rgba(255,255,255,0.14);color:#f8fafc;
+    box-shadow:0 16px 36px rgba(0,0,0,0.45);pointer-events:none;
+    backdrop-filter:blur(10px);z-index:4;
+  }
+  [data-theme="light"] .graph-tooltip{
+    background:rgba(255,255,255,0.95);color:#0f172a;border-color:rgba(15,23,42,0.12);
+  }
+  .graph-tooltip .tt-title{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);}
+  .graph-tooltip .tt-main{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:2px;}
+  .graph-tooltip .tt-rows{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:11px;font-variant-numeric:tabular-nums;}
+  .graph-tooltip .tt-row{display:flex;justify-content:space-between;gap:6px;}
+
+  .pie-callout{
+    margin-top:16px;padding:14px 18px;border-radius:16px;background:var(--surface-2);
+    border:var(--glass-border);color:var(--ink);display:flex;align-items:center;
+    justify-content:space-between;gap:12px;flex-wrap:wrap;
+    animation:popIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .pie-callout .amt{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;}
+  @keyframes popIn{0%{transform:scale(0.95);opacity:0;}100%{transform:scale(1);opacity:1;}}
+
+  /* Table - clean, spacious, zero horizontal scroll */
   .table-card{
     background:var(--surface);border:var(--glass-border);border-radius:var(--radius);
     margin:26px 0;overflow:hidden;
@@ -275,11 +293,11 @@
   [data-theme="light"] .table-header{background:rgba(0,0,0,0.03);}
   .table-header h3{font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-0.01em;}
   .table-header .count{font-size:12px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums;}
-  table{width:100%;table-layout:fixed;border-collapse:collapse;border-spacing:0;font-size:12.5px;}
+  table{width:100%;table-layout:fixed;border-collapse:collapse;border-spacing:0;font-size:13px;}
   th{
-    text-align:left;padding:12px 10px;font-size:9.5px;font-weight:900;
-    text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);
-    border-bottom:1px solid var(--line);overflow:hidden;text-overflow:ellipsis;
+    text-align:left;padding:13px 10px;font-size:10px;font-weight:900;
+    text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);
+    border-bottom:1px solid var(--line);
   }
   td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:middle;}
   tr{transition:all 0.25s ease;animation:slideRow 0.55s cubic-bezier(0.34,1.56,0.64,1) both;}
@@ -292,52 +310,28 @@
     border-top:2px solid #34d399;
     border-bottom:2px solid #34d399;
   }
-  tr.interest-row td:first-child{
-    border-left:4px solid #10b981;
-  }
-  tr.interest-row td:last-child{
-    border-right:4px solid #10b981;
-  }
-  [data-theme="light"] tr.interest-row td{
-    background:rgba(16,185,129,0.18) !important;
-  }
+  tr.interest-row td:first-child{border-left:4px solid #10b981;}
+  tr.interest-row td:last-child{border-right:4px solid #10b981;}
+  [data-theme="light"] tr.interest-row td{background:rgba(16,185,129,0.18) !important;}
   .interest-pill{
-    display:inline-block;
-    white-space:nowrap;
-    background:#10b981;
-    color:#052e16;
-    font-size:9px;
-    font-weight:900;
-    padding:3px 7px;
-    border-radius:999px;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
+    display:inline-block;white-space:nowrap;background:#10b981;color:#052e16;
+    font-size:9px;font-weight:900;padding:3px 8px;border-radius:999px;
+    letter-spacing:0.06em;text-transform:uppercase;
   }
 
   tr:hover td{background:rgba(239,68,68,0.08);}
   [data-theme="light"] tr:hover td{background:rgba(220,38,38,0.06);}
   .mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;}
   .pos{color:var(--success);}
-  .neg{color:var(--danger);}
   .zero{color:var(--muted);}
 
   .company-chip{
-    display:inline-block;
-    white-space:nowrap;
-    font-size:9.5px;
-    font-weight:900;
-    padding:4px 8px;
-    border-radius:999px;
-    letter-spacing:0.05em;
-    text-transform:uppercase;
+    display:inline-block;white-space:nowrap;font-size:10px;font-weight:900;
+    padding:4px 10px;border-radius:999px;letter-spacing:0.08em;text-transform:uppercase;
   }
   .chip-current{background:rgba(239,68,68,0.14);color:var(--accent);border:1px solid rgba(239,68,68,0.4);}
   .chip-prev{background:rgba(168,85,247,0.14);color:var(--pension);border:1px solid rgba(168,85,247,0.4);}
   .date-col{font-weight:800;color:var(--ink);font-size:12px;white-space:nowrap;}
-  .empty-state{
-    text-align:center;padding:60px 24px;color:var(--muted);
-  }
-  .empty-state .big{font-size:52px;display:block;margin-bottom:12px;opacity:0.4;}
 
   .footnote{
     margin-top:34px;font-size:12px;color:var(--muted);border-top:var(--glass-border);
@@ -346,60 +340,27 @@
   .footnote b{color:var(--ink);}
 
   @media (max-width:760px){
-    .wrap{padding:0 10px 110px;}
+    .wrap{padding:0 12px 110px;}
     header.top{padding:22px 0 8px;}
-    .brand{font-size:18px;gap:8px;}
-    .mark{width:32px;height:32px;font-size:14px;}
-    .brand .name{font-size:16px;}
-    .brand .sub{font-size:10px;}
-    .theme-toggle{width:40px;height:40px;font-size:17px;}
-
-    .hero{margin:18px 0 4px;}
     .hero h1{font-size:26px;}
-    .hero p{font-size:13px;}
-    .hero-chip{font-size:10px;padding:6px 10px;}
-
     .kpi-wrap{grid-template-columns:1fr 1fr;gap:12px;}
     .kpi{padding:16px 14px;border-radius:18px;}
     .kpi .value{font-size:22px;}
-    .kpi .label{font-size:9px;margin-bottom:6px;}
-    .kpi .sub{font-size:11px;}
-    .kpi .pill{top:12px;right:12px;font-size:9px;padding:3px 8px;}
-
     .total-card{padding:22px 18px;border-radius:18px;margin:20px 0;}
     .total-card .big{font-size:34px;}
-    .total-card .tag{font-size:12px;}
-    .total-card .badge{font-size:10px;padding:7px 12px;}
-
     .companies{padding:18px;margin:20px 0;border-radius:18px;}
-    .companies h3{font-size:15px;margin-bottom:14px;}
     .company-list{flex-direction:column;gap:10px;}
-    .company-item{padding:16px 16px;border-radius:16px;min-height:56px;}
-    .company-item .name{font-size:14px;}
-    .company-item .amount{font-size:12px;min-width:70px;}
-    .company-item .tag{font-size:10px;padding:4px 8px;}
-
-    .chart-card{padding:20px;margin:20px 0;border-radius:18px;}
-    .chart-card h3{font-size:15px;margin-bottom:4px;}
-    .chart-card .cap{font-size:12px;margin-bottom:16px;}
-    .chart-wrap{max-width:260px;min-height:260px;}
-    .pie-callout{padding:14px;border-radius:14px;margin-top:16px;}
-    .pie-callout .amt{font-size:18px;}
-
+    .chart-card{padding:18px;margin:20px 0;border-radius:18px;}
+    .graph-tooltip{position:static;max-width:none;margin-bottom:10px;}
     .table-card{margin:20px 0;border-radius:18px;}
-    .table-header{padding:14px 14px;}
-    .table-header h3{font-size:14px;}
-    table{font-size:10.5px;}
-    th{padding:9px 3px;font-size:7.5px;letter-spacing:0.02em;}
-    td{padding:8px 3px;}
-    .company-chip{font-size:7.5px;padding:3px 5px;letter-spacing:0.01em;}
-    .date-col{font-size:9.5px;}
-    .interest-pill{font-size:7.5px;padding:2px 5px;letter-spacing:0.02em;}
-
-    .footnote{font-size:11px;margin-top:26px;padding-top:14px;}
+    table{font-size:11.5px;}
+    th{padding:10px 6px;font-size:9px;letter-spacing:0.05em;}
+    td{padding:10px 6px;}
+    .company-chip{font-size:9.5px;padding:3px 9px;}
+    .date-col{font-size:10.5px;}
+    .interest-pill{font-size:8px;padding:2px 6px;}
   }
 
-  /* iPhone-specific safe area and touch optimizations */
   @supports (-webkit-touch-callout: none){
     .wrap{padding-bottom: calc(100px + env(safe-area-inset-bottom));}
     header.top{padding-top: calc(26px + env(safe-area-inset-top));}
@@ -407,17 +368,11 @@
   .btn,button,a{touch-action: manipulation;-webkit-tap-highlight-color:transparent;}
 
   @keyframes slideRow{
-    0%{opacity:0;transform:translateY(20px) scale(0.97);}
-    100%{opacity:1;transform:translateY(0) scale(1);}
+    0%{opacity:0;transform:translateY(14px);}
+    100%{opacity:1;transform:translateY(0);}
   }
   @keyframes countUp{from{opacity:0.6;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
-  .fade-in{animation:countUp 0.7s cubic-bezier(0.34,1.56,0.64,1) both;}
-  .stagger-1{animation-delay:0.06s;}
-  .stagger-2{animation-delay:0.14s;}
-  .stagger-3{animation-delay:0.22s;}
-  .stagger-4{animation-delay:0.3s;}
-  .stagger-5{animation-delay:0.38s;}
-
+  .fade-in{animation:countUp 0.6s cubic-bezier(0.34,1.56,0.64,1) both;}
   #confetti{position:fixed;inset:0;z-index:60;pointer-events:none;}
 </style>
 </head>
@@ -447,32 +402,32 @@
     <div class="hero-top">
       <h1>PF balance,<br>assembled.</h1>
       <div class="hero-stats">
-        <span class="hero-chip" id="heroCo">Current: ACXHANGE INDIA</span>
+        <span class="hero-chip" id="heroCo">Current: ACX</span>
       </div>
     </div>
-    <p>Your contributions, employer share, pension (EPS) and interest — pulled straight from your passbooks. Pick a company, tap the pie chart, watch the numbers assemble.</p>
+    <p>Your contributions, employer share, pension (EPS) and interest — pulled straight from your passbooks. Toggle companies, switch graph modes, and hover or tap points to inspect.</p>
   </section>
 
   <div class="kpi-wrap">
-    <div class="kpi your fade-in stagger-1">
+    <div class="kpi your fade-in">
       <span class="label">Your contribution</span>
       <span class="value countup mono" id="valYour" data-target="0">0</span>
       <span class="sub" id="subYour">0% of total</span>
       <span class="pill">you</span>
     </div>
-    <div class="kpi employer fade-in stagger-2">
+    <div class="kpi employer fade-in">
       <span class="label">Employer share</span>
       <span class="value countup mono" id="valEmployer" data-target="0">0</span>
       <span class="sub" id="subEmployer">0% of total</span>
       <span class="pill">employer</span>
     </div>
-    <div class="kpi pension fade-in stagger-3">
+    <div class="kpi pension fade-in">
       <span class="label">Pension (EPS)</span>
       <span class="value countup mono" id="valPension" data-target="0">0</span>
       <span class="sub" id="subPension">0% of total</span>
       <span class="pill">eps</span>
     </div>
-    <div class="kpi interest fade-in stagger-4">
+    <div class="kpi interest fade-in">
       <span class="label">Interest gained</span>
       <span class="value countup mono" id="valInterest" data-target="0">0</span>
       <span class="sub" id="subInterest">0% of total</span>
@@ -480,7 +435,7 @@
     </div>
   </div>
 
-  <section class="total-card fade-in stagger-5">
+  <section class="total-card fade-in">
     <div class="inner">
       <div>
         <div class="big mono" id="valTotal">₹0</div>
@@ -495,13 +450,13 @@
     <div class="company-list">
       <label class="company-item selected" data-co="current">
         <input type="checkbox" checked value="current">
-        <span class="name">ACXHANGE INDIA</span>
+        <span class="name">ACX</span>
         <span class="amount mono" id="coAmtCurrent">₹0</span>
         <span class="tag chip-current">Current</span>
       </label>
       <label class="company-item" data-co="previous">
         <input type="checkbox" value="previous">
-        <span class="name">DH HEALTHCARE</span>
+        <span class="name">DH</span>
         <span class="amount mono" id="coAmtPrevious">₹0</span>
         <span class="tag chip-prev">Previous</span>
       </label>
@@ -511,21 +466,30 @@
   <section class="chart-card">
     <div class="chart-head">
       <div>
-        <h3>Where it goes</h3>
-        <div class="cap">Your share · Employer share · Pension (EPS) · Interest credited</div>
+        <h3>Growth &amp; breakdown graph</h3>
+        <div class="cap">Click legend pills to isolate a series · Hover or tap any point to inspect</div>
       </div>
-      <div class="legend">
-        <label class="item"><div class="dot your"></div><span class="label">Your</span></label>
-        <label class="item"><div class="dot employer"></div><span class="label">Employer</span></label>
-        <label class="item"><div class="dot pension"></div><span class="label">Pension</span></label>
-        <label class="item"><div class="dot interest"></div><span class="label">Interest</span></label>
+      <div class="chart-controls">
+        <div class="mode-switch" role="group" aria-label="Graph mode">
+          <button type="button" class="mode-btn active" data-mode="stacked">Stacked Area</button>
+          <button type="button" class="mode-btn" data-mode="cumulative">Cumulative</button>
+          <button type="button" class="mode-btn" data-mode="bars">Monthly Bars</button>
+        </div>
       </div>
     </div>
-    <div class="chart-wrap" id="pieWrap"></div>
+    <div class="legend" id="graphLegend">
+      <button type="button" class="item active" data-series="your"><span class="dot your"></span><span class="label">Your</span></button>
+      <button type="button" class="item active" data-series="employer"><span class="dot employer"></span><span class="label">Employer</span></button>
+      <button type="button" class="item active" data-series="pension"><span class="dot pension"></span><span class="label">Pension</span></button>
+      <button type="button" class="item active" data-series="interest"><span class="dot interest"></span><span class="label">Interest</span></button>
+    </div>
+    <div class="graph-stage" id="graphWrap"></div>
     <div class="pie-callout" id="pieCallout">
-      <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);">Selected slice</div>
-      <div class="amt" id="calloutAmt">₹0</div>
-      <div style="font-size:11px;color:var(--muted);margin-top:3px;" id="calloutPct">0% of total</div>
+      <div>
+        <div style="font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);" id="calloutLabel">Selected view</div>
+        <div class="amt mono" id="calloutAmt">₹0</div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);font-weight:700;" id="calloutPct">Hover or click any point</div>
     </div>
   </section>
 
@@ -536,17 +500,17 @@
     </div>
     <table>
       <colgroup>
-        <col style="width:20%;">
-        <col style="width:24%;">
-        <col style="width:14%;">
-        <col style="width:14%;">
-        <col style="width:14%;">
-        <col style="width:14%;">
+        <col style="width:23%;">
+        <col style="width:15%;">
+        <col style="width:15.5%;">
+        <col style="width:15.5%;">
+        <col style="width:15.5%;">
+        <col style="width:15.5%;">
       </colgroup>
       <thead>
         <tr>
           <th>Date</th>
-          <th>Company</th>
+          <th style="text-align:center;">Company</th>
           <th style="text-align:right;">You</th>
           <th style="text-align:right;">Emp</th>
           <th style="text-align:right;">EPS</th>
@@ -559,7 +523,7 @@
 
   <p class="footnote">
     <b>App:</b> Avengers PF Dashboard &mdash; built from your six EPF passbook PDFs (FY 2022&ndash;23 &rarr; FY 2026&ndash;27).<br>
-    <b>ACXHANGE INDIA</b> is your current company (selected by default); <b>DH HEALTHCARE</b> is previous.<br>
+    <b>ACX</b> = ACXHANGE INDIA (current); <b>DH</b> = DH HEALTHCARE (previous).<br>
     <b>Employer share</b> is the EPF portion only. <b>Pension (EPS)</b> is the employer's 8.33% pension contribution &mdash; not withdrawable as EPF.<br>
     <b>Interest</b> is credited once a year by EPFO (March 31). This page runs entirely in your browser &mdash; nothing leaves your device.
   </p>
@@ -569,17 +533,15 @@
 (function(){
   'use strict';
 
-  // ---------- Parsed passbook data ----------
   var ALL_TXNS = [
-    // ---------- ACXHANGE INDIA (CURRENT) FY 2026-27 ----------
+    // ACX (CURRENT) FY 2026-27
     {date:'2026-08-01',co:'current',your:1703,employer:521,pension:1182,interest:0},
     {date:'2026-09-01',co:'current',your:4400,employer:4400,pension:0,interest:0},
     {date:'2026-10-01',co:'current',your:4400,employer:2317,pension:2083,interest:0},
     {date:'2026-11-01',co:'current',your:4400,employer:4400,pension:0,interest:0},
     {date:'2026-12-01',co:'current',your:4400,employer:4400,pension:0,interest:0},
 
-    // ---------- DH HEALTHCARE (PREVIOUS) ----------
-    // FY 2022-23
+    // DH (PREVIOUS)
     {date:'2022-10-01',co:'previous',your:1277,employer:390,pension:887,interest:0},
     {date:'2022-11-01',co:'previous',your:1800,employer:550,pension:1250,interest:0},
     {date:'2022-12-01',co:'previous',your:1800,employer:550,pension:1250,interest:0},
@@ -587,7 +549,6 @@
     {date:'2023-02-01',co:'previous',your:1800,employer:550,pension:1250,interest:0},
     {date:'2023-03-31',co:'previous',your:0,employer:0,pension:0,interest:141},
 
-    // FY 2023-24
     {date:'2023-03-01',co:'previous',your:1800,employer:550,pension:1250,interest:0},
     {date:'2023-04-01',co:'previous',your:1800,employer:550,pension:1250,interest:0},
     {date:'2023-05-01',co:'previous',your:1800,employer:550,pension:1250,interest:0},
@@ -602,7 +563,6 @@
     {date:'2024-02-01',co:'previous',your:1800,employer:550,pension:1250,interest:0},
     {date:'2024-03-31',co:'previous',your:0,employer:0,pension:0,interest:1991},
 
-    // FY 2024-25
     {date:'2024-03-01',co:'previous',your:1800,employer:550,pension:1250,interest:0},
     {date:'2024-04-01',co:'previous',your:1800,employer:550,pension:1250,interest:0},
     {date:'2024-05-01',co:'previous',your:1800,employer:550,pension:1250,interest:0},
@@ -617,7 +577,6 @@
     {date:'2025-02-01',co:'previous',your:1850,employer:600,pension:1250,interest:0},
     {date:'2025-03-31',co:'previous',your:0,employer:0,pension:0,interest:4516},
 
-    // FY 2025-26
     {date:'2025-04-01',co:'previous',your:1850,employer:600,pension:1250,interest:0},
     {date:'2025-05-01',co:'previous',your:1850,employer:600,pension:1250,interest:0},
     {date:'2025-06-01',co:'previous',your:1850,employer:600,pension:1250,interest:0},
@@ -632,15 +591,14 @@
     {date:'2026-03-01',co:'previous',your:2221,employer:971,pension:1250,interest:0},
     {date:'2026-03-31',co:'previous',your:0,employer:0,pension:0,interest:7362},
 
-    // FY 2026-27
     {date:'2026-04-01',co:'previous',your:2221,employer:971,pension:1250,interest:0},
     {date:'2026-05-01',co:'previous',your:2221,employer:971,pension:1250,interest:0},
     {date:'2026-06-01',co:'previous',your:2221,employer:971,pension:1250,interest:0},
     {date:'2026-07-01',co:'previous',your:888,employer:271,pension:617,interest:0},
   ];
-  var COMPANY_NAMES = {current:'ACXHANGE INDIA', previous:'DH HEALTHCARE'};
+  var COMPANY_NAMES = {current:'ACX', previous:'DH'};
 
-  // ---------- Theme with animation ----------
+  // Theme
   var themeToggle = document.getElementById('themeToggle');
   var themeIcon = document.getElementById('themeIcon');
   var brandMark = document.getElementById('brandMark');
@@ -668,98 +626,71 @@
   var saved = localStorage.getItem('avengers-theme');
   if (saved) setTheme(saved);
   themeToggle.addEventListener('click', function(){
-    var cur = root.getAttribute('data-theme');
-    var next = cur === 'dark' ? 'light' : 'dark';
-
-    var rect = themeToggle.getBoundingClientRect();
-    var cx = rect.left + rect.width/2;
-    var cy = rect.top + rect.height/2;
-    var endRadius = Math.hypot(
-      Math.max(cx, window.innerWidth - cx),
-      Math.max(cy, window.innerHeight - cy)
-    ) + 100;
-
-    var reveal = document.createElement('div');
-    reveal.id = 'theme-reveal';
-    reveal.style.position = 'fixed';
-    reveal.style.left = cx + 'px';
-    reveal.style.top = cy + 'px';
-    reveal.style.width = '0'; reveal.style.height = '0';
-    reveal.style.borderRadius = '50%';
-    reveal.style.background = (next === 'light' ? 'rgba(251,253,255,0.9)' : 'rgba(15,23,42,0.9)');
-    reveal.style.pointerEvents = 'none';
-    reveal.style.zIndex = '50';
-    reveal.style.transition = 'none';
-    document.body.appendChild(reveal);
-
-    if (document.startViewTransition){
-      var vt = document.startViewTransition(function(){
-        setTheme(next);
-      });
-      vt.ready.then(function(){
-        requestAnimationFrame(function(){
-          reveal.style.width = (endRadius*2) + 'px';
-          reveal.style.height = (endRadius*2) + 'px';
-          reveal.style.borderRadius = '50%';
-          reveal.style.transform = 'translate(-50%,-50%) scale(1)';
-          reveal.style.transition = 'width 0.6s cubic-bezier(0.23,1,0.32,1), height 0.6s cubic-bezier(0.23,1,0.32,1), opacity 0.6s ease';
-          reveal.style.opacity = '0';
-        });
-        setTimeout(function(){ reveal.remove(); }, 700);
-      });
-    } else {
-      requestAnimationFrame(function(){
-        reveal.style.width = (endRadius*2) + 'px';
-        reveal.style.height = (endRadius*2) + 'px';
-        reveal.style.borderRadius = '50%';
-        reveal.style.transform = 'translate(-50%,-50%)';
-        reveal.style.transition = 'width 0.6s cubic-bezier(0.23,1,0.32,1), height 0.6s cubic-bezier(0.23,1,0.32,1)';
-      });
-      setTimeout(function(){
-        setTheme(next);
-        reveal.remove();
-      }, 600);
-    }
-
-    themeToggle.style.transform = 'scale(0.85)';
-    setTimeout(function(){ themeToggle.style.transform = ''; }, 220);
-    fireConfetti(45);
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    fireConfetti(35);
   });
 
-  // ---------- Company filter ----------
+  // Company filter
   var selected = {current:true, previous:false};
-
   function updateCompanyUI(){
     document.querySelectorAll('.company-item').forEach(function(label){
       var cb = label.querySelector('input');
-      if (cb.checked) label.classList.add('selected');
-      else label.classList.remove('selected');
+      label.classList.toggle('selected', cb.checked);
     });
-    updateBadge();
+    var b = document.getElementById('statusBadge');
+    if (selected.current && selected.previous) b.textContent = 'Both companies';
+    else if (selected.current) b.textContent = 'ACX only';
+    else b.textContent = 'DH only';
   }
   document.querySelectorAll('.company-item').forEach(function(label){
     var cb = label.querySelector('input');
     cb.addEventListener('change', function(){
       selected[label.getAttribute('data-co')] = this.checked;
+      if (!selected.current && !selected.previous){
+        this.checked = true;
+        selected[label.getAttribute('data-co')] = true;
+      }
       updateCompanyUI();
       render();
     });
-    label.addEventListener('click', function(){
-      cb.focus();
-    });
   });
-  function updateBadge(){
-    var b = document.getElementById('statusBadge');
-    if (selected.current && selected.previous){ b.textContent = 'Avengers assemble — both companies'; }
-    else if (selected.current){ b.textContent = 'Current company only'; }
-    else { b.textContent = 'Previous company only'; }
-  }
   document.getElementById('heroCo').textContent = 'Current: ' + COMPANY_NAMES.current;
 
-  // ---------- Helpers ----------
-  function fmtMoney(n){
-    return '\u20B9' + Math.round(n).toLocaleString('en-IN');
-  }
+  // Graph state
+  var graphMode = 'stacked'; // 'stacked' | 'cumulative' | 'bars'
+  var activeSeries = {your:true, employer:true, pension:true, interest:true};
+  var focusedSeries = null;
+
+  document.querySelectorAll('.mode-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      graphMode = btn.getAttribute('data-mode');
+      document.querySelectorAll('.mode-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
+      render();
+    });
+  });
+
+  document.querySelectorAll('#graphLegend .item').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-series');
+      if (focusedSeries === key){
+        focusedSeries = null;
+        activeSeries = {your:true, employer:true, pension:true, interest:true};
+      } else {
+        focusedSeries = key;
+        activeSeries = {your:false, employer:false, pension:false, interest:false};
+        activeSeries[key] = true;
+      }
+      document.querySelectorAll('#graphLegend .item').forEach(function(el){
+        var k = el.getAttribute('data-series');
+        el.classList.toggle('dimmed', !activeSeries[k]);
+        el.classList.toggle('active', focusedSeries === k);
+      });
+      render();
+    });
+  });
+
+  function fmtMoney(n){ return '\u20B9' + Math.round(n).toLocaleString('en-IN'); }
   function fmtDate(iso){
     var d = new Date(iso + 'T00:00:00');
     var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -771,200 +702,282 @@
     txns.forEach(function(t){ y+=t.your; e+=t.employer; p+=t.pension; i+=t.interest; });
     return {your:y, employer:e, pension:p, interest:i};
   }
-  function companyTotals(co){
-    var txns = ALL_TXNS.filter(function(t){ return t.co === co; });
-    return totals(txns);
-  }
+  function companyTotals(co){ return totals(ALL_TXNS.filter(function(t){ return t.co === co; })); }
 
-  // ---------- Animated counter ----------
   function animateCounter(el, target){
-    var start = 0, duration = 900, startTime = null;
+    var start = 0, duration = 650, startTime = null;
     function step(ts){
       if (!startTime) startTime = ts;
       var p = Math.min((ts - startTime) / duration, 1);
       var e = 1 - Math.pow(1 - p, 3);
-      var cur = Math.round(start + (target - start) * e);
-      el.textContent = fmtMoney(cur);
+      el.textContent = fmtMoney(Math.round(start + (target - start) * e));
       if (p < 1) requestAnimationFrame(step);
       else el.textContent = fmtMoney(target);
     }
     requestAnimationFrame(step);
   }
 
-  // ---------- Pie chart (clickable segments) ----------
-  var selectedSlice = null;
-  function drawPie(your, employer, pension, interest){
-    var wrap = document.getElementById('pieWrap');
+  function buildSeriesData(txns){
+    var sorted = txns.slice().sort(function(a,b){ return a.date.localeCompare(b.date); });
+    var cum = {your:0, employer:0, pension:0, interest:0};
+    return sorted.map(function(t){
+      cum.your += t.your;
+      cum.employer += t.employer;
+      cum.pension += t.pension;
+      cum.interest += t.interest;
+      var mYour = activeSeries.your ? t.your : 0;
+      var mEmp = activeSeries.employer ? t.employer : 0;
+      var mPen = activeSeries.pension ? t.pension : 0;
+      var mInt = activeSeries.interest ? t.interest : 0;
+      var cYour = activeSeries.your ? cum.your : 0;
+      var cEmp = activeSeries.employer ? cum.employer : 0;
+      var cPen = activeSeries.pension ? cum.pension : 0;
+      var cInt = activeSeries.interest ? cum.interest : 0;
+      return {
+        date: t.date,
+        label: t.interest > 0 ? 'INT ' + t.date.slice(0,4) : fmtDate(t.date),
+        isInterest: t.interest > 0,
+        co: t.co,
+        raw: t,
+        monthly: {your:mYour, employer:mEmp, pension:mPen, interest:mInt},
+        cumulative: {your:cYour, employer:cEmp, pension:cPen, interest:cInt},
+        totalMonthly: mYour + mEmp + mPen + mInt,
+        totalCum: cYour + cEmp + cPen + cInt
+      };
+    });
+  }
+
+  function drawGraph(txns){
+    var wrap = document.getElementById('graphWrap');
     wrap.innerHTML = '';
-    var total = your + employer + pension + interest;
-    if (total === 0){
-      wrap.innerHTML = '<div class="empty-state"><span class="big">\u2709</span><p style="color:var(--muted)">No contributions to chart yet.</p></div>';
+    var pts = buildSeriesData(txns);
+    if (!pts.length){
+      wrap.innerHTML = '<div style="padding:60px;text-align:center;color:var(--muted);">No data for selected company.</div>';
       return;
     }
-    var size = 330, cx = size/2, cy = size/2, r = size*0.40;
-    var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
-    svg.setAttribute('width', size); svg.setAttribute('height', size);
-    svg.setAttribute('viewBox','0 0 '+size+' '+size);
-    svg.style.display='block'; svg.style.margin='0 auto';
 
-    function polar(x,y,r,a){ return [x + r*Math.cos(a), y + r*Math.sin(a)]; }
-    function arcPath(x,y,r,start,end,large){
-      var p1=polar(x,y,r,start), p2=polar(x,y,r,end);
-      return ['M',p1[0],p1[1],'A',r,r,0,large?1:0,1,p2[0],p2[1]].join(' ');
-    }
+    var tooltip = document.createElement('div');
+    tooltip.className = 'graph-tooltip';
+    wrap.appendChild(tooltip);
 
-    var start=-Math.PI/2;
-    var a1=start, a2=a1+(your/total)*2*Math.PI;
-    var a3=a2+(employer/total)*2*Math.PI;
-    var a4=a3+(pension/total)*2*Math.PI;
-    var a5=a4+(interest/total)*2*Math.PI;
+    var W = 860, H = 290;
+    var pad = {top:22, right:20, bottom:38, left:62};
+    var plotW = W - pad.left - pad.right;
+    var plotH = H - pad.top - pad.bottom;
 
-    var segs=[
-      {key:'your', color:'var(--accent)', a:your, s:a1, e:a2, label:'Your Contribution'},
-      {key:'employer', color:'var(--employer)', a:employer, s:a2, e:a3, label:'Employer Share'},
-      {key:'pension', color:'var(--pension)', a:pension, s:a3, e:a4, label:'Pension (EPS)'},
-      {key:'interest', color:'var(--interest)', a:interest, s:a4, e:a5, label:'Interest Gained'},
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+
+    var seriesMeta = [
+      {key:'your', label:'Your', color:'#ef4444'},
+      {key:'employer', label:'Employer', color:'#3b82f6'},
+      {key:'pension', label:'Pension', color:'#a855f7'},
+      {key:'interest', label:'Interest', color:'#10b981'}
     ];
 
-    segs.forEach(function(s){
-      if (s.a <= 0) return;
-      var large=(s.e-s.s)>Math.PI?1:0;
-      var path=document.createElementNS('http://www.w3.org/2000/svg','path');
-      path.setAttribute('d', arcPath(cx,cy,r,s.s,s.e,large)+' L'+cx+' '+cy+' Z');
-      path.setAttribute('fill','var(--surface-2)');
-      path.className.baseVal = 'seg ' + s.key;
-      path.style.transition = 'all 0.5s cubic-bezier(0.34,1.56,0.64,1)';
-      path.style.cursor = 'pointer';
-      path.dataset.key = s.key;
-      path.dataset.amt = fmtMoney(s.a);
-      path.dataset.pct = Math.round(s.a/total*100);
-      path.addEventListener('mouseenter', function(){
-        if (selectedSlice && selectedSlice !== s.key) return;
-        path.style.filter = 'brightness(1.25) drop-shadow(0 0 14px '+s.color+')';
-        path.style.transform = 'scale(1.03)';
-      });
-      path.addEventListener('mouseleave', function(){
-        if (selectedSlice && selectedSlice !== s.key) return;
-        path.style.filter = 'none';
-        path.style.transform = '';
-      });
-      path.addEventListener('click', function(ev){
-        ev.stopPropagation();
-        var centerText = svg.querySelector('text:nth-child(2)');
-        var subText = svg.querySelector('text:nth-child(3)');
-        if (selectedSlice === s.key){
-          selectedSlice = null;
-          resetPie();
-          hideCallout();
-          centerText.textContent = fmtMoney(total);
-          subText.textContent = 'Total balance';
-          return;
-        }
-        selectedSlice = s.key;
-        document.querySelectorAll('.seg').forEach(function(el){
-          if (el.dataset.key === s.key){
-            el.style.filter = 'brightness(1.3) drop-shadow(0 0 20px '+s.color+')';
-            el.style.transform = 'scale(1.08)';
-          } else {
-            el.style.opacity = '0.35';
-            el.style.transform = '';
-          }
+    var maxVal = 1;
+    if (graphMode === 'cumulative'){
+      maxVal = Math.max.apply(null, pts.map(function(p){ return p.totalCum; }).concat([1]));
+    } else if (graphMode === 'stacked'){
+      maxVal = Math.max.apply(null, pts.map(function(p){ return p.totalMonthly; }).concat([1]));
+    } else {
+      maxVal = Math.max.apply(null, pts.map(function(p){
+        return Math.max(p.monthly.your, p.monthly.employer, p.monthly.pension, p.monthly.interest, 1);
+      }));
+    }
+
+    // Gridlines
+    for (var g=0; g<=4; g++){
+      var frac = g/4;
+      var y = pad.top + plotH - frac * plotH;
+      var line = document.createElementNS(ns, 'line');
+      line.setAttribute('x1', pad.left); line.setAttribute('x2', W - pad.right);
+      line.setAttribute('y1', y); line.setAttribute('y2', y);
+      line.setAttribute('stroke', 'rgba(148,163,184,0.18)');
+      line.setAttribute('stroke-dasharray', '4 4');
+      svg.appendChild(line);
+
+      var txt = document.createElementNS(ns, 'text');
+      txt.setAttribute('x', pad.left - 8); txt.setAttribute('y', y + 4);
+      txt.setAttribute('text-anchor', 'end'); txt.setAttribute('fill', '#94a3b8');
+      txt.setAttribute('font-size', '10'); txt.setAttribute('font-weight', '700');
+      var val = Math.round(maxVal * frac);
+      txt.textContent = val >= 1000 ? '₹' + (val/1000).toFixed(val>=10000?0:1) + 'k' : '₹' + val;
+      svg.appendChild(txt);
+    }
+
+    function xPos(i){
+      if (pts.length === 1) return pad.left + plotW/2;
+      return pad.left + (i / (pts.length - 1)) * plotW;
+    }
+    function yPos(v){ return pad.top + plotH - (v / maxVal) * plotH; }
+
+    var hoverLine = document.createElementNS(ns, 'line');
+    hoverLine.setAttribute('y1', pad.top); hoverLine.setAttribute('y2', pad.top + plotH);
+    hoverLine.setAttribute('stroke', 'rgba(248,250,252,0.45)');
+    hoverLine.setAttribute('stroke-width', '1.5');
+    hoverLine.setAttribute('opacity', '0');
+
+    if (graphMode === 'bars'){
+      var groupW = plotW / pts.length;
+      var barW = Math.max(2, Math.min(10, (groupW - 4) / 4));
+      pts.forEach(function(p, i){
+        var baseX = pad.left + i * groupW + 2;
+        seriesMeta.forEach(function(s, si){
+          if (!activeSeries[s.key]) return;
+          var v = p.monthly[s.key];
+          var h = (v / maxVal) * plotH;
+          var rect = document.createElementNS(ns, 'rect');
+          rect.setAttribute('x', baseX + si * barW);
+          rect.setAttribute('y', pad.top + plotH - h);
+          rect.setAttribute('width', Math.max(1.5, barW - 0.8));
+          rect.setAttribute('height', h);
+          rect.setAttribute('rx', '2');
+          rect.setAttribute('fill', s.color);
+          rect.setAttribute('opacity', '0.9');
+          svg.appendChild(rect);
         });
-        centerText.textContent = s.dataset.amt;
-        subText.textContent = s.label;
-        showCallout(s.label, s.dataset.amt, s.dataset.pct + '%', s.color);
-        fireConfetti(18);
       });
-      svg.appendChild(path);
-      (function(el,color){
-        requestAnimationFrame(function(){ el.style.fill = color; });
-      })(path, s.color);
+    } else {
+      // Stacked area or cumulative lines
+      var keys = ['your','employer','pension','interest'];
+      var layers = keys.map(function(k, idx){
+        return pts.map(function(p, i){
+          var prevTop = idx === 0 ? 0 : layers[idx-1][i].top;
+          var val = graphMode === 'cumulative' ? p.cumulative[k] : p.monthly[k];
+          return {x: xPos(i), bottom: prevTop, top: prevTop + val, val: val};
+        });
+      });
+
+      keys.forEach(function(k, idx){
+        if (!activeSeries[k]) return;
+        var meta = seriesMeta[idx];
+        var layer = layers[idx];
+
+        if (graphMode === 'stacked'){
+          var dArea = layer.map(function(pt, i){
+            return (i===0?'M':'L') + pt.x.toFixed(1) + ',' + yPos(pt.top).toFixed(1);
+          }).join(' ');
+          for (var i = layer.length - 1; i >= 0; i--){
+            dArea += ' L' + layer[i].x.toFixed(1) + ',' + yPos(layer[i].bottom).toFixed(1);
+          }
+          dArea += ' Z';
+          var area = document.createElementNS(ns, 'path');
+          area.setAttribute('d', dArea);
+          area.setAttribute('fill', meta.color);
+          area.setAttribute('fill-opacity', '0.26');
+          svg.appendChild(area);
+        }
+
+        var dLine = layer.map(function(pt, i){
+          return (i===0?'M':'L') + pt.x.toFixed(1) + ',' + yPos(pt.top).toFixed(1);
+        }).join(' ');
+        var path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', dLine);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', meta.color);
+        path.setAttribute('stroke-width', '2.5');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        svg.appendChild(path);
+      });
+    }
+
+    // X-axis sparse labels
+    var step = Math.max(1, Math.floor(pts.length / 7));
+    pts.forEach(function(p, i){
+      if (i % step !== 0 && i !== pts.length - 1) return;
+      var t = document.createElementNS(ns, 'text');
+      t.setAttribute('x', xPos(i)); t.setAttribute('y', H - 10);
+      t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', '#94a3b8');
+      t.setAttribute('font-size', '10'); t.setAttribute('font-weight', '700');
+      t.textContent = p.isInterest ? 'INT' : p.date.slice(0,7);
+      svg.appendChild(t);
     });
 
-    function resetPie(){
-      document.querySelectorAll('.seg').forEach(function(el){
-        el.style.opacity='1';
-        el.style.filter='';
-        el.style.transform='';
-      });
+    svg.appendChild(hoverLine);
+
+    // Invisible hover/tap columns
+    var colW = plotW / pts.length;
+    function updateTooltip(idx){
+      var p = pts[idx];
+      var x = graphMode === 'bars' ? (pad.left + idx * colW + colW/2) : xPos(idx);
+      hoverLine.setAttribute('x1', x); hoverLine.setAttribute('x2', x); hoverLine.setAttribute('opacity', '1');
+
+      var src = graphMode === 'cumulative' ? p.cumulative : p.raw;
+      var totalShown = graphMode === 'cumulative' ? p.totalCum : (p.raw.your + p.raw.employer + p.raw.pension + p.raw.interest);
+
+      tooltip.innerHTML =
+        '<div class="tt-title">' + p.label + ' · ' + COMPANY_NAMES[p.co] + '</div>' +
+        '<div class="tt-main mono">' + fmtMoney(totalShown) + '</div>' +
+        '<div class="tt-rows">' +
+          '<div class="tt-row"><span>You</span><span class="mono">' + fmtMoney(src.your) + '</span></div>' +
+          '<div class="tt-row"><span>Emp</span><span class="mono">' + fmtMoney(src.employer) + '</span></div>' +
+          '<div class="tt-row"><span>EPS</span><span class="mono">' + fmtMoney(src.pension) + '</span></div>' +
+          '<div class="tt-row"><span>Int</span><span class="mono">' + fmtMoney(src.interest) + '</span></div>' +
+        '</div>';
+
+      document.getElementById('calloutLabel').textContent = p.label + ' (' + graphMode + ')';
+      document.getElementById('calloutAmt').textContent = fmtMoney(totalShown);
+      document.getElementById('calloutPct').textContent = COMPANY_NAMES[p.co] + ' · ' + (p.isInterest ? 'Annual interest credit' : 'Monthly passbook entry');
     }
-    function showCallout(label, amt, pct, color){
-      var callout=document.getElementById('pieCallout');
-      callout.style.borderLeft = '5px solid ' + color;
-      callout.querySelector('#calloutAmt').textContent = amt + ' \u00B7 ' + pct;
-      callout.querySelector('#calloutPct').textContent = label;
-      callout.classList.add('show');
-    }
-    function hideCallout(){ document.getElementById('pieCallout').classList.remove('show'); }
 
-    var hole=document.createElementNS('http://www.w3.org/2000/svg','circle');
-    hole.setAttribute('cx',cx); hole.setAttribute('cy',cy);
-    hole.setAttribute('r', r*0.42); hole.setAttribute('fill','var(--surface)');
-    hole.style.filter='drop-shadow(0 2px 10px rgba(0,0,0,0.15))';
-    svg.appendChild(hole);
-
-    var center=document.createElementNS('http://www.w3.org/2000/svg','text');
-    center.setAttribute('x',cx); center.setAttribute('y', cy-8);
-    center.setAttribute('text-anchor','middle'); center.setAttribute('font-size','16'); center.setAttribute('font-weight','900');
-    center.setAttribute('fill','var(--ink)'); center.textContent=fmtMoney(total);
-    svg.appendChild(center);
-    var sub=document.createElementNS('http://www.w3.org/2000/svg','text');
-    sub.setAttribute('x',cx); sub.setAttribute('y', cy+16);
-    sub.setAttribute('text-anchor','middle'); sub.setAttribute('font-size','11'); sub.setAttribute('fill','var(--muted)');
-    sub.textContent='Total balance';
-    svg.appendChild(sub);
-
-    svg.addEventListener('click', function(){
-      if (selectedSlice !== null){
-        selectedSlice = null; resetPie(); hideCallout();
-        center.textContent = fmtMoney(total);
-        sub.textContent = 'Total balance';
-      }
+    pts.forEach(function(p, i){
+      var hit = document.createElementNS(ns, 'rect');
+      var hx = graphMode === 'bars' ? (pad.left + i * colW) : (xPos(i) - colW/2);
+      hit.setAttribute('x', Math.max(pad.left, hx));
+      hit.setAttribute('y', pad.top);
+      hit.setAttribute('width', Math.max(8, colW));
+      hit.setAttribute('height', plotH);
+      hit.setAttribute('fill', 'transparent');
+      hit.style.cursor = 'crosshair';
+      hit.addEventListener('mouseenter', function(){ updateTooltip(i); });
+      hit.addEventListener('click', function(){ updateTooltip(i); fireConfetti(10); });
+      svg.appendChild(hit);
     });
 
     wrap.appendChild(svg);
+    updateTooltip(pts.length - 1);
   }
 
-  // ---------- Table ----------
   function renderTable(txns){
-    var body=document.getElementById('txnBody');
-    body.innerHTML='';
-    var sorted=txns.slice().sort(function(a,b){ return b.date.localeCompare(a.date); });
-    document.getElementById('txnCount').textContent=sorted.length + ' transactions';
-    if (sorted.length===0){
-      body.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:46px;"><span class="big">\u2709</span><br>No transactions to show for the selected company(-ies).</td></tr>';
+    var body = document.getElementById('txnBody');
+    body.innerHTML = '';
+    var sorted = txns.slice().sort(function(a,b){ return b.date.localeCompare(a.date); });
+    document.getElementById('txnCount').textContent = sorted.length + ' transactions';
+    if (!sorted.length){
+      body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:40px;">No transactions.</td></tr>';
       return;
     }
-    sorted.forEach(function(t,idx){
-      var tr=document.createElement('tr');
-      tr.className='fade-in';
+    sorted.forEach(function(t, idx){
+      var tr = document.createElement('tr');
+      tr.className = 'fade-in';
       if (t.interest > 0) tr.classList.add('interest-row');
-      tr.style.animationDelay=(0.1 + idx*0.04)+'s';
-      var chipClass=t.co==='current'?'chip-current':'chip-prev';
-      var isInterest = t.interest > 0;
-      var dateLabel = isInterest
+      tr.style.animationDelay = Math.min(0.4, idx * 0.015) + 's';
+      var chipClass = t.co === 'current' ? 'chip-current' : 'chip-prev';
+      var dateLabel = t.interest > 0
         ? '<span class="interest-pill mono">ANNUAL-INTREST</span>'
-        : '<span class="date-col mono">'+fmtDate(t.date)+'</span>';
-      var yourHTML=t.your?'<span class="pos mono">'+fmtMoney(t.your)+'</span>':'<span class="zero mono">\u2014</span>';
-      var erHTML=t.employer?'<span class="pos mono">'+fmtMoney(t.employer)+'</span>':'<span class="zero mono">\u2014</span>';
-      var peHTML=t.pension?'<span class="pos mono">'+fmtMoney(t.pension)+'</span>':'<span class="zero mono">\u2014</span>';
-      var intHTML=t.interest?'<span class="pos mono">'+fmtMoney(t.interest)+'</span>':'<span class="zero mono">\u2014</span>';
-      tr.innerHTML=
-        '<td data-label="Date">'+dateLabel+'</td>'+
-        '<td data-label="Company"><span class="company-chip '+chipClass+'">'+COMPANY_NAMES[t.co]+'</span></td>'+
-        '<td data-label="Your share" style="text-align:right;">'+yourHTML+'</td>'+
-        '<td data-label="Employer" style="text-align:right;">'+erHTML+'</td>'+
-        '<td data-label="Pension" style="text-align:right;">'+peHTML+'</td>'+
-        '<td data-label="Interest" style="text-align:right;">'+intHTML+'</td>';
+        : '<span class="date-col mono">' + fmtDate(t.date) + '</span>';
+      var yourHTML = t.your ? '<span class="pos mono">' + fmtMoney(t.your) + '</span>' : '<span class="zero mono">—</span>';
+      var erHTML = t.employer ? '<span class="pos mono">' + fmtMoney(t.employer) + '</span>' : '<span class="zero mono">—</span>';
+      var peHTML = t.pension ? '<span class="pos mono">' + fmtMoney(t.pension) + '</span>' : '<span class="zero mono">—</span>';
+      var intHTML = t.interest ? '<span class="pos mono">' + fmtMoney(t.interest) + '</span>' : '<span class="zero mono">—</span>';
+      tr.innerHTML =
+        '<td>' + dateLabel + '</td>' +
+        '<td style="text-align:center;"><span class="company-chip ' + chipClass + '">' + COMPANY_NAMES[t.co] + '</span></td>' +
+        '<td style="text-align:right;">' + yourHTML + '</td>' +
+        '<td style="text-align:right;">' + erHTML + '</td>' +
+        '<td style="text-align:right;">' + peHTML + '</td>' +
+        '<td style="text-align:right;">' + intHTML + '</td>';
       body.appendChild(tr);
     });
   }
 
-  // ---------- Render ----------
   function render(){
-    var txns=filterTxns();
-    var t=totals(txns);
-    var grand=t.your+t.employer+t.pension+t.interest;
+    var txns = filterTxns();
+    var t = totals(txns);
+    var grand = t.your + t.employer + t.pension + t.interest;
 
     animateCounter(document.getElementById('valYour'), t.your);
     animateCounter(document.getElementById('valEmployer'), t.employer);
@@ -972,65 +985,55 @@
     animateCounter(document.getElementById('valInterest'), t.interest);
     animateCounter(document.getElementById('valTotal'), grand);
 
-    var subs=[document.getElementById('subYour'),document.getElementById('subEmployer'),document.getElementById('subPension'),document.getElementById('subInterest')];
-    var vals=[t.your,t.employer,t.pension,t.interest];
-    if (grand>0){
-      vals.forEach(function(v,k){ subs[k].textContent=Math.round(v/grand*100)+'% of total'; });
-    } else {
-      subs.forEach(function(s){ s.textContent='0% of total'; });
-    }
+    var subs = [document.getElementById('subYour'),document.getElementById('subEmployer'),document.getElementById('subPension'),document.getElementById('subInterest')];
+    var vals = [t.your,t.employer,t.pension,t.interest];
+    vals.forEach(function(v,k){ subs[k].textContent = grand > 0 ? Math.round(v/grand*100) + '% of total' : '0% of total'; });
 
     var curT = companyTotals('current');
     var prevT = companyTotals('previous');
     document.getElementById('coAmtCurrent').textContent = fmtMoney(curT.your+curT.employer+curT.pension+curT.interest);
     document.getElementById('coAmtPrevious').textContent = fmtMoney(prevT.your+prevT.employer+prevT.pension+prevT.interest);
 
-    drawPie(t.your, t.employer, t.pension, t.interest);
+    drawGraph(txns);
     renderTable(txns);
     updateCompanyUI();
   }
 
-  // ---------- Confetti ----------
   function fireConfetti(count){
-    var canvas=document.getElementById('confetti');
-    var ctx=canvas.getContext('2d');
-    var W=canvas.width=window.innerWidth, H=canvas.height=window.innerHeight;
-    var parts=[];
-    var colors=['#ef4444','#f97316','#fbbf24','#22d3ee','#10b981','#a855f7','#f472b6'];
+    var canvas = document.getElementById('confetti');
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width = window.innerWidth, H = canvas.height = window.innerHeight;
+    var parts = [];
+    var colors = ['#ef4444','#f97316','#fbbf24','#22d3ee','#10b981','#a855f7','#f472b6'];
     for (var i=0;i<count;i++){
       parts.push({
         x:W/2, y:H/2,
-        vx:(Math.random()-0.5)*20, vy:(Math.random()-0.5)*20 - 8,
+        vx:(Math.random()-0.5)*18, vy:(Math.random()-0.5)*18 - 6,
         color:colors[Math.floor(Math.random()*colors.length)],
-        size:Math.random()*9+4, rot:Math.random()*360, rotSp:(Math.random()-0.5)*12,
-        life:110+Math.random()*70
+        size:Math.random()*8+4, rot:Math.random()*360, rotSp:(Math.random()-0.5)*12,
+        life:90+Math.random()*50
       });
     }
-    var frame=0;
+    var frame = 0;
     function tick(){
       ctx.clearRect(0,0,W,H);
-      var alive=false;
+      var alive = false;
       parts.forEach(function(p){
         if (p.life<=0) return;
-        alive=true;
+        alive = true;
         p.x+=p.vx; p.y+=p.vy; p.vy+=0.45; p.rot+=p.rotSp; p.life--;
-        ctx.save();
-        ctx.translate(p.x,p.y);
-        ctx.rotate(p.rot*Math.PI/180);
-        ctx.fillStyle=p.color;
-        ctx.globalAlpha=p.life/180;
-        ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
-        ctx.restore();
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+        ctx.fillStyle=p.color; ctx.globalAlpha=p.life/140;
+        ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size); ctx.restore();
       });
       frame++;
-      if (alive && frame<320) requestAnimationFrame(tick);
+      if (alive && frame<220) requestAnimationFrame(tick);
       else ctx.clearRect(0,0,W,H);
     }
     requestAnimationFrame(tick);
   }
 
-  // Initial
-  setTimeout(function(){ fireConfetti(55); }, 250);
+  setTimeout(function(){ fireConfetti(40); }, 200);
   render();
 })();
 </script>
