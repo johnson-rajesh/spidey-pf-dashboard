@@ -205,7 +205,7 @@
   .company-item.selected .tag{background:rgba(255,255,255,0.92);color:var(--accent);border-color:var(--accent);}
   .company-item .amount{position:relative;z-index:2;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);margin-left:auto;min-width:80px;text-align:right;flex:none;}
 
-  /* Interactive Graph Card */
+  /* Pie Chart Card */
   .chart-card{
     background:var(--surface);border:var(--glass-border);border-radius:var(--radius);
     padding:26px;margin:26px 0;backdrop-filter:blur(18px);box-shadow:var(--shadow);
@@ -214,24 +214,9 @@
   .chart-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
   .chart-card h3{font-size:17px;font-weight:900;color:var(--ink);margin-bottom:4px;letter-spacing:-0.01em;}
   .chart-card .cap{font-size:13px;color:var(--muted);}
-  .chart-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-  .mode-switch{
-    display:inline-flex;align-items:center;padding:4px;border-radius:14px;
-    background:var(--surface-2);border:var(--glass-border);gap:4px;
-  }
-  .mode-btn{
-    appearance:none;-webkit-appearance:none;font-family:inherit;line-height:1;
-    border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:800;
-    padding:8px 12px;border-radius:10px;cursor:pointer;transition:all 0.2s ease;
-    white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;
-  }
-  .mode-btn.active{
-    background:linear-gradient(135deg,var(--accent),var(--accent-3));
-    color:#fff;box-shadow:0 6px 18px -6px var(--accent);
-  }
   .legend{
     display:flex;gap:8px;font-size:12px;flex-wrap:wrap;align-items:center;
-    margin-bottom:14px;
+    margin-bottom:18px;
   }
   .legend .item{
     appearance:none;-webkit-appearance:none;font-family:inherit;line-height:1;
@@ -249,26 +234,26 @@
   .legend .dot.interest{background:var(--interest);box-shadow:0 0 10px var(--interest);}
   .legend .label{color:var(--ink);font-weight:700;font-size:12px;}
 
-  .graph-stage{
-    position:relative;width:100%;min-height:300px;border-radius:20px;
-    background:var(--surface-2);border:var(--glass-border);padding:14px 12px 10px;
-    overflow:hidden;
+  .pie-stage{
+    display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:24px;align-items:center;
+    padding:20px;border-radius:20px;background:var(--surface-2);border:var(--glass-border);
   }
-  .graph-stage svg{width:100%;height:auto;display:block;touch-action:pan-y;}
-  .graph-tooltip{
-    position:absolute;top:12px;right:12px;min-width:210px;max-width:260px;
-    padding:11px 14px;border-radius:14px;background:rgba(15,23,42,0.92);
-    border:1px solid rgba(255,255,255,0.14);color:#f8fafc;
-    box-shadow:0 16px 36px rgba(0,0,0,0.45);pointer-events:none;
-    backdrop-filter:blur(10px);z-index:4;
+  .pie-svg-wrap{position:relative;width:100%;max-width:340px;margin:0 auto;}
+  .pie-svg-wrap svg{width:100%;height:auto;display:block;overflow:visible;}
+  .pie-slice{
+    cursor:pointer;transition:transform 0.22s ease, opacity 0.22s ease;
+    transform-box:fill-box;transform-origin:center;
   }
-  [data-theme="light"] .graph-tooltip{
-    background:rgba(255,255,255,0.95);color:#0f172a;border-color:rgba(15,23,42,0.12);
+  .pie-slice:hover, .pie-slice.selected{opacity:1;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.35));}
+  .pie-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .pie-stat{
+    padding:14px 16px;border-radius:16px;background:var(--surface);border:var(--glass-border);
+    cursor:pointer;transition:all 0.2s ease;
   }
-  .graph-tooltip .tt-title{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);}
-  .graph-tooltip .tt-main{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:2px;}
-  .graph-tooltip .tt-rows{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:11px;font-variant-numeric:tabular-nums;}
-  .graph-tooltip .tt-row{display:flex;justify-content:space-between;gap:6px;}
+  .pie-stat.active{border-color:rgba(248,250,252,0.45);transform:translateY(-2px);}
+  .pie-stat .ps-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);}
+  .pie-stat .ps-val{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:6px;color:var(--ink);}
+  .pie-stat .ps-pct{font-size:12px;font-weight:700;color:var(--muted);margin-top:2px;}
 
   .pie-callout{
     margin-top:16px;padding:14px 18px;border-radius:16px;background:var(--surface-2);
@@ -279,7 +264,7 @@
   .pie-callout .amt{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;}
   @keyframes popIn{0%{transform:scale(0.95);opacity:0;}100%{transform:scale(1);opacity:1;}}
 
-  /* Table - clean, spacious, zero horizontal scroll */
+  /* Table */
   .table-card{
     background:var(--surface);border:var(--glass-border);border-radius:var(--radius);
     margin:26px 0;overflow:hidden;
@@ -352,7 +337,8 @@
     .companies{padding:18px;margin:20px 0;border-radius:18px;}
     .company-list{flex-direction:column;gap:10px;}
     .chart-card{padding:18px;margin:20px 0;border-radius:18px;}
-    .graph-tooltip{position:static;max-width:none;margin-bottom:10px;}
+    .pie-stage{grid-template-columns:1fr;gap:18px;padding:14px;}
+    .pie-breakdown{grid-template-columns:1fr 1fr;}
     .table-card{margin:20px 0;border-radius:18px;}
     table{font-size:11.5px;}
     th{padding:10px 6px;font-size:9px;letter-spacing:0.05em;}
@@ -406,7 +392,7 @@
         <span class="hero-chip" id="heroCo">Current: ACX</span>
       </div>
     </div>
-    <p>Your contributions, employer share, pension (EPS) and interest — pulled straight from your passbooks. Toggle companies, switch graph modes, and hover or tap points to inspect.</p>
+    <p>Your contributions, employer share, pension (EPS) and interest — pulled straight from your passbooks. Toggle companies, click legend tabs, and hover or tap slices to inspect.</p>
   </section>
 
   <div class="kpi-wrap">
@@ -463,30 +449,26 @@
   <section class="chart-card">
     <div class="chart-head">
       <div>
-        <h3>Growth &amp; breakdown graph</h3>
-        <div class="cap">Click tabs to isolate a series · Drag/hover or tap to inspect</div>
-      </div>
-      <div class="chart-controls">
-        <div class="mode-switch" role="group" aria-label="Graph mode">
-          <button type="button" class="mode-btn active" data-mode="stacked">Stacked Area</button>
-          <button type="button" class="mode-btn" data-mode="cumulative">Cumulative</button>
-          <button type="button" class="mode-btn" data-mode="bars">Monthly Bars</button>
-        </div>
+        <h3>Contribution breakdown pie chart</h3>
+        <div class="cap">Click a tab to isolate · Click again to show all · Hover or tap a slice</div>
       </div>
     </div>
-    <div class="legend" id="graphLegend">
+    <div class="legend" id="pieLegend">
       <button type="button" class="item" data-series="your"><span class="dot your"></span><span class="label">Your</span></button>
       <button type="button" class="item" data-series="employer"><span class="dot employer"></span><span class="label">Employer</span></button>
       <button type="button" class="item" data-series="pension"><span class="dot pension"></span><span class="label">Pension</span></button>
       <button type="button" class="item" data-series="interest"><span class="dot interest"></span><span class="label">Interest</span></button>
     </div>
-    <div class="graph-stage" id="graphWrap"></div>
+    <div class="pie-stage">
+      <div class="pie-svg-wrap" id="pieWrap"></div>
+      <div class="pie-breakdown" id="pieBreakdown"></div>
+    </div>
     <div class="pie-callout" id="pieCallout">
       <div>
-        <div style="font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);" id="calloutLabel">Selected view</div>
+        <div style="font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);" id="calloutLabel">Selected slice</div>
         <div class="amt mono" id="calloutAmt">₹0</div>
       </div>
-      <div style="font-size:12px;color:var(--muted);font-weight:700;" id="calloutPct">Hover or click any point</div>
+      <div style="font-size:12px;color:var(--muted);font-weight:700;" id="calloutPct">0% of total</div>
     </div>
   </section>
 
@@ -628,7 +610,7 @@
     fireConfetti(35);
   });
 
-  // Company filter
+  // Company filter (both can be unchecked -> zero)
   var selected = {current:true, previous:false};
   function updateCompanyUI(){
     document.querySelectorAll('.company-item').forEach(function(label){
@@ -638,47 +620,45 @@
     var b = document.getElementById('statusBadge');
     if (selected.current && selected.previous) b.textContent = 'Both companies';
     else if (selected.current) b.textContent = 'ACX only';
-    else b.textContent = 'DH only';
+    else if (selected.previous) b.textContent = 'DH only';
+    else b.textContent = 'None selected';
   }
   document.querySelectorAll('.company-item').forEach(function(label){
     var cb = label.querySelector('input');
     cb.addEventListener('change', function(){
       selected[label.getAttribute('data-co')] = this.checked;
-      if (!selected.current && !selected.previous){
-        this.checked = true;
-        selected[label.getAttribute('data-co')] = true;
-      }
       updateCompanyUI();
       render();
     });
   });
   document.getElementById('heroCo').textContent = 'Current: ' + COMPANY_NAMES.current;
 
-  // Graph state
-  var graphMode = 'stacked';
+  // Pie legend state
   var activeSeries = {your:true, employer:true, pension:true, interest:true};
   var focusedSeries = null;
+  var selectedSlice = null;
 
-  document.querySelectorAll('.mode-btn').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      graphMode = btn.getAttribute('data-mode');
-      document.querySelectorAll('.mode-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
-      render();
-    });
-  });
+  var SERIES_META = [
+    {key:'your', label:'Your contribution', short:'Your', color:'#ef4444'},
+    {key:'employer', label:'Employer share', short:'Employer', color:'#3b82f6'},
+    {key:'pension', label:'Pension (EPS)', short:'Pension', color:'#a855f7'},
+    {key:'interest', label:'Interest gained', short:'Interest', color:'#10b981'}
+  ];
 
-  document.querySelectorAll('#graphLegend .item').forEach(function(btn){
+  document.querySelectorAll('#pieLegend .item').forEach(function(btn){
     btn.addEventListener('click', function(){
       var key = btn.getAttribute('data-series');
       if (focusedSeries === key){
         focusedSeries = null;
         activeSeries = {your:true, employer:true, pension:true, interest:true};
+        selectedSlice = null;
       } else {
         focusedSeries = key;
         activeSeries = {your:false, employer:false, pension:false, interest:false};
         activeSeries[key] = true;
+        selectedSlice = key;
       }
-      document.querySelectorAll('#graphLegend .item').forEach(function(el){
+      document.querySelectorAll('#pieLegend .item').forEach(function(el){
         var k = el.getAttribute('data-series');
         el.classList.toggle('dimmed', !activeSeries[k]);
         el.classList.toggle('active', focusedSeries === k);
@@ -703,6 +683,7 @@
 
   function animateCounter(el, target){
     var start = 0, duration = 650, startTime = null;
+    if (target === 0){ el.textContent = fmtMoney(0); return; }
     function step(ts){
       if (!startTime) startTime = ts;
       var p = Math.min((ts - startTime) / duration, 1);
@@ -714,267 +695,136 @@
     requestAnimationFrame(step);
   }
 
-  function buildSeriesData(txns){
-    var sorted = txns.slice().sort(function(a,b){ return a.date.localeCompare(b.date); });
-    var cum = {your:0, employer:0, pension:0, interest:0};
-    return sorted.map(function(t){
-      cum.your += t.your;
-      cum.employer += t.employer;
-      cum.pension += t.pension;
-      cum.interest += t.interest;
-      var mYour = activeSeries.your ? t.your : 0;
-      var mEmp = activeSeries.employer ? t.employer : 0;
-      var mPen = activeSeries.pension ? t.pension : 0;
-      var mInt = activeSeries.interest ? t.interest : 0;
-      var cYour = activeSeries.your ? cum.your : 0;
-      var cEmp = activeSeries.employer ? cum.employer : 0;
-      var cPen = activeSeries.pension ? cum.pension : 0;
-      var cInt = activeSeries.interest ? cum.interest : 0;
-      return {
-        date: t.date,
-        label: t.interest > 0 ? 'INT ' + t.date.slice(0,4) : fmtDate(t.date),
-        isInterest: t.interest > 0,
-        co: t.co,
-        raw: t,
-        monthly: {your:mYour, employer:mEmp, pension:mPen, interest:mInt},
-        cumulative: {your:cYour, employer:cEmp, pension:cPen, interest:cInt},
-        totalMonthly: mYour + mEmp + mPen + mInt,
-        totalCum: cYour + cEmp + cPen + cInt
-      };
-    });
+  function polarToCartesian(cx, cy, r, angleDeg){
+    var rad = (angleDeg - 90) * Math.PI / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
   }
 
-  function drawGraph(txns){
-    var wrap = document.getElementById('graphWrap');
-    wrap.innerHTML = '';
-    var pts = buildSeriesData(txns);
-    if (!pts.length){
-      wrap.innerHTML = '<div style="padding:60px;text-align:center;color:var(--muted);">No data for selected company.</div>';
-      return;
-    }
+  function describeSlice(cx, cy, rOuter, rInner, startDeg, endDeg){
+    var span = endDeg - startDeg;
+    if (span >= 359.99) endDeg = startDeg + 359.99;
+    var p1 = polarToCartesian(cx, cy, rOuter, startDeg);
+    var p2 = polarToCartesian(cx, cy, rOuter, endDeg);
+    var p3 = polarToCartesian(cx, cy, rInner, endDeg);
+    var p4 = polarToCartesian(cx, cy, rInner, startDeg);
+    var largeArc = (endDeg - startDeg) > 180 ? 1 : 0;
+    return [
+      'M', p1.x.toFixed(2), p1.y.toFixed(2),
+      'A', rOuter, rOuter, 0, largeArc, 1, p2.x.toFixed(2), p2.y.toFixed(2),
+      'L', p3.x.toFixed(2), p3.y.toFixed(2),
+      'A', rInner, rInner, 0, largeArc, 0, p4.x.toFixed(2), p4.y.toFixed(2),
+      'Z'
+    ].join(' ');
+  }
 
-    var tooltip = document.createElement('div');
-    tooltip.className = 'graph-tooltip';
-    wrap.appendChild(tooltip);
+  function drawPie(t){
+    var pieWrap = document.getElementById('pieWrap');
+    var breakdown = document.getElementById('pieBreakdown');
+    pieWrap.innerHTML = '';
+    breakdown.innerHTML = '';
 
-    var W = 860, H = 290;
-    var pad = {top:22, right:20, bottom:38, left:64};
-    var plotW = W - pad.left - pad.right;
-    var plotH = H - pad.top - pad.bottom;
+    var activeItems = SERIES_META.filter(function(m){ return activeSeries[m.key] && t[m.key] > 0; });
+    var activeTotal = activeItems.reduce(function(sum, m){ return sum + t[m.key]; }, 0);
+    var allTotal = t.your + t.employer + t.pension + t.interest;
 
     var ns = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('viewBox', '0 0 320 320');
 
-    var defs = document.createElementNS(ns, 'defs');
-    var clip = document.createElementNS(ns, 'clipPath');
-    clip.setAttribute('id', 'plotClip');
-    var clipRect = document.createElementNS(ns, 'rect');
-    clipRect.setAttribute('x', pad.left);
-    clipRect.setAttribute('y', pad.top);
-    clipRect.setAttribute('width', plotW);
-    clipRect.setAttribute('height', plotH);
-    clip.appendChild(clipRect);
-    defs.appendChild(clip);
-    svg.appendChild(defs);
+    var cx = 160, cy = 160, rOuter = 136, rInner = 78;
 
-    var seriesMeta = [
-      {key:'your', label:'Your', color:'#ef4444'},
-      {key:'employer', label:'Employer', color:'#3b82f6'},
-      {key:'pension', label:'Pension', color:'#a855f7'},
-      {key:'interest', label:'Interest', color:'#10b981'}
-    ];
-
-    var maxVal = 1;
-    if (graphMode === 'cumulative'){
-      maxVal = Math.max.apply(null, pts.map(function(p){ return p.totalCum; }).concat([1]));
-    } else if (graphMode === 'stacked'){
-      maxVal = Math.max.apply(null, pts.map(function(p){ return p.totalMonthly; }).concat([1]));
+    if (!activeItems.length || activeTotal <= 0){
+      var emptyRing = document.createElementNS(ns, 'circle');
+      emptyRing.setAttribute('cx', cx);
+      emptyRing.setAttribute('cy', cy);
+      emptyRing.setAttribute('r', (rOuter + rInner) / 2);
+      emptyRing.setAttribute('fill', 'none');
+      emptyRing.setAttribute('stroke', 'rgba(148,163,184,0.22)');
+      emptyRing.setAttribute('stroke-width', rOuter - rInner);
+      svg.appendChild(emptyRing);
     } else {
-      maxVal = Math.max.apply(null, pts.map(function(p){
-        return Math.max(p.monthly.your, p.monthly.employer, p.monthly.pension, p.monthly.interest, 1);
-      }));
-    }
-
-    for (var g=0; g<=4; g++){
-      var frac = g/4;
-      var y = pad.top + plotH - frac * plotH;
-      var line = document.createElementNS(ns, 'line');
-      line.setAttribute('x1', pad.left); line.setAttribute('x2', W - pad.right);
-      line.setAttribute('y1', y); line.setAttribute('y2', y);
-      line.setAttribute('stroke', 'rgba(148,163,184,0.18)');
-      line.setAttribute('stroke-dasharray', '4 4');
-      svg.appendChild(line);
-
-      var txt = document.createElementNS(ns, 'text');
-      txt.setAttribute('x', pad.left - 8); txt.setAttribute('y', y + 4);
-      txt.setAttribute('text-anchor', 'end'); txt.setAttribute('fill', '#94a3b8');
-      txt.setAttribute('font-size', '10'); txt.setAttribute('font-weight', '700');
-      var val = Math.round(maxVal * frac);
-      txt.textContent = val >= 1000 ? '₹' + (val/1000).toFixed(val>=10000?0:1) + 'k' : '₹' + val;
-      svg.appendChild(txt);
-    }
-
-    function xPos(i){
-      if (pts.length === 1) return pad.left + plotW/2;
-      return pad.left + (i / (pts.length - 1)) * plotW;
-    }
-    function yPos(v){
-      var clamped = Math.max(0, Math.min(maxVal, v || 0));
-      return pad.top + plotH - (clamped / maxVal) * plotH;
-    }
-
-    var plotGroup = document.createElementNS(ns, 'g');
-    plotGroup.setAttribute('clip-path', 'url(#plotClip)');
-    svg.appendChild(plotGroup);
-
-    var keys = ['your','employer','pension','interest'];
-    var activeDots = [];
-
-    if (graphMode === 'bars'){
-      var groupW = plotW / pts.length;
-      var barW = Math.max(2, Math.min(10, (groupW - 4) / 4));
-      pts.forEach(function(p, i){
-        var baseX = pad.left + i * groupW + 2;
-        seriesMeta.forEach(function(s, si){
-          if (!activeSeries[s.key]) return;
-          var v = p.monthly[s.key];
-          var h = (v / maxVal) * plotH;
-          var rect = document.createElementNS(ns, 'rect');
-          rect.setAttribute('x', baseX + si * barW);
-          rect.setAttribute('y', pad.top + plotH - h);
-          rect.setAttribute('width', Math.max(1.5, barW - 0.8));
-          rect.setAttribute('height', h);
-          rect.setAttribute('rx', '2');
-          rect.setAttribute('fill', s.color);
-          rect.setAttribute('opacity', '0.9');
-          plotGroup.appendChild(rect);
-        });
-      });
-    } else {
-      var stackBottom = pts.map(function(){ return 0; });
-      keys.forEach(function(k, idx){
-        if (!activeSeries[k]) return;
-        var meta = seriesMeta[idx];
-        var layer = pts.map(function(p, i){
-          var val = graphMode === 'cumulative' ? p.cumulative[k] : p.monthly[k];
-          var bottom = graphMode === 'cumulative' ? 0 : stackBottom[i];
-          var top = bottom + val;
-          if (graphMode === 'stacked') stackBottom[i] = top;
-          return {x: xPos(i), bottom: bottom, top: top, val: val};
-        });
-
-        if (graphMode === 'stacked'){
-          var dArea = layer.map(function(pt, i){
-            return (i===0?'M':'L') + pt.x.toFixed(1) + ',' + yPos(pt.top).toFixed(1);
-          }).join(' ');
-          for (var i = layer.length - 1; i >= 0; i--){
-            dArea += ' L' + layer[i].x.toFixed(1) + ',' + yPos(layer[i].bottom).toFixed(1);
-          }
-          dArea += ' Z';
-          var area = document.createElementNS(ns, 'path');
-          area.setAttribute('d', dArea);
-          area.setAttribute('fill', meta.color);
-          area.setAttribute('fill-opacity', '0.28');
-          plotGroup.appendChild(area);
-        }
-
-        var dLine = layer.map(function(pt, i){
-          return (i===0?'M':'L') + pt.x.toFixed(1) + ',' + yPos(pt.top).toFixed(1);
-        }).join(' ');
+      var angle = 0;
+      activeItems.forEach(function(m){
+        var val = t[m.key];
+        var sweep = (val / activeTotal) * 360;
         var path = document.createElementNS(ns, 'path');
-        path.setAttribute('d', dLine);
-        path.setAttribute('fill', 'none');
-        path.setAttribute('stroke', meta.color);
-        path.setAttribute('stroke-width', '2.5');
-        path.setAttribute('stroke-linecap', 'round');
-        path.setAttribute('stroke-linejoin', 'round');
-        plotGroup.appendChild(path);
+        path.setAttribute('d', describeSlice(cx, cy, rOuter, rInner, angle, angle + sweep));
+        path.setAttribute('fill', m.color);
+        path.setAttribute('stroke', 'rgba(15,23,42,0.55)');
+        path.setAttribute('stroke-width', '2');
+        path.classList.add('pie-slice');
+        if (selectedSlice === m.key) path.classList.add('selected');
 
-        var dot = document.createElementNS(ns, 'circle');
-        dot.setAttribute('r', '4.5');
-        dot.setAttribute('fill', meta.color);
-        dot.setAttribute('stroke', '#0f172a');
-        dot.setAttribute('stroke-width', '1.5');
-        dot.setAttribute('opacity', '0');
-        plotGroup.appendChild(dot);
-        activeDots.push({key:k, el:dot, layer:layer});
+        path.addEventListener('pointerenter', function(){ updateCallout(m, val, activeTotal); });
+        path.addEventListener('click', function(){
+          selectedSlice = selectedSlice === m.key ? null : m.key;
+          updateCallout(m, val, activeTotal);
+          drawPie(t);
+        });
+        svg.appendChild(path);
+        angle += sweep;
       });
     }
 
-    var step = Math.max(1, Math.floor(pts.length / 7));
-    pts.forEach(function(p, i){
-      if (i % step !== 0 && i !== pts.length - 1) return;
-      var t = document.createElementNS(ns, 'text');
-      t.setAttribute('x', xPos(i)); t.setAttribute('y', H - 10);
-      t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', '#94a3b8');
-      t.setAttribute('font-size', '10'); t.setAttribute('font-weight', '700');
-      t.textContent = p.isInterest ? 'INT' : p.date.slice(0,7);
-      svg.appendChild(t);
+    var focusKey = selectedSlice || (activeItems.length === 1 ? activeItems[0].key : null);
+    var focusMeta = SERIES_META.find(function(m){ return m.key === focusKey; });
+    var centerAmt = focusMeta ? t[focusMeta.key] : activeTotal;
+    var centerLabel = focusMeta ? focusMeta.short : 'Total';
+
+    var tLabel = document.createElementNS(ns, 'text');
+    tLabel.setAttribute('x', cx);
+    tLabel.setAttribute('y', cy - 10);
+    tLabel.setAttribute('text-anchor', 'middle');
+    tLabel.setAttribute('fill', '#94a3b8');
+    tLabel.setAttribute('font-size', '12');
+    tLabel.setAttribute('font-weight', '800');
+    tLabel.textContent = centerLabel.toUpperCase();
+    svg.appendChild(tLabel);
+
+    var tVal = document.createElementNS(ns, 'text');
+    tVal.setAttribute('x', cx);
+    tVal.setAttribute('y', cy + 16);
+    tVal.setAttribute('text-anchor', 'middle');
+    tVal.setAttribute('fill', '#f8fafc');
+    tVal.setAttribute('font-size', '20');
+    tVal.setAttribute('font-weight', '900');
+    tVal.textContent = fmtMoney(centerAmt);
+    svg.appendChild(tVal);
+
+    pieWrap.appendChild(svg);
+
+    SERIES_META.forEach(function(m){
+      var val = t[m.key];
+      var pct = allTotal > 0 ? Math.round((val / allTotal) * 100) : 0;
+      var card = document.createElement('div');
+      card.className = 'pie-stat' + (selectedSlice === m.key ? ' active' : '');
+      card.style.opacity = activeSeries[m.key] ? '1' : '0.45';
+      card.innerHTML =
+        '<div class="ps-top"><span>' + m.short + '</span><span class="dot" style="width:8px;height:8px;border-radius:50%;background:' + m.color + ';"></span></div>' +
+        '<div class="ps-val mono">' + fmtMoney(val) + '</div>' +
+        '<div class="ps-pct">' + pct + '% of total</div>';
+      card.addEventListener('click', function(){
+        selectedSlice = selectedSlice === m.key ? null : m.key;
+        updateCallout(m, val, activeTotal);
+        drawPie(t);
+      });
+      breakdown.appendChild(card);
     });
 
-    var hoverLine = document.createElementNS(ns, 'line');
-    hoverLine.setAttribute('y1', pad.top); hoverLine.setAttribute('y2', pad.top + plotH);
-    hoverLine.setAttribute('stroke', 'rgba(248,250,252,0.55)');
-    hoverLine.setAttribute('stroke-width', '1.5');
-    hoverLine.setAttribute('stroke-dasharray', '3 3');
-    hoverLine.setAttribute('opacity', '0');
-    svg.appendChild(hoverLine);
-
-    var colW = plotW / pts.length;
-    function updateTooltip(idx){
-      idx = Math.max(0, Math.min(pts.length - 1, idx));
-      var p = pts[idx];
-      var x = graphMode === 'bars' ? (pad.left + idx * colW + colW/2) : xPos(idx);
-      hoverLine.setAttribute('x1', x); hoverLine.setAttribute('x2', x); hoverLine.setAttribute('opacity', '1');
-
-      activeDots.forEach(function(d){
-        var pt = d.layer[idx];
-        d.el.setAttribute('cx', pt.x);
-        d.el.setAttribute('cy', yPos(pt.top));
-        d.el.setAttribute('opacity', '1');
-      });
-
-      var src = graphMode === 'cumulative' ? p.cumulative : p.raw;
-      var totalShown = graphMode === 'cumulative' ? p.totalCum : (p.raw.your + p.raw.employer + p.raw.pension + p.raw.interest);
-
-      tooltip.innerHTML =
-        '<div class="tt-title">' + p.label + ' · ' + COMPANY_NAMES[p.co] + '</div>' +
-        '<div class="tt-main mono">' + fmtMoney(totalShown) + '</div>' +
-        '<div class="tt-rows">' +
-          '<div class="tt-row"><span>You</span><span class="mono">' + fmtMoney(src.your) + '</span></div>' +
-          '<div class="tt-row"><span>Emp</span><span class="mono">' + fmtMoney(src.employer) + '</span></div>' +
-          '<div class="tt-row"><span>EPS</span><span class="mono">' + fmtMoney(src.pension) + '</span></div>' +
-          '<div class="tt-row"><span>Int</span><span class="mono">' + fmtMoney(src.interest) + '</span></div>' +
-        '</div>';
-
-      document.getElementById('calloutLabel').textContent = p.label + ' (' + graphMode + ')';
-      document.getElementById('calloutAmt').textContent = fmtMoney(totalShown);
-      document.getElementById('calloutPct').textContent = COMPANY_NAMES[p.co] + ' · ' + (p.isInterest ? 'Annual interest credit' : 'Monthly passbook entry');
+    if (focusMeta){
+      updateCallout(focusMeta, t[focusMeta.key], activeTotal);
+    } else {
+      document.getElementById('calloutLabel').textContent = activeItems.length ? 'Active total' : 'No data selected';
+      document.getElementById('calloutAmt').textContent = fmtMoney(activeTotal);
+      document.getElementById('calloutPct').textContent = allTotal > 0 ? Math.round((activeTotal / allTotal) * 100) + '% of combined balance' : '0% of total';
     }
+  }
 
-    var hitOverlay = document.createElementNS(ns, 'rect');
-    hitOverlay.setAttribute('x', pad.left);
-    hitOverlay.setAttribute('y', pad.top);
-    hitOverlay.setAttribute('width', plotW);
-    hitOverlay.setAttribute('height', plotH);
-    hitOverlay.setAttribute('fill', 'transparent');
-    hitOverlay.style.cursor = 'crosshair';
-    svg.appendChild(hitOverlay);
-
-    function indexFromClientX(clientX){
-      var rect = svg.getBoundingClientRect();
-      var svgX = ((clientX - rect.left) / rect.width) * W;
-      var ratio = (svgX - pad.left) / plotW;
-      return Math.round(ratio * (pts.length - 1));
-    }
-
-    hitOverlay.addEventListener('pointermove', function(ev){ updateTooltip(indexFromClientX(ev.clientX)); });
-    hitOverlay.addEventListener('pointerdown', function(ev){ updateTooltip(indexFromClientX(ev.clientX)); });
-    hitOverlay.addEventListener('click', function(ev){ updateTooltip(indexFromClientX(ev.clientX)); fireConfetti(10); });
-
-    wrap.appendChild(svg);
-    updateTooltip(pts.length - 1);
+  function updateCallout(meta, val, activeTotal){
+    var pct = activeTotal > 0 ? ((val / activeTotal) * 100).toFixed(1) : '0.0';
+    document.getElementById('calloutLabel').textContent = meta.label;
+    document.getElementById('calloutAmt').textContent = fmtMoney(val);
+    document.getElementById('calloutPct').textContent = pct + '% of active pie';
   }
 
   function renderTable(txns){
@@ -983,7 +833,7 @@
     var sorted = txns.slice().sort(function(a,b){ return b.date.localeCompare(a.date); });
     document.getElementById('txnCount').textContent = sorted.length + ' transactions';
     if (!sorted.length){
-      body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:40px;">No transactions.</td></tr>';
+      body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:40px;">No companies selected — all balances are ₹0.</td></tr>';
       return;
     }
     sorted.forEach(function(t, idx){
@@ -1030,7 +880,7 @@
     document.getElementById('coAmtCurrent').textContent = fmtMoney(curT.your+curT.employer+curT.pension+curT.interest);
     document.getElementById('coAmtPrevious').textContent = fmtMoney(prevT.your+prevT.employer+prevT.pension+prevT.interest);
 
-    drawGraph(txns);
+    drawPie(t);
     renderTable(txns);
     updateCompanyUI();
   }
