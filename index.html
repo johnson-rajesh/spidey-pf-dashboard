@@ -143,11 +143,6 @@
     line-height:1.1;color:var(--ink);
   }
   .kpi .sub{font-size:12px;color:var(--muted);margin-top:6px;display:block;font-weight:600;}
-  .kpi .pill{
-    position:absolute;top:16px;right:16px;font-size:10px;font-weight:900;
-    padding:5px 12px;border-radius:999px;background:var(--surface-2);
-    color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(6px);opacity:0.9;
-  }
 
   /* Big total */
   .total-card{
@@ -216,46 +211,53 @@
     padding:26px;margin:26px 0;backdrop-filter:blur(18px);box-shadow:var(--shadow);
     position:relative;overflow:hidden;
   }
-  .chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px;}
+  .chart-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
   .chart-card h3{font-size:17px;font-weight:900;color:var(--ink);margin-bottom:4px;letter-spacing:-0.01em;}
   .chart-card .cap{font-size:13px;color:var(--muted);}
-  .chart-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .chart-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
   .mode-switch{
-    display:inline-flex;padding:4px;border-radius:14px;background:var(--surface-2);
-    border:var(--glass-border);gap:4px;
+    display:inline-flex;align-items:center;padding:4px;border-radius:14px;
+    background:var(--surface-2);border:var(--glass-border);gap:4px;
   }
   .mode-btn{
+    appearance:none;-webkit-appearance:none;font-family:inherit;line-height:1;
     border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:800;
-    padding:7px 12px;border-radius:10px;cursor:pointer;transition:all 0.25s ease;
-    white-space:nowrap;
+    padding:8px 12px;border-radius:10px;cursor:pointer;transition:all 0.2s ease;
+    white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;
   }
   .mode-btn.active{
     background:linear-gradient(135deg,var(--accent),var(--accent-3));
     color:#fff;box-shadow:0 6px 18px -6px var(--accent);
   }
-  .legend{display:flex;gap:14px;font-size:12px;flex-wrap:wrap;align-items:center;}
-  .legend .item{
-    display:flex;align-items:center;gap:8px;cursor:pointer;
-    padding:5px 10px;border-radius:999px;background:var(--surface-2);
-    border:1px solid transparent;transition:all 0.2s ease;user-select:none;
+  .legend{
+    display:flex;gap:8px;font-size:12px;flex-wrap:wrap;align-items:center;
+    margin-bottom:14px;
   }
-  .legend .item.active{border-color:rgba(255,255,255,0.28);transform:translateY(-1px);}
-  .legend .item.dimmed{opacity:0.35;}
-  .legend .dot{width:10px;height:10px;border-radius:50%;}
-  .legend .dot.your{background:var(--accent);box-shadow:0 0 12px var(--accent);}
-  .legend .dot.employer{background:var(--employer);box-shadow:0 0 12px var(--employer);}
-  .legend .dot.pension{background:var(--pension);box-shadow:0 0 12px var(--pension);}
-  .legend .dot.interest{background:var(--interest);box-shadow:0 0 12px var(--interest);}
-  .legend .label{color:var(--ink);font-weight:700;}
+  .legend .item{
+    appearance:none;-webkit-appearance:none;font-family:inherit;line-height:1;
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+    height:34px;padding:0 13px;border-radius:999px;
+    background:var(--surface-2);border:1px solid var(--line);
+    transition:all 0.2s ease;user-select:none;
+  }
+  .legend .item.active{border-color:rgba(248,250,252,0.45);box-shadow:0 0 0 1px rgba(248,250,252,0.18);}
+  .legend .item.dimmed{opacity:0.4;}
+  .legend .dot{width:9px;height:9px;border-radius:50%;flex:none;}
+  .legend .dot.your{background:var(--accent);box-shadow:0 0 10px var(--accent);}
+  .legend .dot.employer{background:var(--employer);box-shadow:0 0 10px var(--employer);}
+  .legend .dot.pension{background:var(--pension);box-shadow:0 0 10px var(--pension);}
+  .legend .dot.interest{background:var(--interest);box-shadow:0 0 10px var(--interest);}
+  .legend .label{color:var(--ink);font-weight:700;font-size:12px;}
 
   .graph-stage{
-    position:relative;width:100%;min-height:310px;border-radius:20px;
-    background:var(--surface-2);border:var(--glass-border);padding:16px 14px 10px;
+    position:relative;width:100%;min-height:300px;border-radius:20px;
+    background:var(--surface-2);border:var(--glass-border);padding:14px 12px 10px;
+    overflow:hidden;
   }
-  .graph-stage svg{width:100%;height:auto;display:block;overflow:visible;}
+  .graph-stage svg{width:100%;height:auto;display:block;touch-action:pan-y;}
   .graph-tooltip{
-    position:absolute;top:14px;right:14px;min-width:210px;max-width:260px;
-    padding:12px 14px;border-radius:14px;background:rgba(15,23,42,0.92);
+    position:absolute;top:12px;right:12px;min-width:210px;max-width:260px;
+    padding:11px 14px;border-radius:14px;background:rgba(15,23,42,0.92);
     border:1px solid rgba(255,255,255,0.14);color:#f8fafc;
     box-shadow:0 16px 36px rgba(0,0,0,0.45);pointer-events:none;
     backdrop-filter:blur(10px);z-index:4;
@@ -304,7 +306,6 @@
   tr:nth-child(2n){background:rgba(255,255,255,0.03);}
   [data-theme="light"] tr:nth-child(2n){background:rgba(0,0,0,0.02);}
 
-  /* High-contrast highlight on interest rows */
   tr.interest-row td{
     background:rgba(16,185,129,0.24) !important;
     border-top:2px solid #34d399;
@@ -413,25 +414,21 @@
       <span class="label">Your contribution</span>
       <span class="value countup mono" id="valYour" data-target="0">0</span>
       <span class="sub" id="subYour">0% of total</span>
-      <span class="pill">you</span>
     </div>
     <div class="kpi employer fade-in">
       <span class="label">Employer share</span>
       <span class="value countup mono" id="valEmployer" data-target="0">0</span>
       <span class="sub" id="subEmployer">0% of total</span>
-      <span class="pill">employer</span>
     </div>
     <div class="kpi pension fade-in">
       <span class="label">Pension (EPS)</span>
       <span class="value countup mono" id="valPension" data-target="0">0</span>
       <span class="sub" id="subPension">0% of total</span>
-      <span class="pill">eps</span>
     </div>
     <div class="kpi interest fade-in">
       <span class="label">Interest gained</span>
       <span class="value countup mono" id="valInterest" data-target="0">0</span>
       <span class="sub" id="subInterest">0% of total</span>
-      <span class="pill">epfo</span>
     </div>
   </div>
 
@@ -467,7 +464,7 @@
     <div class="chart-head">
       <div>
         <h3>Growth &amp; breakdown graph</h3>
-        <div class="cap">Click legend pills to isolate a series · Hover or tap any point to inspect</div>
+        <div class="cap">Click tabs to isolate a series · Drag/hover or tap to inspect</div>
       </div>
       <div class="chart-controls">
         <div class="mode-switch" role="group" aria-label="Graph mode">
@@ -478,10 +475,10 @@
       </div>
     </div>
     <div class="legend" id="graphLegend">
-      <button type="button" class="item active" data-series="your"><span class="dot your"></span><span class="label">Your</span></button>
-      <button type="button" class="item active" data-series="employer"><span class="dot employer"></span><span class="label">Employer</span></button>
-      <button type="button" class="item active" data-series="pension"><span class="dot pension"></span><span class="label">Pension</span></button>
-      <button type="button" class="item active" data-series="interest"><span class="dot interest"></span><span class="label">Interest</span></button>
+      <button type="button" class="item" data-series="your"><span class="dot your"></span><span class="label">Your</span></button>
+      <button type="button" class="item" data-series="employer"><span class="dot employer"></span><span class="label">Employer</span></button>
+      <button type="button" class="item" data-series="pension"><span class="dot pension"></span><span class="label">Pension</span></button>
+      <button type="button" class="item" data-series="interest"><span class="dot interest"></span><span class="label">Interest</span></button>
     </div>
     <div class="graph-stage" id="graphWrap"></div>
     <div class="pie-callout" id="pieCallout">
@@ -658,7 +655,7 @@
   document.getElementById('heroCo').textContent = 'Current: ' + COMPANY_NAMES.current;
 
   // Graph state
-  var graphMode = 'stacked'; // 'stacked' | 'cumulative' | 'bars'
+  var graphMode = 'stacked';
   var activeSeries = {your:true, employer:true, pension:true, interest:true};
   var focusedSeries = null;
 
@@ -690,7 +687,7 @@
     });
   });
 
-  function fmtMoney(n){ return '\u20B9' + Math.round(n).toLocaleString('en-IN'); }
+  function fmtMoney(n){ return '\u20B9' + Math.round(n || 0).toLocaleString('en-IN'); }
   function fmtDate(iso){
     var d = new Date(iso + 'T00:00:00');
     var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -761,13 +758,25 @@
     wrap.appendChild(tooltip);
 
     var W = 860, H = 290;
-    var pad = {top:22, right:20, bottom:38, left:62};
+    var pad = {top:22, right:20, bottom:38, left:64};
     var plotW = W - pad.left - pad.right;
     var plotH = H - pad.top - pad.bottom;
 
     var ns = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+
+    var defs = document.createElementNS(ns, 'defs');
+    var clip = document.createElementNS(ns, 'clipPath');
+    clip.setAttribute('id', 'plotClip');
+    var clipRect = document.createElementNS(ns, 'rect');
+    clipRect.setAttribute('x', pad.left);
+    clipRect.setAttribute('y', pad.top);
+    clipRect.setAttribute('width', plotW);
+    clipRect.setAttribute('height', plotH);
+    clip.appendChild(clipRect);
+    defs.appendChild(clip);
+    svg.appendChild(defs);
 
     var seriesMeta = [
       {key:'your', label:'Your', color:'#ef4444'},
@@ -787,7 +796,6 @@
       }));
     }
 
-    // Gridlines
     for (var g=0; g<=4; g++){
       var frac = g/4;
       var y = pad.top + plotH - frac * plotH;
@@ -811,13 +819,17 @@
       if (pts.length === 1) return pad.left + plotW/2;
       return pad.left + (i / (pts.length - 1)) * plotW;
     }
-    function yPos(v){ return pad.top + plotH - (v / maxVal) * plotH; }
+    function yPos(v){
+      var clamped = Math.max(0, Math.min(maxVal, v || 0));
+      return pad.top + plotH - (clamped / maxVal) * plotH;
+    }
 
-    var hoverLine = document.createElementNS(ns, 'line');
-    hoverLine.setAttribute('y1', pad.top); hoverLine.setAttribute('y2', pad.top + plotH);
-    hoverLine.setAttribute('stroke', 'rgba(248,250,252,0.45)');
-    hoverLine.setAttribute('stroke-width', '1.5');
-    hoverLine.setAttribute('opacity', '0');
+    var plotGroup = document.createElementNS(ns, 'g');
+    plotGroup.setAttribute('clip-path', 'url(#plotClip)');
+    svg.appendChild(plotGroup);
+
+    var keys = ['your','employer','pension','interest'];
+    var activeDots = [];
 
     if (graphMode === 'bars'){
       var groupW = plotW / pts.length;
@@ -836,24 +848,21 @@
           rect.setAttribute('rx', '2');
           rect.setAttribute('fill', s.color);
           rect.setAttribute('opacity', '0.9');
-          svg.appendChild(rect);
+          plotGroup.appendChild(rect);
         });
       });
     } else {
-      // Stacked area or cumulative lines
-      var keys = ['your','employer','pension','interest'];
-      var layers = keys.map(function(k, idx){
-        return pts.map(function(p, i){
-          var prevTop = idx === 0 ? 0 : layers[idx-1][i].top;
-          var val = graphMode === 'cumulative' ? p.cumulative[k] : p.monthly[k];
-          return {x: xPos(i), bottom: prevTop, top: prevTop + val, val: val};
-        });
-      });
-
+      var stackBottom = pts.map(function(){ return 0; });
       keys.forEach(function(k, idx){
         if (!activeSeries[k]) return;
         var meta = seriesMeta[idx];
-        var layer = layers[idx];
+        var layer = pts.map(function(p, i){
+          var val = graphMode === 'cumulative' ? p.cumulative[k] : p.monthly[k];
+          var bottom = graphMode === 'cumulative' ? 0 : stackBottom[i];
+          var top = bottom + val;
+          if (graphMode === 'stacked') stackBottom[i] = top;
+          return {x: xPos(i), bottom: bottom, top: top, val: val};
+        });
 
         if (graphMode === 'stacked'){
           var dArea = layer.map(function(pt, i){
@@ -866,8 +875,8 @@
           var area = document.createElementNS(ns, 'path');
           area.setAttribute('d', dArea);
           area.setAttribute('fill', meta.color);
-          area.setAttribute('fill-opacity', '0.26');
-          svg.appendChild(area);
+          area.setAttribute('fill-opacity', '0.28');
+          plotGroup.appendChild(area);
         }
 
         var dLine = layer.map(function(pt, i){
@@ -880,11 +889,19 @@
         path.setAttribute('stroke-width', '2.5');
         path.setAttribute('stroke-linecap', 'round');
         path.setAttribute('stroke-linejoin', 'round');
-        svg.appendChild(path);
+        plotGroup.appendChild(path);
+
+        var dot = document.createElementNS(ns, 'circle');
+        dot.setAttribute('r', '4.5');
+        dot.setAttribute('fill', meta.color);
+        dot.setAttribute('stroke', '#0f172a');
+        dot.setAttribute('stroke-width', '1.5');
+        dot.setAttribute('opacity', '0');
+        plotGroup.appendChild(dot);
+        activeDots.push({key:k, el:dot, layer:layer});
       });
     }
 
-    // X-axis sparse labels
     var step = Math.max(1, Math.floor(pts.length / 7));
     pts.forEach(function(p, i){
       if (i % step !== 0 && i !== pts.length - 1) return;
@@ -896,14 +913,27 @@
       svg.appendChild(t);
     });
 
+    var hoverLine = document.createElementNS(ns, 'line');
+    hoverLine.setAttribute('y1', pad.top); hoverLine.setAttribute('y2', pad.top + plotH);
+    hoverLine.setAttribute('stroke', 'rgba(248,250,252,0.55)');
+    hoverLine.setAttribute('stroke-width', '1.5');
+    hoverLine.setAttribute('stroke-dasharray', '3 3');
+    hoverLine.setAttribute('opacity', '0');
     svg.appendChild(hoverLine);
 
-    // Invisible hover/tap columns
     var colW = plotW / pts.length;
     function updateTooltip(idx){
+      idx = Math.max(0, Math.min(pts.length - 1, idx));
       var p = pts[idx];
       var x = graphMode === 'bars' ? (pad.left + idx * colW + colW/2) : xPos(idx);
       hoverLine.setAttribute('x1', x); hoverLine.setAttribute('x2', x); hoverLine.setAttribute('opacity', '1');
+
+      activeDots.forEach(function(d){
+        var pt = d.layer[idx];
+        d.el.setAttribute('cx', pt.x);
+        d.el.setAttribute('cy', yPos(pt.top));
+        d.el.setAttribute('opacity', '1');
+      });
 
       var src = graphMode === 'cumulative' ? p.cumulative : p.raw;
       var totalShown = graphMode === 'cumulative' ? p.totalCum : (p.raw.your + p.raw.employer + p.raw.pension + p.raw.interest);
@@ -923,19 +953,25 @@
       document.getElementById('calloutPct').textContent = COMPANY_NAMES[p.co] + ' · ' + (p.isInterest ? 'Annual interest credit' : 'Monthly passbook entry');
     }
 
-    pts.forEach(function(p, i){
-      var hit = document.createElementNS(ns, 'rect');
-      var hx = graphMode === 'bars' ? (pad.left + i * colW) : (xPos(i) - colW/2);
-      hit.setAttribute('x', Math.max(pad.left, hx));
-      hit.setAttribute('y', pad.top);
-      hit.setAttribute('width', Math.max(8, colW));
-      hit.setAttribute('height', plotH);
-      hit.setAttribute('fill', 'transparent');
-      hit.style.cursor = 'crosshair';
-      hit.addEventListener('mouseenter', function(){ updateTooltip(i); });
-      hit.addEventListener('click', function(){ updateTooltip(i); fireConfetti(10); });
-      svg.appendChild(hit);
-    });
+    var hitOverlay = document.createElementNS(ns, 'rect');
+    hitOverlay.setAttribute('x', pad.left);
+    hitOverlay.setAttribute('y', pad.top);
+    hitOverlay.setAttribute('width', plotW);
+    hitOverlay.setAttribute('height', plotH);
+    hitOverlay.setAttribute('fill', 'transparent');
+    hitOverlay.style.cursor = 'crosshair';
+    svg.appendChild(hitOverlay);
+
+    function indexFromClientX(clientX){
+      var rect = svg.getBoundingClientRect();
+      var svgX = ((clientX - rect.left) / rect.width) * W;
+      var ratio = (svgX - pad.left) / plotW;
+      return Math.round(ratio * (pts.length - 1));
+    }
+
+    hitOverlay.addEventListener('pointermove', function(ev){ updateTooltip(indexFromClientX(ev.clientX)); });
+    hitOverlay.addEventListener('pointerdown', function(ev){ updateTooltip(indexFromClientX(ev.clientX)); });
+    hitOverlay.addEventListener('click', function(ev){ updateTooltip(indexFromClientX(ev.clientX)); fireConfetti(10); });
 
     wrap.appendChild(svg);
     updateTooltip(pts.length - 1);
