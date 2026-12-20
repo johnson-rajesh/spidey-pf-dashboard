@@ -620,8 +620,8 @@
     });
     var b = document.getElementById('statusBadge');
     if (selected.current && selected.previous) b.textContent = 'Both companies';
-    else if (selected.current) b.textContent = COMPANY_NAMES.current + ' only';
-    else if (selected.previous) b.textContent = COMPANY_NAMES.previous + ' only';
+    else if (selected.current) b.textContent = COMPANY_NAMES.current;
+    else if (selected.previous) b.textContent = COMPANY_NAMES.previous;
     else b.textContent = 'None selected';
   }
   document.querySelectorAll('.company-item').forEach(function(label){
