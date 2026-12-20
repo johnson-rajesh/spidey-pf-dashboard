@@ -80,7 +80,6 @@
     100%{transform:translate(50px,80px) scale(1.1);}
   }
 
-
   .wrap{max-width:1000px;margin:0 auto;padding:0 16px 100px;}
 
   /* Header */
@@ -263,8 +262,8 @@
   /* Table */
   .table-card{
     background:var(--surface);border:var(--glass-border);border-radius:var(--radius);
-    margin:26px 0;overflow:hidden;backdrop-filter:blur(18px);box-shadow:var(--shadow);
-    position:relative;overflow:hidden;
+    margin:26px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    backdrop-filter:blur(18px);box-shadow:var(--shadow);position:relative;
   }
   .table-card::before{
     content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);
@@ -276,43 +275,62 @@
   [data-theme="light"] .table-header{background:rgba(0,0,0,0.03);}
   .table-header h3{font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-0.01em;}
   .table-header .count{font-size:12px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums;}
-  table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;}
+  table{width:100%;border-collapse:collapse;border-spacing:0;font-size:13px;}
   th{
-    text-align:left;padding:15px 24px;font-size:10px;font-weight:900;
-    text-transform:uppercase;letter-spacing:0.18em;color:var(--muted);
-    border-bottom:1px solid var(--line);
+    text-align:left;padding:15px 18px;font-size:10px;font-weight:900;
+    text-transform:uppercase;letter-spacing:0.16em;color:var(--muted);
+    border-bottom:1px solid var(--line);white-space:nowrap;
   }
-  td{padding:15px 24px;border-bottom:1px solid var(--line);color:var(--ink);}
-  tr{transition:all 0.3s;animation:slideRow 0.55s cubic-bezier(0.34,1.56,0.64,1) both;}
+  td{padding:14px 18px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:middle;}
+  tr{transition:all 0.25s ease;animation:slideRow 0.55s cubic-bezier(0.34,1.56,0.64,1) both;}
   tr:nth-child(2n){background:rgba(255,255,255,0.03);}
   [data-theme="light"] tr:nth-child(2n){background:rgba(0,0,0,0.02);}
-  tr.interest-row{background:rgba(16,185,129,0.16);border-left:8px solid var(--interest);position:relative;
-    margin:12px 0;border-radius:16px;
-    box-shadow:0 0 25px rgba(16,185,129,0.55), inset 0 0 20px rgba(16,185,129,0.18);
-    overflow:visible;animation:interestGlow 2.5s ease-in-out infinite alternate;}
-  [data-theme="light"] tr.interest-row{background:rgba(16,185,129,0.13);
-    margin:12px 0;border-radius:16px;
-    box-shadow:0 0 25px rgba(16,185,129,0.45), inset 0 0 20px rgba(16,185,129,0.14);
-    overflow:visible;animation:interestGlow 2.5s ease-in-out infinite alternate;}
-  @keyframes interestGlow{
-    0%{box-shadow:0 0 20px rgba(16,185,129,0.5), inset 0 0 15px rgba(16,185,129,0.15);}
-    50%{box-shadow:0 0 35px rgba(34,197,94,0.7), inset 0 0 20px rgba(52,211,153,0.25);}
-    100%{box-shadow:0 0 20px rgba(16,185,129,0.5), inset 0 0 15px rgba(16,185,129,0.15);}
+
+  /* High-contrast highlight on interest rows */
+  tr.interest-row td{
+    background:rgba(16,185,129,0.24) !important;
+    border-top:2px solid #34d399;
+    border-bottom:2px solid #34d399;
   }
-  tr.interest-row .interest-badge{
-    position:absolute;top:10px;right:14px;font-size:10px;font-weight:900;
-    background:var(--interest);color:#fff;padding:3px 8px;border-radius:8px;letter-spacing:0.1em;text-transform:uppercase;
+  tr.interest-row td:first-child{
+    border-left:5px solid #10b981;
+    border-top-left-radius:10px;
+    border-bottom-left-radius:10px;
   }
-  tr:hover{background:rgba(239,68,68,0.08);transform:translateX(8px);box-shadow:inset 5px 0 0 var(--accent);}
-  [data-theme="light"] tr:hover{background:rgba(220,38,38,0.06);}
+  tr.interest-row td:last-child{
+    border-right:5px solid #10b981;
+    border-top-right-radius:10px;
+    border-bottom-right-radius:10px;
+  }
+  [data-theme="light"] tr.interest-row td{
+    background:rgba(16,185,129,0.18) !important;
+  }
+  .interest-tag{
+    display:inline-block;margin-left:6px;font-size:9px;font-weight:900;
+    background:#10b981;color:#052e16;padding:2px 6px;border-radius:6px;
+    letter-spacing:0.08em;text-transform:uppercase;vertical-align:middle;
+  }
+
+  tr:hover td{background:rgba(239,68,68,0.08);}
+  [data-theme="light"] tr:hover td{background:rgba(220,38,38,0.06);}
   .mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;}
   .pos{color:var(--success);}
   .neg{color:var(--danger);}
   .zero{color:var(--muted);}
-  .company-chip{font-size:10px;font-weight:900;padding:5px 12px;border-radius:999px;letter-spacing:0.14em;text-transform:uppercase;}
+
+  .company-chip{
+    display:inline-block;
+    white-space:nowrap;
+    font-size:10px;
+    font-weight:900;
+    padding:5px 10px;
+    border-radius:999px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
   .chip-current{background:rgba(239,68,68,0.14);color:var(--accent);border:1px solid rgba(239,68,68,0.4);}
   .chip-prev{background:rgba(168,85,247,0.14);color:var(--pension);border:1px solid rgba(168,85,247,0.4);}
-  .date-col{font-weight:800;color:var(--ink);font-size:13px;}
+  .date-col{font-weight:800;color:var(--ink);font-size:13px;white-space:nowrap;}
   .empty-state{
     text-align:center;padding:60px 24px;color:var(--muted);
   }
@@ -366,14 +384,12 @@
     .pie-callout .amt{font-size:18px;}
 
     .table-card{margin:20px 0;border-radius:18px;}
-    .table-header{padding:16px 20px;}
+    .table-header{padding:16px 18px;}
     .table-header h3{font-size:14px;}
     table{font-size:12px;}
-    th,td{padding:12px 16px;}
-    tr{margin-bottom:10px;border-radius:12px;}
-    td::before{font-size:9.5px;width:40%;}
-    .company-chip{font-size:9px;padding:3px 8px;}
-    .date-col{font-size:12px;}
+    th,td{padding:11px 10px;}
+    .company-chip{font-size:9px;padding:4px 8px;letter-spacing:0.05em;}
+    .date-col{font-size:11.5px;}
 
     .footnote{font-size:11px;margin-top:26px;padding-top:14px;}
   }
@@ -541,8 +557,6 @@
   'use strict';
 
   // ---------- Parsed passbook data ----------
-  // date: YYYY-MM-DD, co: 'current' (ACXHANGE) | 'previous' (DH HEALTHCARE)
-  // your: Employee EPF, employer: Employer EPF portion, pension: Employer EPS, interest: annual credit
   var ALL_TXNS = [
     // ---------- ACXHANGE INDIA (CURRENT) FY 2026-27 ----------
     {date:'2026-08-01',co:'current',your:1703,employer:521,pension:1182,interest:0},
@@ -624,7 +638,6 @@
     root.setAttribute('data-theme', t);
     localStorage.setItem('avengers-theme', t);
     updateThemeUI(t);
-    // remove transitioning class after paint so future interactions are smooth
     requestAnimationFrame(function(){
       requestAnimationFrame(function(){ root.classList.remove('theme-transitioning'); });
     });
@@ -645,11 +658,9 @@
     var cur = root.getAttribute('data-theme');
     var next = cur === 'dark' ? 'light' : 'dark';
 
-    // Circular reveal transition from the toggle button
     var rect = themeToggle.getBoundingClientRect();
     var cx = rect.left + rect.width/2;
     var cy = rect.top + rect.height/2;
-    var maxDim = Math.max(window.innerWidth, window.innerHeight);
     var endRadius = Math.hypot(
       Math.max(cx, window.innerWidth - cx),
       Math.max(cy, window.innerHeight - cy)
@@ -668,13 +679,11 @@
     reveal.style.transition = 'none';
     document.body.appendChild(reveal);
 
-    // apply theme via View Transition API if available
     if (document.startViewTransition){
       var vt = document.startViewTransition(function(){
         setTheme(next);
       });
       vt.ready.then(function(){
-        // after view transition, run the circular reveal
         requestAnimationFrame(function(){
           reveal.style.width = (endRadius*2) + 'px';
           reveal.style.height = (endRadius*2) + 'px';
@@ -686,7 +695,6 @@
         setTimeout(function(){ reveal.remove(); }, 700);
       });
     } else {
-      // fallback: reveal first, then switch theme
       requestAnimationFrame(function(){
         reveal.style.width = (endRadius*2) + 'px';
         reveal.style.height = (endRadius*2) + 'px';
@@ -700,7 +708,6 @@
       }, 600);
     }
 
-    // button pop
     themeToggle.style.transform = 'scale(0.85)';
     setTimeout(function(){ themeToggle.style.transform = ''; }, 220);
     fireConfetti(45);
@@ -717,30 +724,13 @@
     });
     updateBadge();
   }
-  function toggleCo(co){
-    var next = !selected[co];
-    selected[co] = next;
-    document.querySelector('.company-item[data-co="'+co+'"] input').checked = next;
-    if (!selected.current && !selected.previous){
-      selected[co] = true;
-      document.querySelector('.company-item[data-co="'+co+'"] input').checked = true;
-      next = true;
-    }
-    updateCompanyUI();
-    render();
-    if (selected.current && selected.previous) fireConfetti(30);
-  }
   document.querySelectorAll('.company-item').forEach(function(label){
     var cb = label.querySelector('input');
-    // The input is wrapped in the label, so clicking anywhere in the box
-    // natively toggles the checkbox → change handler below does the work.
-    // No extra toggleCo here to avoid double-toggle.
     cb.addEventListener('change', function(){
       selected[label.getAttribute('data-co')] = this.checked;
       updateCompanyUI();
       render();
     });
-    // Visual feedback on tap
     label.addEventListener('click', function(){
       cb.focus();
     });
@@ -774,7 +764,6 @@
   }
 
   // ---------- Animated counter ----------
-  var counted = new WeakMap();
   function animateCounter(el, target){
     var start = 0, duration = 900, startTime = null;
     function step(ts){
@@ -836,7 +825,6 @@
       path.dataset.key = s.key;
       path.dataset.amt = fmtMoney(s.a);
       path.dataset.pct = Math.round(s.a/total*100);
-      // hover
       path.addEventListener('mouseenter', function(){
         if (selectedSlice && selectedSlice !== s.key) return;
         path.style.filter = 'brightness(1.25) drop-shadow(0 0 14px '+s.color+')';
@@ -847,7 +835,6 @@
         path.style.filter = 'none';
         path.style.transform = '';
       });
-      // click -> select slice
       path.addEventListener('click', function(ev){
         ev.stopPropagation();
         var centerText = svg.querySelector('text:nth-child(2)');
@@ -861,7 +848,6 @@
           return;
         }
         selectedSlice = s.key;
-        // explode selected, dim others
         document.querySelectorAll('.seg').forEach(function(el){
           if (el.dataset.key === s.key){
             el.style.filter = 'brightness(1.3) drop-shadow(0 0 20px '+s.color+')';
@@ -892,13 +878,12 @@
     function showCallout(label, amt, pct, color){
       var callout=document.getElementById('pieCallout');
       callout.style.borderLeft = '5px solid ' + color;
-      callout.querySelector('#calloutAmt').textContent = amt + ' &middot; ' + pct;
+      callout.querySelector('#calloutAmt').textContent = amt + ' \u00B7 ' + pct;
       callout.querySelector('#calloutPct').textContent = label;
       callout.classList.add('show');
     }
     function hideCallout(){ document.getElementById('pieCallout').classList.remove('show'); }
 
-    // center donut hole
     var hole=document.createElementNS('http://www.w3.org/2000/svg','circle');
     hole.setAttribute('cx',cx); hole.setAttribute('cy',cy);
     hole.setAttribute('r', r*0.42); hole.setAttribute('fill','var(--surface)');
@@ -916,7 +901,6 @@
     sub.textContent='Total balance';
     svg.appendChild(sub);
 
-    // click center to deselect
     svg.addEventListener('click', function(){
       if (selectedSlice !== null){
         selectedSlice = null; resetPie(); hideCallout();
@@ -941,17 +925,19 @@
     sorted.forEach(function(t,idx){
       var tr=document.createElement('tr');
       tr.className='fade-in';
+      if (t.interest > 0) tr.classList.add('interest-row');
       tr.style.animationDelay=(0.1 + idx*0.04)+'s';
       var chipClass=t.co==='current'?'chip-current':'chip-prev';
       var isInterest = t.interest > 0;
-      var rowClass = isInterest ? ' class="interest-row"' : '';
-      var dateLabel = isInterest ? 'ANNUAL-INTREST' : fmtDate(t.date);
+      var dateLabel = isInterest
+        ? 'ANNUAL-INTREST<span class="interest-tag">INT</span>'
+        : fmtDate(t.date);
       var yourHTML=t.your?'<span class="pos mono">'+fmtMoney(t.your)+'</span>':'<span class="zero mono">\u2014</span>';
       var erHTML=t.employer?'<span class="pos mono">'+fmtMoney(t.employer)+'</span>':'<span class="zero mono">\u2014</span>';
       var peHTML=t.pension?'<span class="pos mono">'+fmtMoney(t.pension)+'</span>':'<span class="zero mono">\u2014</span>';
       var intHTML=t.interest?'<span class="pos mono">'+fmtMoney(t.interest)+'</span>':'<span class="zero mono">\u2014</span>';
       tr.innerHTML=
-        '<td data-label="Date"'+rowClass+'><span class="date-col mono">'+dateLabel+'</span></td>'+
+        '<td data-label="Date"><span class="date-col mono">'+dateLabel+'</span></td>'+
         '<td data-label="Company"><span class="company-chip '+chipClass+'">'+COMPANY_NAMES[t.co]+'</span></td>'+
         '<td data-label="Your share" style="text-align:right;">'+yourHTML+'</td>'+
         '<td data-label="Employer" style="text-align:right;">'+erHTML+'</td>'+
@@ -981,7 +967,6 @@
       subs.forEach(function(s){ s.textContent='0% of total'; });
     }
 
-    // per-company amounts shown on toggle chips
     var curT = companyTotals('current');
     var prevT = companyTotals('previous');
     document.getElementById('coAmtCurrent').textContent = fmtMoney(curT.your+curT.employer+curT.pension+curT.interest);
