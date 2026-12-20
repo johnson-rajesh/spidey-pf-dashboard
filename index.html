@@ -219,20 +219,26 @@
     margin-bottom:18px;
   }
   .legend .item{
+    --series-color:var(--accent);
     appearance:none;-webkit-appearance:none;font-family:inherit;line-height:1;
     display:inline-flex;align-items:center;gap:8px;cursor:pointer;
-    height:34px;padding:0 13px;border-radius:999px;
+    height:36px;padding:0 14px;border-radius:999px;
     background:var(--surface-2);border:1px solid var(--line);
     transition:all 0.2s ease;user-select:none;
   }
-  .legend .item.active{border-color:rgba(248,250,252,0.45);box-shadow:0 0 0 1px rgba(248,250,252,0.18);}
-  .legend .item.dimmed{opacity:0.4;}
-  .legend .dot{width:9px;height:9px;border-radius:50%;flex:none;}
-  .legend .dot.your{background:var(--accent);box-shadow:0 0 10px var(--accent);}
-  .legend .dot.employer{background:var(--employer);box-shadow:0 0 10px var(--employer);}
-  .legend .dot.pension{background:var(--pension);box-shadow:0 0 10px var(--pension);}
-  .legend .dot.interest{background:var(--interest);box-shadow:0 0 10px var(--interest);}
-  .legend .label{color:var(--ink);font-weight:700;font-size:12px;}
+  .legend .item[data-series="your"]{--series-color:var(--accent);}
+  .legend .item[data-series="employer"]{--series-color:var(--employer);}
+  .legend .item[data-series="pension"]{--series-color:var(--pension);}
+  .legend .item[data-series="interest"]{--series-color:var(--interest);}
+  .legend .item:hover{border-color:var(--series-color);}
+  .legend .item.active{
+    background:color-mix(in srgb, var(--series-color) 20%, var(--surface));
+    border-color:var(--series-color);
+    box-shadow:0 0 0 1px var(--series-color), 0 8px 20px -8px var(--series-color);
+  }
+  .legend .item.dimmed{opacity:0.42;}
+  .legend .dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--series-color);box-shadow:0 0 10px var(--series-color);}
+  .legend .label{color:var(--ink);font-weight:800;font-size:12px;}
 
   .pie-stage{
     display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:24px;align-items:center;
@@ -241,24 +247,39 @@
   .pie-svg-wrap{position:relative;width:100%;max-width:340px;margin:0 auto;}
   .pie-svg-wrap svg{width:100%;height:auto;display:block;overflow:visible;}
   .pie-slice{
-    cursor:pointer;transition:transform 0.22s ease, opacity 0.22s ease;
+    cursor:pointer;transition:transform 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
     transform-box:fill-box;transform-origin:center;
   }
-  .pie-slice:hover, .pie-slice.selected{opacity:1;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.35));}
+  .pie-slice:hover, .pie-slice.selected{
+    opacity:1;
+    filter:drop-shadow(0 10px 20px rgba(0,0,0,0.38)) brightness(1.06);
+  }
   .pie-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
   .pie-stat{
-    padding:14px 16px;border-radius:16px;background:var(--surface);border:var(--glass-border);
+    --series-color:var(--accent);
+    padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);
     cursor:pointer;transition:all 0.2s ease;
   }
-  .pie-stat.active{border-color:rgba(248,250,252,0.45);transform:translateY(-2px);}
+  .pie-stat[data-series="your"]{--series-color:var(--accent);}
+  .pie-stat[data-series="employer"]{--series-color:var(--employer);}
+  .pie-stat[data-series="pension"]{--series-color:var(--pension);}
+  .pie-stat[data-series="interest"]{--series-color:var(--interest);}
+  .pie-stat:hover{border-color:var(--series-color);}
+  .pie-stat.active{
+    border-color:var(--series-color);
+    background:color-mix(in srgb, var(--series-color) 13%, var(--surface));
+    box-shadow:0 0 0 1px var(--series-color);
+    transform:translateY(-2px);
+  }
   .pie-stat .ps-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);}
   .pie-stat .ps-val{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:6px;color:var(--ink);}
   .pie-stat .ps-pct{font-size:12px;font-weight:700;color:var(--muted);margin-top:2px;}
 
   .pie-callout{
     margin-top:16px;padding:14px 18px;border-radius:16px;background:var(--surface-2);
-    border:var(--glass-border);color:var(--ink);display:flex;align-items:center;
+    border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;
     justify-content:space-between;gap:12px;flex-wrap:wrap;
+    transition:border-color 0.2s ease, background 0.2s ease;
     animation:popIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
   }
   .pie-callout .amt{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;}
@@ -454,10 +475,10 @@
       </div>
     </div>
     <div class="legend" id="pieLegend">
-      <button type="button" class="item" data-series="your"><span class="dot your"></span><span class="label">Your</span></button>
-      <button type="button" class="item" data-series="employer"><span class="dot employer"></span><span class="label">Employer</span></button>
-      <button type="button" class="item" data-series="pension"><span class="dot pension"></span><span class="label">Pension</span></button>
-      <button type="button" class="item" data-series="interest"><span class="dot interest"></span><span class="label">Interest</span></button>
+      <button type="button" class="item" data-series="your"><span class="dot"></span><span class="label">Your</span></button>
+      <button type="button" class="item" data-series="employer"><span class="dot"></span><span class="label">Employer</span></button>
+      <button type="button" class="item" data-series="pension"><span class="dot"></span><span class="label">Pension</span></button>
+      <button type="button" class="item" data-series="interest"><span class="dot"></span><span class="label">Interest</span></button>
     </div>
     <div class="pie-stage">
       <div class="pie-svg-wrap" id="pieWrap"></div>
@@ -592,6 +613,7 @@
     requestAnimationFrame(function(){
       requestAnimationFrame(function(){ root.classList.remove('theme-transitioning'); });
     });
+    render();
   }
   function updateThemeUI(t){
     var isDark = t === 'dark';
@@ -620,8 +642,8 @@
     });
     var b = document.getElementById('statusBadge');
     if (selected.current && selected.previous) b.textContent = 'Both companies';
-    else if (selected.current) b.textContent = COMPANY_NAMES.current;
-    else if (selected.previous) b.textContent = COMPANY_NAMES.previous;
+    else if (selected.current) b.textContent = COMPANY_NAMES.current + ' only';
+    else if (selected.previous) b.textContent = COMPANY_NAMES.previous + ' only';
     else b.textContent = 'None selected';
   }
   document.querySelectorAll('.company-item').forEach(function(label){
@@ -636,34 +658,44 @@
 
   // Pie legend state
   var activeSeries = {your:true, employer:true, pension:true, interest:true};
-  var focusedSeries = null;
+  var isolatedSeries = null;
   var selectedSlice = null;
 
   var SERIES_META = [
-    {key:'your', label:'Your contribution', short:'Your', color:'#ef4444'},
-    {key:'employer', label:'Employer share', short:'Employer', color:'#3b82f6'},
-    {key:'pension', label:'Pension (EPS)', short:'Pension', color:'#a855f7'},
-    {key:'interest', label:'Interest gained', short:'Interest', color:'#10b981'}
+    {key:'your', label:'Your contribution', short:'Your', cssVar:'--accent', fallback:'#ef4444'},
+    {key:'employer', label:'Employer share', short:'Employer', cssVar:'--employer', fallback:'#3b82f6'},
+    {key:'pension', label:'Pension (EPS)', short:'Pension', cssVar:'--pension', fallback:'#a855f7'},
+    {key:'interest', label:'Interest gained', short:'Interest', cssVar:'--interest', fallback:'#10b981'}
   ];
+
+  function getSeriesColor(meta){
+    var v = getComputedStyle(root).getPropertyValue(meta.cssVar).trim();
+    return v || meta.fallback;
+  }
+
+  function syncLegendUI(){
+    document.querySelectorAll('#pieLegend .item').forEach(function(el){
+      var k = el.getAttribute('data-series');
+      var isIsolated = isolatedSeries === k;
+      el.classList.toggle('active', isIsolated);
+      el.classList.toggle('dimmed', isolatedSeries !== null && !isIsolated);
+    });
+  }
 
   document.querySelectorAll('#pieLegend .item').forEach(function(btn){
     btn.addEventListener('click', function(){
       var key = btn.getAttribute('data-series');
-      if (focusedSeries === key){
-        focusedSeries = null;
+      if (isolatedSeries === key){
+        isolatedSeries = null;
         activeSeries = {your:true, employer:true, pension:true, interest:true};
         selectedSlice = null;
       } else {
-        focusedSeries = key;
+        isolatedSeries = key;
         activeSeries = {your:false, employer:false, pension:false, interest:false};
         activeSeries[key] = true;
         selectedSlice = key;
       }
-      document.querySelectorAll('#pieLegend .item').forEach(function(el){
-        var k = el.getAttribute('data-series');
-        el.classList.toggle('dimmed', !activeSeries[k]);
-        el.classList.toggle('active', focusedSeries === k);
-      });
+      syncLegendUI();
       render();
     });
   });
@@ -683,8 +715,10 @@
   function companyTotals(co){ return totals(ALL_TXNS.filter(function(t){ return t.co === co; })); }
 
   function animateCounter(el, target){
-    var start = 0, duration = 650, startTime = null;
-    if (target === 0){ el.textContent = fmtMoney(0); return; }
+    var start = Number(el.dataset.val || 0);
+    el.dataset.val = String(target);
+    if (start === target){ el.textContent = fmtMoney(target); return; }
+    var duration = 420, startTime = null;
     function step(ts){
       if (!startTime) startTime = ts;
       var p = Math.min((ts - startTime) / duration, 1);
@@ -702,8 +736,6 @@
   }
 
   function describeSlice(cx, cy, rOuter, rInner, startDeg, endDeg){
-    var span = endDeg - startDeg;
-    if (span >= 359.99) endDeg = startDeg + 359.99;
     var p1 = polarToCartesian(cx, cy, rOuter, startDeg);
     var p2 = polarToCartesian(cx, cy, rOuter, endDeg);
     var p3 = polarToCartesian(cx, cy, rInner, endDeg);
@@ -733,25 +765,45 @@
     svg.setAttribute('viewBox', '0 0 320 320');
 
     var cx = 160, cy = 160, rOuter = 136, rInner = 78;
+    var ringMid = (rOuter + rInner) / 2;
+    var ringWidth = rOuter - rInner;
 
     if (!activeItems.length || activeTotal <= 0){
       var emptyRing = document.createElementNS(ns, 'circle');
       emptyRing.setAttribute('cx', cx);
       emptyRing.setAttribute('cy', cy);
-      emptyRing.setAttribute('r', (rOuter + rInner) / 2);
+      emptyRing.setAttribute('r', ringMid);
       emptyRing.setAttribute('fill', 'none');
       emptyRing.setAttribute('stroke', 'rgba(148,163,184,0.22)');
-      emptyRing.setAttribute('stroke-width', rOuter - rInner);
+      emptyRing.setAttribute('stroke-width', ringWidth);
       svg.appendChild(emptyRing);
+    } else if (activeItems.length === 1){
+      var onlyMeta = activeItems[0];
+      var onlyColor = getSeriesColor(onlyMeta);
+      var fullRing = document.createElementNS(ns, 'circle');
+      fullRing.setAttribute('cx', cx);
+      fullRing.setAttribute('cy', cy);
+      fullRing.setAttribute('r', ringMid);
+      fullRing.setAttribute('fill', 'none');
+      fullRing.setAttribute('stroke', onlyColor);
+      fullRing.setAttribute('stroke-width', ringWidth);
+      fullRing.classList.add('pie-slice', 'selected');
+      fullRing.addEventListener('pointerenter', function(){ updateCallout(onlyMeta, t[onlyMeta.key], activeTotal); });
+      fullRing.addEventListener('click', function(){
+        selectedSlice = selectedSlice === onlyMeta.key ? null : onlyMeta.key;
+        drawPie(t);
+      });
+      svg.appendChild(fullRing);
     } else {
       var angle = 0;
       activeItems.forEach(function(m){
         var val = t[m.key];
         var sweep = (val / activeTotal) * 360;
+        var color = getSeriesColor(m);
         var path = document.createElementNS(ns, 'path');
         path.setAttribute('d', describeSlice(cx, cy, rOuter, rInner, angle, angle + sweep));
-        path.setAttribute('fill', m.color);
-        path.setAttribute('stroke', 'rgba(15,23,42,0.55)');
+        path.setAttribute('fill', color);
+        path.setAttribute('stroke', 'rgba(15,23,42,0.45)');
         path.setAttribute('stroke-width', '2');
         path.classList.add('pie-slice');
         if (selectedSlice === m.key) path.classList.add('selected');
@@ -759,7 +811,6 @@
         path.addEventListener('pointerenter', function(){ updateCallout(m, val, activeTotal); });
         path.addEventListener('click', function(){
           selectedSlice = selectedSlice === m.key ? null : m.key;
-          updateCallout(m, val, activeTotal);
           drawPie(t);
         });
         svg.appendChild(path);
@@ -768,7 +819,7 @@
     }
 
     var focusKey = selectedSlice || (activeItems.length === 1 ? activeItems[0].key : null);
-    var focusMeta = SERIES_META.find(function(m){ return m.key === focusKey; });
+    var focusMeta = SERIES_META.find(function(m){ return m.key === focusKey && activeSeries[m.key]; });
     var centerAmt = focusMeta ? t[focusMeta.key] : activeTotal;
     var centerLabel = focusMeta ? focusMeta.short : 'Total';
 
@@ -776,7 +827,7 @@
     tLabel.setAttribute('x', cx);
     tLabel.setAttribute('y', cy - 10);
     tLabel.setAttribute('text-anchor', 'middle');
-    tLabel.setAttribute('fill', '#94a3b8');
+    tLabel.setAttribute('fill', 'var(--muted)');
     tLabel.setAttribute('font-size', '12');
     tLabel.setAttribute('font-weight', '800');
     tLabel.textContent = centerLabel.toUpperCase();
@@ -786,7 +837,7 @@
     tVal.setAttribute('x', cx);
     tVal.setAttribute('y', cy + 16);
     tVal.setAttribute('text-anchor', 'middle');
-    tVal.setAttribute('fill', '#f8fafc');
+    tVal.setAttribute('fill', focusMeta ? getSeriesColor(focusMeta) : 'var(--ink)');
     tVal.setAttribute('font-size', '20');
     tVal.setAttribute('font-weight', '900');
     tVal.textContent = fmtMoney(centerAmt);
@@ -797,24 +848,29 @@
     SERIES_META.forEach(function(m){
       var val = t[m.key];
       var pct = allTotal > 0 ? Math.round((val / allTotal) * 100) : 0;
+      var color = getSeriesColor(m);
+      var isSelected = selectedSlice === m.key || isolatedSeries === m.key;
       var card = document.createElement('div');
-      card.className = 'pie-stat' + (selectedSlice === m.key ? ' active' : '');
+      card.className = 'pie-stat' + (isSelected ? ' active' : '');
+      card.setAttribute('data-series', m.key);
       card.style.opacity = activeSeries[m.key] ? '1' : '0.45';
       card.innerHTML =
-        '<div class="ps-top"><span>' + m.short + '</span><span class="dot" style="width:8px;height:8px;border-radius:50%;background:' + m.color + ';"></span></div>' +
+        '<div class="ps-top"><span>' + m.short + '</span><span style="width:8px;height:8px;border-radius:50%;background:' + color + ';box-shadow:0 0 8px ' + color + ';"></span></div>' +
         '<div class="ps-val mono">' + fmtMoney(val) + '</div>' +
         '<div class="ps-pct">' + pct + '% of total</div>';
       card.addEventListener('click', function(){
         selectedSlice = selectedSlice === m.key ? null : m.key;
-        updateCallout(m, val, activeTotal);
         drawPie(t);
       });
       breakdown.appendChild(card);
     });
 
+    var callout = document.getElementById('pieCallout');
     if (focusMeta){
       updateCallout(focusMeta, t[focusMeta.key], activeTotal);
     } else {
+      callout.style.borderColor = 'var(--line)';
+      callout.style.background = 'var(--surface-2)';
       var coLabel = (selected.current && selected.previous)
         ? COMPANY_NAMES.current + ' + ' + COMPANY_NAMES.previous
         : selected.current ? COMPANY_NAMES.current
@@ -826,6 +882,10 @@
   }
 
   function updateCallout(meta, val, activeTotal){
+    var color = getSeriesColor(meta);
+    var callout = document.getElementById('pieCallout');
+    callout.style.borderColor = color;
+    callout.style.background = 'color-mix(in srgb, ' + color + ' 12%, var(--surface-2))';
     var pct = activeTotal > 0 ? ((val / activeTotal) * 100).toFixed(1) : '0.0';
     document.getElementById('calloutLabel').textContent = meta.label;
     document.getElementById('calloutAmt').textContent = fmtMoney(val);
@@ -885,6 +945,7 @@
     document.getElementById('coAmtCurrent').textContent = fmtMoney(curT.your+curT.employer+curT.pension+curT.interest);
     document.getElementById('coAmtPrevious').textContent = fmtMoney(prevT.your+prevT.employer+prevT.pension+prevT.interest);
 
+    syncLegendUI();
     drawPie(t);
     renderTable(txns);
     updateCompanyUI();
