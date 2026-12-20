@@ -389,7 +389,7 @@
     <div class="hero-top">
       <h1>PF balance,<br>assembled.</h1>
       <div class="hero-stats">
-        <span class="hero-chip" id="heroCo">Current: ACX</span>
+        <span class="hero-chip" id="heroCo">Current: ACXHANGE INDIA</span>
       </div>
     </div>
     <p>Your contributions, employer share, pension (EPS) and interest — pulled straight from your passbooks. Toggle companies, click legend tabs, and hover or tap slices to inspect.</p>
@@ -433,13 +433,13 @@
     <div class="company-list">
       <label class="company-item selected" data-co="current">
         <input type="checkbox" checked value="current">
-        <span class="name">ACX</span>
+        <span class="name">ACXHANGE INDIA</span>
         <span class="amount mono" id="coAmtCurrent">₹0</span>
         <span class="tag chip-current">Current</span>
       </label>
       <label class="company-item" data-co="previous">
         <input type="checkbox" value="previous">
-        <span class="name">DH</span>
+        <span class="name">DH HEALTHCARE</span>
         <span class="amount mono" id="coAmtPrevious">₹0</span>
         <span class="tag chip-prev">Previous</span>
       </label>
@@ -502,7 +502,7 @@
 
   <p class="footnote">
     <b>App:</b> Avengers PF Dashboard &mdash; built from your six EPF passbook PDFs (FY 2022&ndash;23 &rarr; FY 2026&ndash;27).<br>
-    <b>ACX</b> = ACXHANGE INDIA (current); <b>DH</b> = DH HEALTHCARE (previous).<br>
+    <b>ACXHANGE INDIA</b> (current, ledger code <b>ACX</b>); <b>DH HEALTHCARE</b> (previous, ledger code <b>DH</b>).<br>
     <b>Employer share</b> is the EPF portion only. <b>Pension (EPS)</b> is the employer's 8.33% pension contribution &mdash; not withdrawable as EPF.<br>
     <b>Interest</b> is credited once a year by EPFO (March 31). This page runs entirely in your browser &mdash; nothing leaves your device.
   </p>
@@ -513,14 +513,14 @@
   'use strict';
 
   var ALL_TXNS = [
-    // ACX (CURRENT) FY 2026-27
+    // ACXHANGE INDIA (CURRENT) FY 2026-27
     {date:'2026-08-01',co:'current',your:1703,employer:521,pension:1182,interest:0},
     {date:'2026-09-01',co:'current',your:4400,employer:4400,pension:0,interest:0},
     {date:'2026-10-01',co:'current',your:4400,employer:2317,pension:2083,interest:0},
     {date:'2026-11-01',co:'current',your:4400,employer:4400,pension:0,interest:0},
     {date:'2026-12-01',co:'current',your:4400,employer:4400,pension:0,interest:0},
 
-    // DH (PREVIOUS)
+    // DH HEALTHCARE (PREVIOUS)
     {date:'2022-10-01',co:'previous',your:1277,employer:390,pension:887,interest:0},
     {date:'2022-11-01',co:'previous',your:1800,employer:550,pension:1250,interest:0},
     {date:'2022-12-01',co:'previous',your:1800,employer:550,pension:1250,interest:0},
@@ -575,7 +575,8 @@
     {date:'2026-06-01',co:'previous',your:2221,employer:971,pension:1250,interest:0},
     {date:'2026-07-01',co:'previous',your:888,employer:271,pension:617,interest:0},
   ];
-  var COMPANY_NAMES = {current:'ACX', previous:'DH'};
+  var COMPANY_NAMES = {current:'ACXHANGE INDIA', previous:'DH HEALTHCARE'};
+  var LEDGER_CODES = {current:'ACX', previous:'DH'};
 
   // Theme
   var themeToggle = document.getElementById('themeToggle');
@@ -619,8 +620,8 @@
     });
     var b = document.getElementById('statusBadge');
     if (selected.current && selected.previous) b.textContent = 'Both companies';
-    else if (selected.current) b.textContent = 'ACX only';
-    else if (selected.previous) b.textContent = 'DH only';
+    else if (selected.current) b.textContent = COMPANY_NAMES.current + ' only';
+    else if (selected.previous) b.textContent = COMPANY_NAMES.previous + ' only';
     else b.textContent = 'None selected';
   }
   document.querySelectorAll('.company-item').forEach(function(label){
@@ -814,9 +815,13 @@
     if (focusMeta){
       updateCallout(focusMeta, t[focusMeta.key], activeTotal);
     } else {
+      var coLabel = (selected.current && selected.previous)
+        ? COMPANY_NAMES.current + ' + ' + COMPANY_NAMES.previous
+        : selected.current ? COMPANY_NAMES.current
+        : selected.previous ? COMPANY_NAMES.previous : 'None selected';
       document.getElementById('calloutLabel').textContent = activeItems.length ? 'Active total' : 'No data selected';
       document.getElementById('calloutAmt').textContent = fmtMoney(activeTotal);
-      document.getElementById('calloutPct').textContent = allTotal > 0 ? Math.round((activeTotal / allTotal) * 100) + '% of combined balance' : '0% of total';
+      document.getElementById('calloutPct').textContent = coLabel + ' · ' + (allTotal > 0 ? Math.round((activeTotal / allTotal) * 100) + '% of combined balance' : '0% of total');
     }
   }
 
@@ -851,7 +856,7 @@
       var intHTML = t.interest ? '<span class="pos mono">' + fmtMoney(t.interest) + '</span>' : '<span class="zero mono">—</span>';
       tr.innerHTML =
         '<td>' + dateLabel + '</td>' +
-        '<td style="text-align:center;"><span class="company-chip ' + chipClass + '">' + COMPANY_NAMES[t.co] + '</span></td>' +
+        '<td style="text-align:center;"><span class="company-chip ' + chipClass + '">' + LEDGER_CODES[t.co] + '</span></td>' +
         '<td style="text-align:right;">' + yourHTML + '</td>' +
         '<td style="text-align:right;">' + erHTML + '</td>' +
         '<td style="text-align:right;">' + peHTML + '</td>' +
