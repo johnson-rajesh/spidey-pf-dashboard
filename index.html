@@ -215,13 +215,13 @@
     letter-spacing:-0.02em;color:var(--ink);
   }
   .mark{
-    width:36px;height:36px;border-radius:12px;
-    background:linear-gradient(135deg,var(--accent),var(--accent-3));
-    display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;
-    box-shadow:0 8px 20px -6px rgba(var(--accent-rgb),0.55);
-    transform:rotate(-4deg);
-    transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
-  }
+  width:40px;height:40px;border-radius:12px;
+  background:transparent;
+  display:grid;place-items:center;
+  filter:drop-shadow(0 6px 14px rgba(223,36,40,0.45));
+  transform:rotate(-4deg);
+  transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1), filter 0.3s ease;
+}
   .brand:hover .mark{transform:rotate(0deg) scale(1.06);}
   .brand div{display:flex;flex-direction:column;}
   .brand .name{font-size:17px;font-weight:900;letter-spacing:-0.01em;}
@@ -668,18 +668,55 @@
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <div class="mark" id="brandMark" aria-label="Spider logo">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="8" r="2.2" fill="currentColor" stroke="none"/>
-    <ellipse cx="12" cy="14.5" rx="3.2" ry="4" fill="currentColor" stroke="none"/>
-    <path d="M9.5 9.5 5 6.5 3.5 3.5"/>
-    <path d="M14.5 9.5 19 6.5 20.5 3.5"/>
-    <path d="M9 12 4.5 11 2.5 13"/>
-    <path d="M15 12 19.5 11 21.5 13"/>
-    <path d="M9 14.5 4.5 15.5 3 18.5"/>
-    <path d="M15 14.5 19.5 15.5 21 18.5"/>
-    <path d="M9.8 17 6.5 19.5 5.5 22"/>
-    <path d="M14.2 17 17.5 19.5 18.5 22"/>
+      <div class="mark" id="brandMark" aria-label="Spider-Man mask logo">
+  <svg viewBox="42 18 216 320" width="32" height="36" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="mask-clip">
+        <path d="M 150,25 C 215,25 248,80 248,155 C 248,245 202,330 150,330 C 98,330 52,245 52,155 C 52,80 85,25 150,25 Z" />
+      </clipPath>
+    </defs>
+
+    <!-- Base Red Mask -->
+    <path d="M 150,25 C 215,25 248,80 248,155 C 248,245 202,330 150,330 C 98,330 52,245 52,155 C 52,80 85,25 150,25 Z" fill="#df2428" />
+
+    <!-- Webbing -->
+    <g clip-path="url(#mask-clip)" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round">
+      <line x1="150" y1="20" x2="150" y2="335" />
+      <path d="M 150,222 Q 132,120 112,25" />
+      <path d="M 150,222 Q 168,120 188,25" />
+      <path d="M 150,222 Q 105,130 75,55" />
+      <path d="M 150,222 Q 195,130 225,55" />
+      <path d="M 150,222 Q 85,155 48,110" />
+      <path d="M 150,222 Q 215,155 252,110" />
+      <path d="M 150,222 Q 95,215 48,200" />
+      <path d="M 150,222 Q 205,215 252,200" />
+      <path d="M 150,222 Q 105,255 65,275" />
+      <path d="M 150,222 Q 195,255 235,275" />
+      <path d="M 150,222 Q 130,280 112,330" />
+      <path d="M 150,222 Q 170,280 188,330" />
+
+      <path d="M 134,205 Q 150,212 166,205" />
+      <path d="M 134,235 Q 150,230 166,235" />
+      <path d="M 125,165 Q 138,175 150,168 Q 162,175 175,165" />
+      <path d="M 118,255 Q 135,248 150,255 Q 165,248 182,255" />
+      <path d="M 88,125 Q 105,138 119,128 Q 135,140 150,132 Q 165,140 181,128 Q 195,138 212,125" />
+      <path d="M 92,262 Q 112,255 130,272 Q 140,266 150,272 Q 160,266 170,272 Q 188,255 208,262" />
+      <path d="M 60,95 Q 78,108 94,95 Q 112,108 124,95 Q 138,106 150,98 Q 162,106 176,95 Q 188,108 206,95 Q 222,108 240,95" />
+      <path d="M 75,288 Q 100,282 121,302 Q 136,295 150,302 Q 164,295 179,302 Q 200,282 225,288" />
+      <path d="M 50,145 Q 68,155 82,145" />
+      <path d="M 218,145 Q 232,155 250,145" />
+      <path d="M 78,62 Q 98,74 118,62 Q 134,74 150,65 Q 166,74 182,62 Q 202,74 222,62" />
+      <path d="M 110,33 Q 130,43 150,35 Q 170,43 190,33" />
+      <path d="M 52,218 Q 75,212 96,225" />
+      <path d="M 204,225 Q 225,212 248,218" />
+    </g>
+
+    <!-- Outer Border -->
+    <path d="M 150,25 C 215,25 248,80 248,155 C 248,245 202,330 150,330 C 98,330 52,245 52,155 C 52,80 85,25 150,25 Z" fill="none" stroke="#000000" stroke-width="6" />
+
+    <!-- Eyes -->
+    <path d="M 65,146 C 85,172 115,192 142,212 C 122,232 82,232 67,196 C 60,178 60,160 65,146 Z" fill="#ffffff" stroke="#000000" stroke-width="11" stroke-linejoin="round" />
+    <path d="M 235,146 C 215,172 185,192 158,212 C 178,232 218,232 233,196 C 240,178 240,160 235,146 Z" fill="#ffffff" stroke="#000000" stroke-width="11" stroke-linejoin="round" />
   </svg>
 </div>
       <div>
